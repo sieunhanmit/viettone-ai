@@ -1,0 +1,41 @@
+{
+  "evaluatedAt": "2026-11-26T14:11:22.477Z",
+  "model": {
+    "source": "data/train/round4",
+    "k": 7,
+    "weights": {
+      "shape": 1,
+      "duration": 2,
+      "gap": 8
+    },
+    "samples": 416
+  },
+  "results": {
+    "tts": {
+      "total": 75,
+      "correct": 37,
+      "accuracy": 0.493,
+      "ci95": [
+        0.383,
+        0.604
+      ],
+      "confident": 24,
+      "confidentCorrect": 9,
+      "noF0": 0,
+      "tmBaseline": "19–31%"
+    },
+    "that": {
+      "total": 24,
+      "correct": 7,
+      "accuracy": 0.292,
+      "ci95": [
+        0.149,
+        0.492
+      ],
+      "confident": 6,
+      "confidentCorrect": 3,
+      "noF0": 0,
+      "tmBaseline": "8–21%"
+    }
+  }
+}

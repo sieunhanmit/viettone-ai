@@ -1,0 +1,100 @@
+﻿STT,Bộ kiểm thử,File,Người nói,Từ,Nhãn thật,AI đoán (v2),Đúng (v2),Phiếu bầu (v2),Kết luận app (v2),Điểm F0 (v2),AI đoán (v1),Đúng (v1),Kết luận app (v1)
+1,Người thật (người mới),Thanh huyền/mà__ThuAm__027.wav,ThuAm,mà,Thanh huyền,Thanh ngang,Sai,ngang:7 nặng:2,Gợi ý cải thiện,37,Thanh ngang,Sai,Gợi ý cải thiện
+2,Người thật (người mới),Thanh huyền/mà__ThuAm__087.wav,ThuAm,mà,Thanh huyền,Thanh huyền,Đúng,huyền:8 nặng:1,Rất tốt,83,Thanh nặng,Sai,Chưa đủ chắc chắn
+3,Người thật (người mới),Thanh huyền/mà__ThuAm__088.wav,ThuAm,mà,Thanh huyền,Thanh nặng,Sai,huyền:4 hỏi:1 nặng:4,Chưa đủ chắc chắn,68,Thanh nặng,Sai,Chưa đủ chắc chắn
+4,Người thật (người mới),Thanh hỏi/mả__ThuAm__002.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,Sai,ngang:1 sắc:1 hỏi:2 ngã:5,Chưa đủ chắc chắn,44,Thanh ngã,Sai,Chưa đủ chắc chắn
+5,Người thật (người mới),Thanh hỏi/mả__ThuAm__043.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,Sai,sắc:1 hỏi:1 ngã:4 nặng:3,Chưa đủ chắc chắn,64,Thanh ngang,Sai,Gợi ý cải thiện
+6,Người thật (người mới),Thanh hỏi/mả__ThuAm__106.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,Sai,hỏi:4 ngã:5,Chưa đủ chắc chắn,55,Thanh hỏi,Đúng,Chưa đủ chắc chắn
+7,Người thật (người mới),Thanh ngang/ma__ThuAm__009.wav,ThuAm,ma,Thanh ngang,Thanh ngang,Đúng,ngang:4 huyền:2 nặng:3,Chưa đủ chắc chắn,60,Thanh nặng,Sai,Gợi ý cải thiện
+8,Người thật (người mới),Thanh ngang/ma__ThuAm__020.wav,ThuAm,ma,Thanh ngang,Thanh ngang,Đúng,ngang:7 nặng:2,Rất tốt,74,Thanh ngang,Đúng,Rất tốt
+9,Người thật (người mới),Thanh ngang/ma__ThuAm__030.wav,ThuAm,ma,Thanh ngang,Thanh ngang,Đúng,ngang:8 nặng:1,Rất tốt,85,Thanh ngang,Đúng,Rất tốt
+10,Người thật (người mới),Thanh ngang/ma__ThuAm__037.wav,ThuAm,ma,Thanh ngang,Thanh ngang,Đúng,ngang:4 huyền:1 hỏi:1 nặng:3,Chưa đủ chắc chắn,72,Thanh nặng,Sai,Chưa đủ chắc chắn
+11,Người thật (người mới),Thanh ngang/ma__ThuAm__066.wav,ThuAm,ma,Thanh ngang,Thanh ngang,Đúng,ngang:8 hỏi:1,Rất tốt,61,Thanh ngang,Đúng,Chưa đủ chắc chắn
+12,Người thật (người mới),Thanh ngã/mã__ThuAm__010.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,Sai,ngang:1 sắc:2 hỏi:2 ngã:2 nặng:2,Chưa đủ chắc chắn,47,Thanh sắc,Sai,Chưa đủ chắc chắn
+13,Người thật (người mới),Thanh ngã/mã__ThuAm__020.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,Sai,ngang:1 sắc:2 hỏi:2 ngã:2 nặng:2,Chưa đủ chắc chắn,47,Thanh sắc,Sai,Chưa đủ chắc chắn
+14,Người thật (người mới),Thanh ngã/mã__ThuAm__039.wav,ThuAm,mã,Thanh ngã,Thanh ngã,Đúng,sắc:2 hỏi:3 ngã:4,Chưa đủ chắc chắn,60,Thanh sắc,Sai,Chưa đủ chắc chắn
+15,Người thật (người mới),Thanh ngã/mã__ThuAm__055.wav,ThuAm,mã,Thanh ngã,Thanh sắc,Sai,sắc:5 hỏi:2 ngã:2,Chưa đủ chắc chắn,60,Thanh ngã,Đúng,Rất tốt
+16,Người thật (người mới),Thanh ngã/mã__ThuAm__063.wav,ThuAm,mã,Thanh ngã,Thanh sắc,Sai,ngang:1 sắc:6 hỏi:1 ngã:1,Chưa đủ chắc chắn,54,Thanh ngang,Sai,Chưa đủ chắc chắn
+17,Người thật (người mới),Thanh ngã/mã__ThuAm__098.wav,ThuAm,mã,Thanh ngã,Thanh ngã,Đúng,sắc:1 hỏi:3 ngã:5,Chưa đủ chắc chắn,64,Thanh ngã,Đúng,Chưa đủ chắc chắn
+18,Người thật (người mới),Thanh nặng/mạ__ThuAm__012.wav,ThuAm,mạ,Thanh nặng,Thanh sắc,Sai,sắc:3 huyền:1 hỏi:1 ngã:2 nặng:2,Chưa đủ chắc chắn,38,Thanh ngang,Sai,Chưa đủ chắc chắn
+19,Người thật (người mới),Thanh nặng/mạ__ThuAm__027.wav,ThuAm,mạ,Thanh nặng,Thanh nặng,Đúng,ngang:1 huyền:2 hỏi:2 nặng:4,Chưa đủ chắc chắn,49,Thanh ngã,Sai,Chưa đủ chắc chắn
+20,Người thật (người mới),Thanh nặng/mạ__ThuAm__067.wav,ThuAm,mạ,Thanh nặng,Thanh nặng,Đúng,ngang:1 huyền:2 hỏi:2 nặng:4,Chưa đủ chắc chắn,49,Thanh ngã,Sai,Chưa đủ chắc chắn
+21,Người thật (người mới),Thanh nặng/mạ__ThuAm__100.wav,ThuAm,mạ,Thanh nặng,Thanh huyền,Sai,huyền:7 nặng:2,Gợi ý cải thiện,81,Thanh huyền,Sai,Chưa đủ chắc chắn
+22,Người thật (người mới),Thanh sắc/má__ThuAm__016.wav,ThuAm,má,Thanh sắc,Thanh hỏi,Sai,hỏi:5 ngã:2 nặng:2,Chưa đủ chắc chắn,43,Thanh nặng,Sai,Chưa đủ chắc chắn
+23,Người thật (người mới),Thanh sắc/má__ThuAm__032.wav,ThuAm,má,Thanh sắc,Thanh hỏi,Sai,sắc:1 hỏi:4 ngã:3 nặng:1,Chưa đủ chắc chắn,71,Thanh hỏi,Sai,Chưa đủ chắc chắn
+24,Người thật (người mới),Thanh sắc/má__ThuAm__043.wav,ThuAm,má,Thanh sắc,Thanh sắc,Đúng,ngang:1 sắc:4 hỏi:3 ngã:1,Chưa đủ chắc chắn,82,Thanh sắc,Đúng,Chưa đủ chắc chắn
+25,Giọng máy giữ riêng,Thanh huyền/bà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bà,Thanh huyền,Thanh ngang,Sai,ngang:5 huyền:2 hỏi:1 nặng:1,Chưa đủ chắc chắn,71,Thanh ngang,Sai,Gợi ý cải thiện
+26,Giọng máy giữ riêng,Thanh huyền/bà__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bà,Thanh huyền,Thanh huyền,Đúng,ngang:3 huyền:4 nặng:2,Chưa đủ chắc chắn,82,Thanh ngang,Sai,Chưa đủ chắc chắn
+27,Giọng máy giữ riêng,Thanh huyền/là__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,là,Thanh huyền,Thanh huyền,Đúng,huyền:4 hỏi:2 nặng:3,Chưa đủ chắc chắn,95,Thanh huyền,Đúng,Chưa đủ chắc chắn
+28,Giọng máy giữ riêng,Thanh huyền/là__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,là,Thanh huyền,Thanh ngang,Sai,ngang:5 huyền:2 ngã:1 nặng:1,Chưa đủ chắc chắn,60,Thanh ngang,Sai,Gợi ý cải thiện
+29,Giọng máy giữ riêng,Thanh huyền/là__Nam-ThucDoan__orig.wav,Nam-ThucDoan,là,Thanh huyền,Thanh nặng,Sai,huyền:3 hỏi:2 nặng:4,Chưa đủ chắc chắn,83,Thanh huyền,Đúng,Chưa đủ chắc chắn
+30,Giọng máy giữ riêng,Thanh huyền/mà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mà,Thanh huyền,Thanh nặng,Sai,ngang:1 huyền:3 hỏi:2 nặng:3,Chưa đủ chắc chắn,91,Thanh huyền,Đúng,Chưa đủ chắc chắn
+31,Giọng máy giữ riêng,Thanh huyền/mà__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mà,Thanh huyền,Thanh hỏi,Sai,ngang:1 huyền:2 hỏi:4 nặng:2,Chưa đủ chắc chắn,85,Thanh hỏi,Sai,Chưa đủ chắc chắn
+32,Giọng máy giữ riêng,Thanh huyền/mài__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mài,Thanh huyền,Thanh nặng,Sai,huyền:1 hỏi:4 nặng:4,Chưa đủ chắc chắn,80,Thanh hỏi,Sai,Chưa đủ chắc chắn
+33,Giọng máy giữ riêng,Thanh huyền/mài__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mài,Thanh huyền,Thanh huyền,Đúng,ngang:2 huyền:3 hỏi:2 nặng:2,Chưa đủ chắc chắn,89,Thanh huyền,Đúng,Chưa đủ chắc chắn
+34,Giọng máy giữ riêng,Thanh huyền/mài__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mài,Thanh huyền,Thanh huyền,Đúng,huyền:7 hỏi:2,Rất tốt,88,Thanh huyền,Đúng,Chưa đủ chắc chắn
+35,Giọng máy giữ riêng,Thanh huyền/tà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tà,Thanh huyền,Thanh nặng,Sai,huyền:1 hỏi:2 nặng:6,Chưa đủ chắc chắn,87,Thanh nặng,Sai,Chưa đủ chắc chắn
+36,Giọng máy giữ riêng,Thanh huyền/tà__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tà,Thanh huyền,Thanh hỏi,Sai,ngang:1 huyền:2 hỏi:5 nặng:1,Chưa đủ chắc chắn,82,Thanh hỏi,Sai,Chưa đủ chắc chắn
+37,Giọng máy giữ riêng,Thanh huyền/tà__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tà,Thanh huyền,Thanh hỏi,Sai,huyền:2 hỏi:5 nặng:2,Chưa đủ chắc chắn,81,Thanh hỏi,Sai,Gợi ý cải thiện
+38,Giọng máy giữ riêng,Thanh hỏi/bả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bả,Thanh hỏi,Thanh hỏi,Đúng,ngang:1 huyền:2 hỏi:3 ngã:1 nặng:2,Chưa đủ chắc chắn,47,Thanh huyền,Sai,Chưa đủ chắc chắn
+39,Giọng máy giữ riêng,Thanh hỏi/bả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bả,Thanh hỏi,Thanh sắc,Sai,ngang:2 sắc:4 hỏi:1 nặng:2,Chưa đủ chắc chắn,53,Thanh sắc,Sai,Chưa đủ chắc chắn
+40,Giọng máy giữ riêng,Thanh hỏi/lả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lả,Thanh hỏi,Thanh hỏi,Đúng,huyền:2 hỏi:4 ngã:1 nặng:2,Chưa đủ chắc chắn,35,Thanh huyền,Sai,Chưa đủ chắc chắn
+41,Giọng máy giữ riêng,Thanh hỏi/lả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lả,Thanh hỏi,Thanh huyền,Sai,ngang:2 sắc:1 huyền:4 ngã:1 nặng:1,Chưa đủ chắc chắn,37,Thanh huyền,Sai,Chưa đủ chắc chắn
+42,Giọng máy giữ riêng,Thanh hỏi/lả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lả,Thanh hỏi,Thanh ngang,Sai,ngang:6 sắc:2 nặng:1,Chưa đủ chắc chắn,52,Thanh sắc,Sai,Gợi ý cải thiện
+43,Giọng máy giữ riêng,Thanh hỏi/mả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mả,Thanh hỏi,Thanh hỏi,Đúng,ngang:1 huyền:2 hỏi:4 nặng:2,Chưa đủ chắc chắn,50,Thanh huyền,Sai,Chưa đủ chắc chắn
+44,Giọng máy giữ riêng,Thanh hỏi/mả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mả,Thanh hỏi,Thanh huyền,Sai,ngang:2 huyền:3 hỏi:2 nặng:2,Chưa đủ chắc chắn,62,Thanh ngang,Sai,Chưa đủ chắc chắn
+45,Giọng máy giữ riêng,Thanh hỏi/mải__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mải,Thanh hỏi,Thanh hỏi,Đúng,huyền:2 hỏi:6 nặng:1,Chưa đủ chắc chắn,41,Thanh hỏi,Đúng,Chưa đủ chắc chắn
+46,Giọng máy giữ riêng,Thanh hỏi/mải__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mải,Thanh hỏi,Thanh nặng,Sai,ngang:1 sắc:3 hỏi:1 ngã:1 nặng:3,Chưa đủ chắc chắn,75,Thanh sắc,Sai,Chưa đủ chắc chắn
+47,Giọng máy giữ riêng,Thanh hỏi/tả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tả,Thanh hỏi,Thanh nặng,Sai,huyền:2 hỏi:1 nặng:6,Chưa đủ chắc chắn,49,Thanh nặng,Sai,Chưa đủ chắc chắn
+48,Giọng máy giữ riêng,Thanh hỏi/tả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tả,Thanh hỏi,Thanh hỏi,Đúng,huyền:2 hỏi:7,Rất tốt,46,Thanh hỏi,Đúng,Chưa đủ chắc chắn
+49,Giọng máy giữ riêng,Thanh ngang/ba__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ba,Thanh ngang,Thanh ngang,Đúng,ngang:4 sắc:1 huyền:1 hỏi:1 ngã:1 nặng:1,Chưa đủ chắc chắn,83,Thanh ngang,Đúng,Rất tốt
+50,Giọng máy giữ riêng,Thanh ngang/ba__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ba,Thanh ngang,Thanh ngang,Đúng,ngang:6 huyền:2 nặng:1,Chưa đủ chắc chắn,89,Thanh ngang,Đúng,Rất tốt
+51,Giọng máy giữ riêng,Thanh ngang/ba__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ba,Thanh ngang,Thanh ngang,Đúng,ngang:7 huyền:2,Rất tốt,86,Thanh ngang,Đúng,Rất tốt
+52,Giọng máy giữ riêng,Thanh ngang/la__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,la,Thanh ngang,Thanh ngang,Đúng,ngang:7 huyền:1 nặng:1,Rất tốt,86,Thanh ngang,Đúng,Rất tốt
+53,Giọng máy giữ riêng,Thanh ngang/ma__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ma,Thanh ngang,Thanh hỏi,Sai,huyền:2 hỏi:4 nặng:3,Chưa đủ chắc chắn,40,Thanh hỏi,Sai,Chưa đủ chắc chắn
+54,Giọng máy giữ riêng,Thanh ngang/ma__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ma,Thanh ngang,Thanh ngang,Đúng,ngang:6 huyền:2 nặng:1,Chưa đủ chắc chắn,84,Thanh ngang,Đúng,Rất tốt
+55,Giọng máy giữ riêng,Thanh ngang/ma__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ma,Thanh ngang,Thanh ngang,Đúng,ngang:6 huyền:3,Chưa đủ chắc chắn,67,Thanh ngang,Đúng,Chưa đủ chắc chắn
+56,Giọng máy giữ riêng,Thanh ngang/mai__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mai,Thanh ngang,Thanh ngang,Đúng,ngang:5 huyền:2 nặng:2,Chưa đủ chắc chắn,72,Thanh ngang,Đúng,Chưa đủ chắc chắn
+57,Giọng máy giữ riêng,Thanh ngang/mai__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mai,Thanh ngang,Thanh ngang,Đúng,ngang:5 sắc:1 huyền:1 nặng:2,Chưa đủ chắc chắn,78,Thanh ngang,Đúng,Chưa đủ chắc chắn
+58,Giọng máy giữ riêng,Thanh ngang/mai__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mai,Thanh ngang,Thanh huyền,Sai,ngang:3 huyền:3 hỏi:2 nặng:1,Chưa đủ chắc chắn,58,Thanh ngang,Đúng,Chưa đủ chắc chắn
+59,Giọng máy giữ riêng,Thanh ngang/ta__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ta,Thanh ngang,Thanh nặng,Sai,ngang:1 huyền:3 hỏi:2 nặng:3,Chưa đủ chắc chắn,53,Thanh huyền,Sai,Chưa đủ chắc chắn
+60,Giọng máy giữ riêng,Thanh ngang/ta__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ta,Thanh ngang,Thanh ngang,Đúng,ngang:4 huyền:2 nặng:3,Chưa đủ chắc chắn,61,Thanh ngang,Đúng,Chưa đủ chắc chắn
+61,Giọng máy giữ riêng,Thanh ngang/ta__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ta,Thanh ngang,Thanh hỏi,Sai,ngang:2 sắc:1 huyền:2 hỏi:2 nặng:2,Chưa đủ chắc chắn,47,Thanh nặng,Sai,Chưa đủ chắc chắn
+62,Giọng máy giữ riêng,Thanh ngã/bã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bã,Thanh ngã,Thanh sắc,Sai,sắc:7 ngã:2,Gợi ý cải thiện,79,Thanh ngã,Đúng,Chưa đủ chắc chắn
+63,Giọng máy giữ riêng,Thanh ngã/bã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bã,Thanh ngã,Thanh sắc,Sai,sắc:6 ngã:3,Chưa đủ chắc chắn,84,Thanh sắc,Sai,Gợi ý cải thiện
+64,Giọng máy giữ riêng,Thanh ngã/bã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bã,Thanh ngã,Thanh ngã,Đúng,sắc:3 hỏi:1 ngã:5,Chưa đủ chắc chắn,92,Thanh ngã,Đúng,Chưa đủ chắc chắn
+65,Giọng máy giữ riêng,Thanh ngã/lã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lã,Thanh ngã,Thanh sắc,Sai,sắc:5 hỏi:1 ngã:3,Chưa đủ chắc chắn,89,Thanh ngã,Đúng,Chưa đủ chắc chắn
+66,Giọng máy giữ riêng,Thanh ngã/lã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lã,Thanh ngã,Thanh sắc,Sai,sắc:6 hỏi:1 ngã:2,Chưa đủ chắc chắn,80,Thanh sắc,Sai,Gợi ý cải thiện
+67,Giọng máy giữ riêng,Thanh ngã/lã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lã,Thanh ngã,Thanh hỏi,Sai,sắc:3 hỏi:3 ngã:2 nặng:1,Chưa đủ chắc chắn,74,Thanh ngã,Đúng,Chưa đủ chắc chắn
+68,Giọng máy giữ riêng,Thanh ngã/mã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mã,Thanh ngã,Thanh sắc,Sai,sắc:6 ngã:3,Chưa đủ chắc chắn,83,Thanh sắc,Sai,Chưa đủ chắc chắn
+69,Giọng máy giữ riêng,Thanh ngã/mã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mã,Thanh ngã,Thanh sắc,Sai,sắc:4 hỏi:1 ngã:4,Chưa đủ chắc chắn,87,Thanh sắc,Sai,Gợi ý cải thiện
+70,Giọng máy giữ riêng,Thanh ngã/mã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mã,Thanh ngã,Thanh hỏi,Sai,sắc:3 hỏi:4 ngã:2,Chưa đủ chắc chắn,78,Thanh ngã,Đúng,Chưa đủ chắc chắn
+71,Giọng máy giữ riêng,Thanh ngã/mãi__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mãi,Thanh ngã,Thanh ngã,Đúng,ngang:1 sắc:2 hỏi:1 ngã:4 nặng:1,Chưa đủ chắc chắn,89,Thanh sắc,Sai,Chưa đủ chắc chắn
+72,Giọng máy giữ riêng,Thanh ngã/mãi__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mãi,Thanh ngã,Thanh sắc,Sai,sắc:7 ngã:2,Gợi ý cải thiện,82,Thanh sắc,Sai,Gợi ý cải thiện
+73,Giọng máy giữ riêng,Thanh ngã/mãi__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mãi,Thanh ngã,Thanh nặng,Sai,hỏi:4 nặng:5,Chưa đủ chắc chắn,78,Thanh ngã,Đúng,Chưa đủ chắc chắn
+74,Giọng máy giữ riêng,Thanh ngã/tã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tã,Thanh ngã,Thanh sắc,Sai,sắc:4 hỏi:1 ngã:3 nặng:1,Chưa đủ chắc chắn,74,Thanh sắc,Sai,Gợi ý cải thiện
+75,Giọng máy giữ riêng,Thanh ngã/tã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tã,Thanh ngã,Thanh sắc,Sai,sắc:4 hỏi:2 ngã:3,Chưa đủ chắc chắn,71,Thanh sắc,Sai,Gợi ý cải thiện
+76,Giọng máy giữ riêng,Thanh nặng/bạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bạ,Thanh nặng,Thanh ngang,Sai,ngang:4 huyền:2 nặng:3,Chưa đủ chắc chắn,58,Thanh ngang,Sai,Gợi ý cải thiện
+77,Giọng máy giữ riêng,Thanh nặng/lạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lạ,Thanh nặng,Thanh ngang,Sai,ngang:4 sắc:1 huyền:2 nặng:2,Chưa đủ chắc chắn,46,Thanh nặng,Đúng,Chưa đủ chắc chắn
+78,Giọng máy giữ riêng,Thanh nặng/lạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lạ,Thanh nặng,Thanh ngang,Sai,ngang:6 huyền:1 nặng:2,Chưa đủ chắc chắn,65,Thanh ngang,Sai,Gợi ý cải thiện
+79,Giọng máy giữ riêng,Thanh nặng/lạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lạ,Thanh nặng,Thanh huyền,Sai,huyền:5 hỏi:3 nặng:1,Chưa đủ chắc chắn,92,Thanh huyền,Sai,Gợi ý cải thiện
+80,Giọng máy giữ riêng,Thanh nặng/mạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mạ,Thanh nặng,Thanh hỏi,Sai,huyền:2 hỏi:5 nặng:2,Chưa đủ chắc chắn,89,Thanh hỏi,Sai,Gợi ý cải thiện
+81,Giọng máy giữ riêng,Thanh nặng/mạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mạ,Thanh nặng,Thanh hỏi,Sai,ngang:1 huyền:2 hỏi:3 nặng:3,Chưa đủ chắc chắn,44,Thanh hỏi,Sai,Chưa đủ chắc chắn
+82,Giọng máy giữ riêng,Thanh nặng/mạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mạ,Thanh nặng,Thanh huyền,Sai,ngang:1 huyền:4 hỏi:2 nặng:2,Chưa đủ chắc chắn,46,Thanh nặng,Đúng,Chưa đủ chắc chắn
+83,Giọng máy giữ riêng,Thanh nặng/mại__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mại,Thanh nặng,Thanh huyền,Sai,ngang:1 huyền:3 hỏi:2 ngã:1 nặng:2,Chưa đủ chắc chắn,84,Thanh huyền,Sai,Chưa đủ chắc chắn
+84,Giọng máy giữ riêng,Thanh nặng/mại__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mại,Thanh nặng,Thanh nặng,Đúng,huyền:2 hỏi:2 nặng:5,Chưa đủ chắc chắn,84,Thanh huyền,Sai,Chưa đủ chắc chắn
+85,Giọng máy giữ riêng,Thanh nặng/tạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tạ,Thanh nặng,Thanh nặng,Đúng,ngang:2 sắc:1 huyền:1 hỏi:1 nặng:4,Chưa đủ chắc chắn,73,Thanh nặng,Đúng,Chưa đủ chắc chắn
+86,Giọng máy giữ riêng,Thanh nặng/tạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tạ,Thanh nặng,Thanh nặng,Đúng,huyền:1 hỏi:3 nặng:5,Chưa đủ chắc chắn,97,Thanh nặng,Đúng,Chưa đủ chắc chắn
+87,Giọng máy giữ riêng,Thanh sắc/bá__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bá,Thanh sắc,Thanh ngã,Sai,sắc:3 hỏi:2 ngã:4,Chưa đủ chắc chắn,90,Thanh sắc,Đúng,Rất tốt
+88,Giọng máy giữ riêng,Thanh sắc/bá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bá,Thanh sắc,Thanh sắc,Đúng,sắc:5 ngã:4,Chưa đủ chắc chắn,76,Thanh sắc,Đúng,Chưa đủ chắc chắn
+89,Giọng máy giữ riêng,Thanh sắc/lá__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lá,Thanh sắc,Thanh sắc,Đúng,ngang:1 sắc:4 hỏi:1 ngã:2 nặng:1,Chưa đủ chắc chắn,62,Thanh ngang,Sai,Gợi ý cải thiện
+90,Giọng máy giữ riêng,Thanh sắc/lá__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lá,Thanh sắc,Thanh sắc,Đúng,ngang:2 sắc:4 hỏi:1 ngã:1 nặng:1,Chưa đủ chắc chắn,78,Thanh sắc,Đúng,Chưa đủ chắc chắn
+91,Giọng máy giữ riêng,Thanh sắc/lá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lá,Thanh sắc,Thanh sắc,Đúng,sắc:6 hỏi:1 ngã:2,Chưa đủ chắc chắn,71,Thanh sắc,Đúng,Rất tốt
+92,Giọng máy giữ riêng,Thanh sắc/má__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,má,Thanh sắc,Thanh ngang,Sai,ngang:4 huyền:1 hỏi:1 ngã:1 nặng:2,Chưa đủ chắc chắn,56,Thanh sắc,Đúng,Chưa đủ chắc chắn
+93,Giọng máy giữ riêng,Thanh sắc/má__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,má,Thanh sắc,Thanh sắc,Đúng,sắc:5 ngã:4,Chưa đủ chắc chắn,91,Thanh sắc,Đúng,Rất tốt
+94,Giọng máy giữ riêng,Thanh sắc/má__Nam-ThucDoan__orig.wav,Nam-ThucDoan,má,Thanh sắc,Thanh hỏi,Sai,sắc:3 hỏi:4 ngã:2,Chưa đủ chắc chắn,82,Thanh sắc,Đúng,Chưa đủ chắc chắn
+95,Giọng máy giữ riêng,Thanh sắc/mái__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mái,Thanh sắc,Thanh sắc,Đúng,ngang:1 sắc:4 hỏi:1 ngã:1 nặng:2,Chưa đủ chắc chắn,77,Thanh sắc,Đúng,Chưa đủ chắc chắn
+96,Giọng máy giữ riêng,Thanh sắc/mái__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mái,Thanh sắc,Thanh sắc,Đúng,sắc:4 hỏi:2 ngã:3,Chưa đủ chắc chắn,77,Thanh ngã,Sai,Chưa đủ chắc chắn
+97,Giọng máy giữ riêng,Thanh sắc/mái__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mái,Thanh sắc,Thanh sắc,Đúng,sắc:5 ngã:4,Chưa đủ chắc chắn,92,Thanh sắc,Đúng,Chưa đủ chắc chắn
+98,Giọng máy giữ riêng,Thanh sắc/tá__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tá,Thanh sắc,Thanh sắc,Đúng,ngang:3 sắc:3 hỏi:1 ngã:1 nặng:1,Chưa đủ chắc chắn,57,Thanh hỏi,Sai,Chưa đủ chắc chắn
+99,Giọng máy giữ riêng,Thanh sắc/tá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tá,Thanh sắc,Thanh sắc,Đúng,sắc:5 ngã:4,Chưa đủ chắc chắn,90,Thanh sắc,Đúng,Rất tốt
