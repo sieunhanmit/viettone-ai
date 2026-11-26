@@ -391,8 +391,11 @@ export default function App() {
       const motMessage = MotivationEngine.evaluateAttempt(attempt, allUpdatedAttempts, updatedStreak);
       setMotivationMessage(motMessage);
 
-      // Kích hoạt hiệu ứng ăn mừng hoặc giọng động viên của Bé Lạc
-      if (isMatch) {
+      // Kích hoạt hiệu ứng ăn mừng hoặc giọng động viên của Bé Lạc.
+      // Chỉ khen "đọc đúng" khi app thật sự kết luận đúng (trùng thanh VÀ đủ chắc chắn),
+      // giống điều kiện hiển thị "Bé Lạc nghe được thanh …!". Khi "chưa chắc" thì chỉ động viên thử lại.
+      const isConfirmedMatch = isMatch && assessment.isAiConfident;
+      if (isConfirmedMatch) {
         setEncourageVoiceText(null);
         if (motMessage.celebrate) {
           setIsConfettiActive(true);
@@ -414,7 +417,7 @@ export default function App() {
         }, 320);
       } else {
         setPraiseVoiceText(null);
-        // Người dùng chưa nói đúng (isMatch = false)
+        // Chưa đọc đúng, hoặc app chưa đủ chắc chắn để khen
         // Phát âm thanh khích lệ nhẹ nhàng và ngẫu nhiên 1 trong 3 file audio hướng dẫn của Bé Lạc
         playCelebrationChime('encourage');
         window.setTimeout(() => {

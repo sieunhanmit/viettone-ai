@@ -44,7 +44,8 @@ export const BeLacHeroCenter: React.FC<BeLacHeroCenterProps> = ({
     const isMatch =
       assessment.predictedToneName?.trim().toLowerCase() ===
       selectedTone.name.trim().toLowerCase();
-    mascotState = isMatch ? 'success' : 'uncertain';
+    // Chỉ vui mừng khi app kết luận đúng (trùng thanh và đủ chắc chắn), khớp với lời thoại
+    mascotState = isMatch && assessment.isAiConfident ? 'success' : 'uncertain';
   }
 
   // Chiều cao thanh sóng âm thanh hai bên

@@ -136,7 +136,9 @@ export class FeedbackAdvisor {
         predictedToneName,
         confidence: topToneScore,
         top2Margin,
-        isAiConfident: true,
+        // Phiếu bầu nghiêng về thanh mục tiêu nhưng đường F0 lại khác mẫu: app KHÔNG kết luận
+        // (huy hiệu "Cần lắng nghe kỹ hơn"), nên lời thoại, âm thanh và Bé Lạc đều báo "chưa chắc".
+        isAiConfident: false,
         isF0Reliable,
         f0ScoreResult,
         userContour,
