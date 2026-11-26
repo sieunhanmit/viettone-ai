@@ -135,7 +135,9 @@ body.intro-ready .tone[data-tone=nang]{animation-delay:3.0s}
 /* 6 màu sắc lồng đèn Việt Nam rực rỡ đặc trưng */
 /* 1. Thanh Ngang: Lồng đèn Vàng Hổ Phách Hội An */
 .tone[data-tone=ngang]{
-  left:34%;top:31%;--rot:-13deg;animation-delay:.75s;
+  /* Đặt phía trên tiêu đề để không đè lên chữ "6 thanh tiếng Việt":
+     tiêu đề nằm giữa theo chiều dọc và to dần theo bề rộng màn hình (4.5vw) */
+  left:24%;top:max(8px,calc(50% - 110px - 13vw));--rot:-13deg;animation-delay:.75s;
   --lantern-bg:linear-gradient(180deg,#fff3b0 0%,#ffb703 50%,#e08500 100%);
   --lantern-glow:rgba(255,183,3,.6);
   --tone-color:#611c07;
