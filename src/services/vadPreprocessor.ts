@@ -18,7 +18,14 @@ export interface VadProcessResult {
   peakAmplitude: number;
   rmsEnergy: number;
   appliedGain: number;
+  /** Tổng thời gian các khung có năng lượng vượt ngưỡng tiếng nói (ms) */
+  activeSpeechMs: number;
+  /** Mức nền ước lượng (RMS của 15% khung nhỏ nhất) */
+  noiseFloorRms: number;
 }
+
+/** Tiếng nói thật phải có ít nhất chừng này ms vượt hẳn mức nền; ngắn hơn là tiếng động (gõ, cạch) */
+export const MIN_ACTIVE_SPEECH_MS = 100;
 
 export class VadPreprocessor {
   /**
@@ -42,6 +49,8 @@ export class VadPreprocessor {
         peakAmplitude: 0,
         rmsEnergy: 0,
         appliedGain: 1,
+        activeSpeechMs: 0,
+        noiseFloorRms: 0,
       };
     }
 
@@ -78,6 +87,8 @@ export class VadPreprocessor {
         peakAmplitude: maxPeak,
         rmsEnergy: 0,
         appliedGain: 1,
+        activeSpeechMs: 0,
+        noiseFloorRms: 0,
       };
     }
 
@@ -113,8 +124,19 @@ export class VadPreprocessor {
       }
     }
 
-    // Nếu không tìm thấy tiếng nói rõ ràng
-    if (onsetFrameIdx === -1 || offsetFrameIdx === -1 || onsetFrameIdx >= offsetFrameIdx) {
+    // Tổng thời gian thật sự vượt ngưỡng: tiếng nền đều đều hoặc một tiếng "cạch" sẽ có giá trị rất nhỏ
+    const hopMs = (hopSize / sampleRate) * 1000;
+    const activeSpeechMs = Math.round(
+      frameEnergies.filter((f) => f.rms >= speechThreshold).length * hopMs
+    );
+
+    // Nếu không tìm thấy tiếng nói rõ ràng (chỉ có tiếng nền)
+    if (
+      onsetFrameIdx === -1 ||
+      offsetFrameIdx === -1 ||
+      onsetFrameIdx >= offsetFrameIdx ||
+      activeSpeechMs < MIN_ACTIVE_SPEECH_MS
+    ) {
       return {
         speechDetected: false,
         trimmedBuffer: audioBuffer,
@@ -125,6 +147,8 @@ export class VadPreprocessor {
         peakAmplitude: maxPeak,
         rmsEnergy: totalEnergySum / frameEnergies.length,
         appliedGain: 1,
+        activeSpeechMs,
+        noiseFloorRms: noiseFloor,
       };
     }
 
@@ -172,6 +196,8 @@ export class VadPreprocessor {
       peakAmplitude: speechPeak * appliedGain,
       rmsEnergy: (totalEnergySum / frameEnergies.length) * appliedGain,
       appliedGain,
+      activeSpeechMs,
+      noiseFloorRms: noiseFloor,
     };
   }
 }

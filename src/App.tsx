@@ -290,9 +290,29 @@ export default function App() {
 
       // A. Lấy buffer âm thanh thực tế của lượt đọc
       const recordedAudio = speechEngineInstance.getLastRecordedAudio();
+      const vadResult = speechEngineInstance.getLastVadResult();
       let contour: F0ContourData | null = null;
 
-      if (recordedAudio && recordedAudio.buffer.length > 0) {
+      // Chỉ có tiếng nền (không có đoạn nào vượt hẳn mức nền đủ lâu): không trích F0,
+      // vì tiếng ù đều đều (quạt, điện) cho đường F0 đi ngang và sẽ bị nhận nhầm thành thanh ngang.
+      const isBackgroundOnly =
+        !!recordedAudio && recordedAudio.buffer.length > 0 && !!vadResult && !vadResult.speechDetected;
+
+      if (isBackgroundOnly && recordedAudio) {
+        contour = {
+          points: [],
+          durationMs: Math.round((recordedAudio.buffer.length / recordedAudio.sampleRate) * 1000),
+          meanPitchHz: 0,
+          minPitchHz: 0,
+          maxPitchHz: 0,
+          pitchRangeHz: 0,
+          pitchSlopeHzPerSec: 0,
+          isReliable: false,
+          unreliableReason: 'Chưa thu nhận được giọng đọc, mới chỉ có tiếng nền.',
+          voicedFramesCount: 0,
+          totalFramesCount: 0,
+        };
+      } else if (recordedAudio && recordedAudio.buffer.length > 0) {
         contour = PitchEstimator.extractF0Contour(
           recordedAudio.buffer,
           recordedAudio.sampleRate
@@ -347,6 +367,14 @@ export default function App() {
         })),
       });
       setFeedbackAssessment(assessment);
+
+      // Chưa nghe thấy giọng đọc: chỉ nhắc đọc lại, không tính là một lượt luyện
+      if (isBackgroundOnly) {
+        setPraiseVoiceText(null);
+        setEncourageVoiceText(null);
+        playCelebrationChime('encourage');
+        return;
+      }
 
       // G. Lưu lượt luyện vào localStorage
       const now = new Date();

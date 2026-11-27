@@ -154,9 +154,9 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
         };
       case 'low_audio_quality':
         return {
-          headline: 'Bé Lạc chưa nghe rõ bạn nè!',
-          subheadline: 'Hãy thử đọc to và rõ hơn nhé!',
-          subtext: 'Mình sẽ lắng nghe để nhận diện đúng thanh điệu của bạn.',
+          headline: 'Bé Lạc chưa nghe được bạn đọc!',
+          subheadline: 'Mình mới chỉ nghe thấy tiếng nền thôi. Hãy đọc to, rõ và gần micro hơn nhé!',
+          subtext: 'Bấm micro rồi đọc ngay, mình sẽ lắng nghe để nhận diện thanh điệu của bạn.',
         };
       case 'no_valid_f0':
         return {
