@@ -180,7 +180,47 @@ export const PRAISE_VOICE_MESSAGES = [
 let lastEncourageIndex = -1;
 let lastPraiseIndex = -1;
 
+// Phát lại bản thu của người học (PCM) để tự so với giọng mẫu
+let myVoiceContext: AudioContext | null = null;
+let myVoiceSource: AudioBufferSourceNode | null = null;
+
+function stopMyVoicePlayback() {
+  if (myVoiceSource) {
+    try {
+      myVoiceSource.stop();
+    } catch {
+      // Ignore
+    }
+    myVoiceSource = null;
+  }
+}
+
+/** Phát lại đoạn âm thanh người học vừa đọc (đã cắt khoảng lặng) */
+export function playRecordedVoice(buffer: Float32Array, sampleRate: number): void {
+  stopAnyVoiceAudio();
+  if (!buffer || buffer.length === 0) return;
+  try {
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!myVoiceContext || myVoiceContext.state === 'closed') myVoiceContext = new AudioCtx();
+    if (myVoiceContext.state === 'suspended') void myVoiceContext.resume();
+    const audioBuffer = myVoiceContext.createBuffer(1, buffer.length, sampleRate);
+    audioBuffer.copyToChannel(new Float32Array(buffer), 0);
+    const source = myVoiceContext.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(myVoiceContext.destination);
+    source.onended = () => {
+      if (myVoiceSource === source) myVoiceSource = null;
+    };
+    source.start();
+    myVoiceSource = source;
+  } catch (err) {
+    console.warn('Không phát lại được bản thu:', err);
+  }
+}
+
 export function stopAnyVoiceAudio() {
+  stopMyVoicePlayback();
   if (currentPlayingAudio) {
     try {
       currentPlayingAudio.pause();

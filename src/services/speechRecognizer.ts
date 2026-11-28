@@ -124,6 +124,19 @@ export class VietToneSpeechEngine {
   }
 
   /**
+   * Nạp một đoạn âm thanh có sẵn (file người dùng tải lên) và xử lý y như bản thu từ micro:
+   * cắt khoảng lặng, chuẩn hoá biên độ. Sau đó dùng getLastRecordedAudio()/getLastVadResult() như bình thường.
+   */
+  public loadExternalAudio(buffer: Float32Array, sampleRate: number): void {
+    const vadResult = VadPreprocessor.processAudio(buffer, sampleRate);
+    this.lastVadResult = vadResult;
+    this.lastRecordedAudio = {
+      buffer: vadResult.speechDetected ? vadResult.trimmedBuffer : buffer,
+      sampleRate,
+    };
+  }
+
+  /**
    * Dừng thu âm, gộp buffer và áp dụng VAD
    */
   public async stopListening(): Promise<void> {

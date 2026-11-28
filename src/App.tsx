@@ -43,6 +43,8 @@ import {
   playRandomEncourageAudio,
   playRandomPraiseAudio,
   stopAnyVoiceAudio,
+  playToneAudio,
+  playRecordedVoice,
   ENCOURAGE_VOICE_MESSAGES,
   PRAISE_VOICE_MESSAGES,
 } from './utils/audioSynthesizer';
@@ -65,6 +67,7 @@ import { TeacherReferenceModal } from './components/TeacherReferenceModal';
 import { ArchitectureModal } from './components/ArchitectureModal';
 import { ConfettiEffect } from './components/ConfettiEffect';
 import { VietToneHomeEmbedded } from './components/VietToneHomeEmbedded';
+import { decodeAudioFileToMono } from './utils/audioFile';
 import { getInitialRoute, navigateTo, getQueryParam, AppRoute } from './utils/router';
 
 import { ShieldCheck, Info } from 'lucide-react';
@@ -188,6 +191,11 @@ export default function App() {
 
   const listeningTimerRef = useRef<number | null>(null);
   const speechDetectedRef = useRef<boolean>(false);
+  // Có bản thu giọng đọc để người học phát lại, tự so với giọng mẫu
+  const [hasMyRecording, setHasMyRecording] = useState<boolean>(false);
+  // Hẹn giờ tự phát giọng mẫu khi Bé Lạc chưa chắc (huỷ nếu người học bấm đọc lại)
+  const autoSampleTimerRef = useRef<number | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const practiceIntroPlayedRef = useRef<boolean>(false);
 
   // Tự động phát âm thanh chào mừng "Bé Lạc đã sẵn sàng! Nhấn nút micro và đọc to từ" + từ mẫu khi tải trang luyện tập
@@ -297,6 +305,7 @@ export default function App() {
       // vì tiếng ù đều đều (quạt, điện) cho đường F0 đi ngang và sẽ bị nhận nhầm thành thanh ngang.
       const isBackgroundOnly =
         !!recordedAudio && recordedAudio.buffer.length > 0 && !!vadResult && !vadResult.speechDetected;
+      setHasMyRecording(!!recordedAudio && recordedAudio.buffer.length > 0 && !isBackgroundOnly);
 
       if (isBackgroundOnly && recordedAudio) {
         contour = {
@@ -443,9 +452,20 @@ export default function App() {
             setPraiseVoiceText(PRAISE_VOICE_MESSAGES[chosenPraiseIdx - 1]);
           }
         }, 320);
+      } else if (!assessment.isAiConfident) {
+        // CHƯA CHẮC: không đưa chỉ dẫn sửa (kể cả lời động viên bằng giọng có ý "tìm điểm khác biệt").
+        // Tự phát giọng mẫu để người học tự so, rồi đọc lại.
+        setPraiseVoiceText(null);
+        setEncourageVoiceText(null);
+        playCelebrationChime('encourage');
+        const toneId = selectedTone.id;
+        autoSampleTimerRef.current = window.setTimeout(() => {
+          autoSampleTimerRef.current = null;
+          playToneAudio(toneId);
+        }, 900);
       } else {
         setPraiseVoiceText(null);
-        // Chưa đọc đúng, hoặc app chưa đủ chắc chắn để khen
+        // Chắc chắn nhưng nghe giống thanh khác: động viên và gợi ý luyện lại
         // Phát âm thanh khích lệ nhẹ nhàng và ngẫu nhiên 1 trong 3 file audio hướng dẫn của Bé Lạc
         playCelebrationChime('encourage');
         window.setTimeout(() => {
@@ -462,8 +482,68 @@ export default function App() {
     }
   }, [selectedTone, refreshStorageData, knnModel]);
 
+  // Xoá kết quả lượt trước trước khi chấm lượt mới (micro hoặc file tải lên)
+  const resetForNewAttempt = () => {
+    if (autoSampleTimerRef.current) {
+      clearTimeout(autoSampleTimerRef.current);
+      autoSampleTimerRef.current = null;
+    }
+    stopAnyVoiceAudio();
+    setEncourageVoiceText(null);
+    setPraiseVoiceText(null);
+    setIsIntroActive(false);
+    setIsAnalyzing(false);
+    setPermissionError(null);
+    setUserContour(null);
+    setF0ScoreResult(null);
+    setFeedbackAssessment(null);
+    setTopToneName(null);
+    setTopToneScore(0);
+    setIsConfettiActive(false);
+    setHasMyRecording(false);
+    setUploadError(null);
+    speechDetectedRef.current = false;
+  };
+
+  // Nghe giọng mẫu của từ đang luyện
+  const handlePlayReference = () => {
+    if (autoSampleTimerRef.current) {
+      clearTimeout(autoSampleTimerRef.current);
+      autoSampleTimerRef.current = null;
+    }
+    playToneAudio(selectedTone.id);
+  };
+
+  // Nghe lại giọng mình vừa đọc
+  const handlePlayMyVoice = () => {
+    if (autoSampleTimerRef.current) {
+      clearTimeout(autoSampleTimerRef.current);
+      autoSampleTimerRef.current = null;
+    }
+    const rec = speechEngineInstance.getLastRecordedAudio();
+    if (rec) playRecordedVoice(rec.buffer, rec.sampleRate);
+  };
+
+  // Chấm một file ghi âm có sẵn (để kiểm thử và demo dự phòng khi phòng ồn hoặc micro hỏng)
+  const handleUploadAudioFile = async (file: File) => {
+    if (isListening || isAnalyzing) return;
+    resetForNewAttempt();
+    setIsAnalyzing(true);
+    try {
+      const { buffer, sampleRate } = await decodeAudioFileToMono(file);
+      speechEngineInstance.loadExternalAudio(buffer, sampleRate);
+    } catch (err) {
+      console.error('Không đọc được file âm thanh:', err);
+      setIsAnalyzing(false);
+      setUploadError('Không đọc được file âm thanh này. Hãy thử file WAV hoặc MP3.');
+      return;
+    }
+    await finalizeRecognition();
+  };
+
   // 4. Bắt đầu lắng nghe
   const handleStartListening = async () => {
+    resetForNewAttempt();
     stopAnyVoiceAudio();
     setEncourageVoiceText(null);
     setPraiseVoiceText(null);
@@ -617,6 +697,12 @@ export default function App() {
               userContour={userContour}
               f0ScoreResult={f0ScoreResult}
               onOpenAnalysis={() => setIsAnalysisOpen(true)}
+              onPlayReference={handlePlayReference}
+              onPlayMyVoice={handlePlayMyVoice}
+              hasMyRecording={hasMyRecording}
+              onUploadAudioFile={handleUploadAudioFile}
+              uploadError={uploadError}
+              isAnalyzing={isAnalyzing}
               encourageVoiceText={encourageVoiceText}
               praiseVoiceText={praiseVoiceText}
             />
