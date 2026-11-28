@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="Nhà thờ Đức Bà">
-<title>Nhà thờ Đức Bà</title>
-<rect x="20" y="134" width="160" height="8" rx="3" fill="#9A3412"/><rect x="56" y="70" width="88" height="64" fill="#E85D04"/><rect x="50" y="50" width="24" height="84" fill="#FF9100"/><rect x="126" y="50" width="24" height="84" fill="#FF9100"/><path d="M50 50 l12 -32 l12 32z M126 50 l12 -32 l12 32z" fill="#FFB703"/><path d="M88 134 v-28 a12 12 0 0 1 24 0 v28z" fill="#9A3412"/><circle cx="100" cy="86" r="9" fill="#FFF1D6"/>
-</svg>

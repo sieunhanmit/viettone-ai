@@ -12,7 +12,6 @@ import {
   MoreVertical,
   HelpCircle,
   GitBranch,
-  Map as MapIcon,
 } from 'lucide-react';
 import { StreakInfo } from '../../types';
 
@@ -25,8 +24,6 @@ interface MinimalHeaderProps {
   onOpenSettings: () => void;
   onOpenGuide: () => void;
   onOpenArchitecture?: () => void;
-  /** Mở Hành trình xuyên Việt */
-  onOpenJourney?: () => void;
   streakInfo: StreakInfo;
   soundFxEnabled: boolean;
   onToggleSoundFx: () => void;
@@ -43,7 +40,6 @@ export const MinimalHeader: React.FC<MinimalHeaderProps> = ({
   onOpenSettings,
   onOpenGuide,
   onOpenArchitecture,
-  onOpenJourney,
   streakInfo,
   soundFxEnabled,
   onToggleSoundFx,
@@ -106,17 +102,6 @@ export const MinimalHeader: React.FC<MinimalHeaderProps> = ({
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Quick Action Navigation on Desktop */}
           <nav className="hidden lg:flex items-center gap-1.5 bg-white/10 backdrop-blur-md p-1 rounded-2xl border border-white/15">
-            {onOpenJourney && (
-              <button
-                type="button"
-                onClick={onOpenJourney}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white/80 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
-                title="Hành trình xuyên Việt"
-              >
-                <MapIcon className="w-4 h-4 text-amber-300" />
-                <span>Hành trình</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={onOpenAnalysis}

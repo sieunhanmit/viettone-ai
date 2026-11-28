@@ -2,22 +2,17 @@
  * Simple client-side router for VietTone AI:
  * - '/' : Public Marketing & Product Landing Page
  * - '/app' : VietTone Learning Application
- * - '/hanh-trinh' : Hành trình xuyên Việt (đường học)
  * 
  * Supports browser history, back/forward buttons, and hash fallbacks.
  */
 
-export type AppRoute = '/' | '/app' | '/hanh-trinh';
+export type AppRoute = '/' | '/app';
 
 export const getInitialRoute = (): AppRoute => {
   if (typeof window === 'undefined') return '/';
   
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
-
-  if (path === '/hanh-trinh' || path.startsWith('/hanh-trinh/') || hash.startsWith('#/hanh-trinh')) {
-    return '/hanh-trinh';
-  }
 
   // If path is /app or hash is #/app or #app, go to /app
   if (path === '/app' || path.startsWith('/app/') || hash === '#/app' || hash === '#app') {
@@ -64,7 +59,7 @@ export const navigateTo = (route: AppRoute, queryParams?: Record<string, string>
     window.dispatchEvent(new PopStateEvent('popstate', { state: { route, queryParams } }));
   } catch {
     const hashSuffix = url.includes('?') ? '?' + url.split('?')[1] : '';
-    window.location.hash = route === '/' ? '#/' : `#${route}${hashSuffix}`;
+    window.location.hash = route === '/app' ? `#/app${hashSuffix}` : '#/';
   }
 };
 
