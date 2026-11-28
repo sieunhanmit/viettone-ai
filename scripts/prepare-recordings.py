@@ -11,7 +11,7 @@ File gốc KHÔNG bị sửa. Kết quả ghi ra 2 nơi:
                   (để so: app thật nghe tiếng chưa làm sạch, nên cần biết kết quả trên cả hai)
 
 Chạy (từ thư mục Viettone-AI-main):
-  python scripts/prepare-recordings.py --in ../data/raw/moi --out ../data/test/moi
+  python scripts/prepare-recordings.py --in ../new-data --out ../data/test/moi
 Thư mục vào phải có 6 thư mục con "Thanh ngang", "Thanh sắc", ... như hướng dẫn thu âm.
 """
 import argparse
@@ -29,7 +29,36 @@ import noisereduce as nr
 SR = 44100
 TONES = ["Thanh ngang", "Thanh sắc", "Thanh huyền", "Thanh hỏi", "Thanh ngã", "Thanh nặng"]
 AUDIO_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".webm", ".3gp", ".amr", ".flac")
+# Hai kiểu tên được chấp nhận:
+#   "chữ__TenNguoiDoc__01"         (theo hướng dẫn)
+#   "chữ - Tên người đọc"          (kiểu nhóm đang đặt, ví dụ "bò - Hà"), lần 2: "bò - Hà 2" hoặc "bò - Hà (2)"
 NAME_RE = re.compile(r"^(?P<word>[^_]+)__(?P<speaker>[A-Za-z0-9]+)__(?P<take>\d+)$")
+NAME_RE_DASH = re.compile(r"^(?P<word>\S+)\s*-\s*(?P<speaker>.+?)(?:\s*\(?(?P<take>\d+)\)?)?$")
+
+
+def ascii_name(name):
+    """'Hà' → 'Ha', 'Gia Huy' → 'GiaHuy' (tên người đọc trong tên file đầu ra)"""
+    s = unicodedata.normalize("NFD", name.replace("đ", "d").replace("Đ", "D"))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return "".join(part[:1].upper() + part[1:] for part in re.split(r"\s+", s.strip()) if part)
+
+
+class Parsed:
+    def __init__(self, word, speaker, take):
+        self.word, self.speaker, self.take = word, speaker, take
+
+    def group(self, k):
+        return getattr(self, k)
+
+
+def parse_name(stem):
+    m = NAME_RE.match(stem)
+    if m:
+        return Parsed(m.group("word"), m.group("speaker"), f"{int(m.group('take')):02d}")
+    m = NAME_RE_DASH.match(stem)
+    if m:
+        return Parsed(m.group("word").lower(), ascii_name(m.group("speaker")), f"{int(m.group('take') or 1):02d}")
+    return None
 
 
 def nfc(s):
@@ -72,7 +101,7 @@ def snr_db(x):
         return 0.0
     floor = max(np.percentile(r, 15), 1e-5)
     speech = r[r >= max(0.018, floor * 3)]
-    return float(20 * np.log10(speech.mean() / floor)) if len(speech) else 0.0
+    return float(min(60.0, 20 * np.log10(speech.mean() / floor))) if len(speech) else 0.0
 
 
 def denoise(x):
@@ -139,9 +168,11 @@ def main():
             if not fn.lower().endswith(AUDIO_EXT):
                 continue
             stem = nfc(os.path.splitext(fn)[0]).strip()
-            m = NAME_RE.match(stem)
+            m = parse_name(stem)
             if not m:
-                problems.append(f"{tone}/{fn}: tên chưa đúng mẫu 'chữ__TenNguoiDoc__01'")
+                problems.append(f"{tone}/{fn}: tên chưa đúng mẫu 'chữ - Tên' hoặc 'chữ__TenNguoiDoc__01'")
+            # Tên file đầu ra theo quy ước của công cụ chấm: chữ__NguoiDoc__lần
+            out_stem = f"{m.word}__{m.speaker}__{m.take}" if m else re.sub(r"\s+", "_", stem)
             src = os.path.join(src_dir, fn)
             try:
                 x = decode(src)
@@ -151,7 +182,7 @@ def main():
             dur0 = len(x) / SR
             snr0 = snr_db(x)
             # Bản gốc: chỉ đổi định dạng
-            write_wav(os.path.join(out_raw, tone, stem + ".wav"), x)
+            write_wav(os.path.join(out_raw, tone, out_stem + ".wav"), x)
             # Bản làm sạch
             y = x if args.no_denoise else denoise(x)
             y, found = trim(y)
@@ -167,9 +198,9 @@ def main():
                 note = "dài bất thường (có thể có 2 chữ trong 1 file)"
             if note:
                 problems.append(f"{tone}/{fn}: {note}")
-            write_wav(os.path.join(args.out, tone, stem + ".wav"), y)
+            write_wav(os.path.join(args.out, tone, out_stem + ".wav"), y)
             rows.append({
-                "thanh": tone, "file": stem + ".wav",
+                "thanh": tone, "file_goc": fn, "file": out_stem + ".wav",
                 "chu": m.group("word") if m else "", "nguoi_doc": m.group("speaker") if m else "",
                 "lan": m.group("take") if m else "",
                 "do_dai_goc_s": f"{dur0:.2f}", "do_dai_sau_s": f"{dur1:.2f}",
