@@ -1,0 +1,65 @@
+﻿subset,file,speaker,word,truth,predicted,correct,votes,voteShare,confident,f0Score,badge
+moi,Thanh huyền/bò__Ha__01.wav,Ha,bò,Thanh huyền,Thanh huyền,true,huyền:8 nặng:1,0.8888888888888888,true,94,Rất tốt
+moi,Thanh huyền/bò__Huy__01.wav,Huy,bò,Thanh huyền,Thanh huyền,true,huyền:7 nặng:2,0.7777777777777778,true,51,Rất tốt
+moi,Thanh huyền/bò__KhongTen__01.wav,KhongTen,bò,Thanh huyền,Thanh ngang,false,ngang:6 sắc:1 huyền:1 nặng:1,0.6666666666666666,false,81,Chưa đủ chắc chắn
+moi,Thanh huyền/hòa__Ha__01.wav,Ha,hòa,Thanh huyền,Thanh huyền,true,huyền:8 nặng:1,0.8888888888888888,true,84,Rất tốt
+moi,Thanh huyền/hòa__Huy__01.wav,Huy,hòa,Thanh huyền,Thanh ngã,false,sắc:3 hỏi:2 ngã:4,0.4444444444444444,false,48,Chưa đủ chắc chắn
+moi,Thanh huyền/hòa__KhongTen__01.wav,KhongTen,hòa,Thanh huyền,Thanh sắc,false,ngang:1 sắc:5 ngã:3,0.5555555555555556,false,64,Chưa đủ chắc chắn
+moi,Thanh hỏi/bỏ__Ha__01.wav,Ha,bỏ,Thanh hỏi,Thanh hỏi,true,sắc:1 hỏi:5 ngã:3,0.5555555555555556,false,58,Chưa đủ chắc chắn
+moi,Thanh hỏi/hỏa__Ha__01.wav,Ha,hỏa,Thanh hỏi,Thanh hỏi,true,hỏi:4 ngã:3 nặng:2,0.4444444444444444,false,51,Chưa đủ chắc chắn
+moi,Thanh ngang/bo__Ha__01.wav,Ha,bo,Thanh ngang,Thanh sắc,false,ngang:1 sắc:7 ngã:1,0.7777777777777778,true,69,Chưa đủ chắc chắn
+moi,Thanh ngang/bo__Huy__01.wav,Huy,bo,Thanh ngang,Thanh ngang,true,ngang:8 nặng:1,0.8888888888888888,true,90,Rất tốt
+moi,Thanh ngang/bo__KhongTen__01.wav,KhongTen,bo,Thanh ngang,Thanh ngang,true,ngang:5 sắc:1 hỏi:1 nặng:2,0.5555555555555556,false,70,Chưa đủ chắc chắn
+moi,Thanh ngang/hoa__Ha__01.wav,Ha,hoa,Thanh ngang,Thanh ngang,true,ngang:9,1,true,87,Rất tốt
+moi,Thanh ngang/hoa__Huy__01.wav,Huy,hoa,Thanh ngang,Thanh ngang,true,ngang:8 ngã:1,0.8888888888888888,true,82,Rất tốt
+moi,Thanh ngang/hoa__KhongTen__01.wav,KhongTen,hoa,Thanh ngang,Thanh hỏi,false,huyền:3 hỏi:4 nặng:2,0.4444444444444444,false,49,Chưa đủ chắc chắn
+moi,Thanh ngã/bõ__Ha__01.wav,Ha,bõ,Thanh ngã,Thanh sắc,false,sắc:4 hỏi:3 ngã:2,0.4444444444444444,false,74,Chưa đủ chắc chắn
+moi,Thanh ngã/bõ__Huy__01.wav,Huy,bõ,Thanh ngã,Thanh ngã,true,sắc:2 hỏi:3 ngã:4,0.4444444444444444,false,50,Chưa đủ chắc chắn
+moi,Thanh ngã/bõ__KhongTen__01.wav,KhongTen,bõ,Thanh ngã,Thanh ngang,false,ngang:4 sắc:1 hỏi:1 ngã:3,0.4444444444444444,false,56,Chưa đủ chắc chắn
+moi,Thanh ngã/hõa__Ha__01.wav,Ha,hõa,Thanh ngã,Thanh ngã,true,hỏi:3 ngã:6,0.6666666666666666,false,65,Chưa đủ chắc chắn
+moi,Thanh ngã/hõa__Huy__01.wav,Huy,hõa,Thanh ngã,Thanh ngã,true,ngang:1 huyền:1 hỏi:2 ngã:3 nặng:2,0.3333333333333333,false,58,Chưa đủ chắc chắn
+moi,Thanh ngã/hõa__KhongTen__01.wav,KhongTen,hõa,Thanh ngã,Thanh sắc,false,sắc:8 ngã:1,0.8888888888888888,true,56,Chưa đủ chắc chắn
+moi,Thanh nặng/bọ__Ha__01.wav,Ha,bọ,Thanh nặng,Thanh nặng,true,ngang:2 huyền:3 hỏi:1 nặng:3,0.3333333333333333,false,49,Chưa đủ chắc chắn
+moi,Thanh nặng/bọ__Huy__01.wav,Huy,bọ,Thanh nặng,Thanh ngang,false,ngang:9,1,true,49,Gợi ý cải thiện
+moi,Thanh nặng/bọ__KhongTen__01.wav,KhongTen,bọ,Thanh nặng,Thanh huyền,false,ngang:1 huyền:4 nặng:4,0.4444444444444444,false,68,Chưa đủ chắc chắn
+moi,Thanh nặng/họa__Ha__01.wav,Ha,họa,Thanh nặng,Thanh huyền,false,huyền:3 hỏi:3 nặng:3,0.3333333333333333,false,82,Chưa đủ chắc chắn
+moi,Thanh nặng/họa__Huy__01.wav,Huy,họa,Thanh nặng,Thanh ngang,false,ngang:9,1,true,52,Gợi ý cải thiện
+moi,Thanh nặng/họa__KhongTen__01.wav,KhongTen,họa,Thanh nặng,Thanh nặng,true,sắc:1 huyền:1 hỏi:1 nặng:6,0.6666666666666666,false,48,Chưa đủ chắc chắn
+moi,Thanh sắc/bó__Ha__01.wav,Ha,bó,Thanh sắc,Thanh sắc,true,ngang:1 sắc:5 ngã:2 nặng:1,0.5555555555555556,false,70,Chưa đủ chắc chắn
+moi,Thanh sắc/bó__Huy__01.wav,Huy,bó,Thanh sắc,Thanh sắc,true,sắc:8 ngã:1,0.8888888888888888,true,91,Rất tốt
+moi,Thanh sắc/bó__KhongTen__01.wav,KhongTen,bó,Thanh sắc,Thanh sắc,true,sắc:8 ngã:1,0.8888888888888888,true,61,Rất tốt
+moi,Thanh sắc/hóa__Ha__01.wav,Ha,hóa,Thanh sắc,Thanh sắc,true,sắc:5 hỏi:2 ngã:2,0.5555555555555556,false,79,Chưa đủ chắc chắn
+moi,Thanh sắc/hóa__Huy__01.wav,Huy,hóa,Thanh sắc,Thanh ngang,false,ngang:7 ngã:2,0.7777777777777778,true,57,Chưa đủ chắc chắn
+moi,Thanh sắc/hóa__KhongTen__01.wav,KhongTen,hóa,Thanh sắc,Thanh ngã,false,sắc:1 hỏi:2 ngã:5 nặng:1,0.5555555555555556,false,60,Chưa đủ chắc chắn
+moi_goc,Thanh huyền/bò__Ha__01.wav,Ha,bò,Thanh huyền,Thanh huyền,true,ngang:1 huyền:7 nặng:1,0.7777777777777778,true,95,Rất tốt
+moi_goc,Thanh huyền/bò__Huy__01.wav,Huy,bò,Thanh huyền,Thanh huyền,true,huyền:7 nặng:2,0.7777777777777778,true,52,Rất tốt
+moi_goc,Thanh huyền/bò__KhongTen__01.wav,KhongTen,bò,Thanh huyền,Thanh ngang,false,ngang:4 sắc:2 huyền:1 ngã:1 nặng:1,0.4444444444444444,false,82,Chưa đủ chắc chắn
+moi_goc,Thanh huyền/hòa__Ha__01.wav,Ha,hòa,Thanh huyền,Thanh huyền,true,huyền:8 nặng:1,0.8888888888888888,true,84,Rất tốt
+moi_goc,Thanh huyền/hòa__Huy__01.wav,Huy,hòa,Thanh huyền,Thanh hỏi,false,sắc:1 hỏi:5 ngã:2 nặng:1,0.5555555555555556,false,53,Chưa đủ chắc chắn
+moi_goc,Thanh huyền/hòa__KhongTen__01.wav,KhongTen,hòa,Thanh huyền,Thanh sắc,false,ngang:1 sắc:5 ngã:3,0.5555555555555556,false,64,Chưa đủ chắc chắn
+moi_goc,Thanh hỏi/bỏ__Ha__01.wav,Ha,bỏ,Thanh hỏi,Thanh hỏi,true,hỏi:5 ngã:4,0.5555555555555556,false,51,Chưa đủ chắc chắn
+moi_goc,Thanh hỏi/hỏa__Ha__01.wav,Ha,hỏa,Thanh hỏi,Thanh hỏi,true,sắc:1 hỏi:3 ngã:3 nặng:2,0.3333333333333333,false,48,Chưa đủ chắc chắn
+moi_goc,Thanh ngang/bo__Ha__01.wav,Ha,bo,Thanh ngang,Thanh sắc,false,ngang:1 sắc:6 ngã:1 nặng:1,0.6666666666666666,false,49,Chưa đủ chắc chắn
+moi_goc,Thanh ngang/bo__Huy__01.wav,Huy,bo,Thanh ngang,Thanh ngang,true,ngang:9,1,true,63,Rất tốt
+moi_goc,Thanh ngang/bo__KhongTen__01.wav,KhongTen,bo,Thanh ngang,Thanh nặng,false,ngang:3 nặng:6,0.6666666666666666,false,63,Chưa đủ chắc chắn
+moi_goc,Thanh ngang/hoa__Ha__01.wav,Ha,hoa,Thanh ngang,Thanh ngang,true,ngang:9,1,true,87,Rất tốt
+moi_goc,Thanh ngang/hoa__Huy__01.wav,Huy,hoa,Thanh ngang,Thanh ngang,true,ngang:8 ngã:1,0.8888888888888888,true,81,Rất tốt
+moi_goc,Thanh ngang/hoa__KhongTen__01.wav,KhongTen,hoa,Thanh ngang,Thanh hỏi,false,huyền:3 hỏi:4 nặng:2,0.4444444444444444,false,49,Chưa đủ chắc chắn
+moi_goc,Thanh ngã/bõ__Ha__01.wav,Ha,bõ,Thanh ngã,Thanh ngã,true,sắc:2 ngã:6 nặng:1,0.6666666666666666,false,41,Chưa đủ chắc chắn
+moi_goc,Thanh ngã/bõ__Huy__01.wav,Huy,bõ,Thanh ngã,Thanh sắc,false,sắc:4 hỏi:3 ngã:2,0.4444444444444444,false,50,Chưa đủ chắc chắn
+moi_goc,Thanh ngã/bõ__KhongTen__01.wav,KhongTen,bõ,Thanh ngã,Thanh ngã,true,ngang:1 hỏi:1 ngã:4 nặng:3,0.4444444444444444,false,68,Chưa đủ chắc chắn
+moi_goc,Thanh ngã/hõa__Ha__01.wav,Ha,hõa,Thanh ngã,Thanh ngã,true,hỏi:2 ngã:7,0.7777777777777778,true,65,Rất tốt
+moi_goc,Thanh ngã/hõa__Huy__01.wav,Huy,hõa,Thanh ngã,Thanh ngã,true,hỏi:3 ngã:5 nặng:1,0.5555555555555556,false,62,Chưa đủ chắc chắn
+moi_goc,Thanh ngã/hõa__KhongTen__01.wav,KhongTen,hõa,Thanh ngã,Thanh sắc,false,sắc:7 ngã:2,0.7777777777777778,true,56,Chưa đủ chắc chắn
+moi_goc,Thanh nặng/bọ__Ha__01.wav,Ha,bọ,Thanh nặng,Thanh hỏi,false,hỏi:4 ngã:2 nặng:3,0.4444444444444444,false,53,Chưa đủ chắc chắn
+moi_goc,Thanh nặng/bọ__Huy__01.wav,Huy,bọ,Thanh nặng,Thanh ngang,false,ngang:9,1,true,47,Gợi ý cải thiện
+moi_goc,Thanh nặng/bọ__KhongTen__01.wav,KhongTen,bọ,Thanh nặng,Thanh huyền,false,ngang:1 huyền:6 nặng:2,0.6666666666666666,false,67,Chưa đủ chắc chắn
+moi_goc,Thanh nặng/họa__Ha__01.wav,Ha,họa,Thanh nặng,Thanh nặng,true,huyền:2 hỏi:3 nặng:4,0.4444444444444444,false,78,Chưa đủ chắc chắn
+moi_goc,Thanh nặng/họa__Huy__01.wav,Huy,họa,Thanh nặng,Thanh ngang,false,ngang:9,1,true,52,Gợi ý cải thiện
+moi_goc,Thanh nặng/họa__KhongTen__01.wav,KhongTen,họa,Thanh nặng,Thanh nặng,true,huyền:3 hỏi:1 nặng:5,0.5555555555555556,false,51,Chưa đủ chắc chắn
+moi_goc,Thanh sắc/bó__Ha__01.wav,Ha,bó,Thanh sắc,Thanh sắc,true,ngang:1 sắc:5 ngã:2 nặng:1,0.5555555555555556,false,71,Chưa đủ chắc chắn
+moi_goc,Thanh sắc/bó__Huy__01.wav,Huy,bó,Thanh sắc,Thanh sắc,true,sắc:8 ngã:1,0.8888888888888888,true,91,Rất tốt
+moi_goc,Thanh sắc/bó__KhongTen__01.wav,KhongTen,bó,Thanh sắc,Thanh sắc,true,sắc:7 ngã:2,0.7777777777777778,true,90,Rất tốt
+moi_goc,Thanh sắc/hóa__Ha__01.wav,Ha,hóa,Thanh sắc,Thanh hỏi,false,hỏi:4 ngã:4 nặng:1,0.4444444444444444,false,51,Chưa đủ chắc chắn
+moi_goc,Thanh sắc/hóa__Huy__01.wav,Huy,hóa,Thanh sắc,Thanh ngang,false,ngang:7 ngã:2,0.7777777777777778,true,57,Chưa đủ chắc chắn
+moi_goc,Thanh sắc/hóa__KhongTen__01.wav,KhongTen,hóa,Thanh sắc,Thanh ngã,false,hỏi:3 ngã:4 nặng:2,0.4444444444444444,false,57,Chưa đủ chắc chắn

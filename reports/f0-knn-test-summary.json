@@ -1,37 +1,37 @@
 {
-  "evaluatedAt": "2026-11-28T02:00:48.218Z",
+  "evaluatedAt": "2026-11-28T03:42:38.259Z",
   "model": {
-    "source": "data/train/round4",
+    "source": "data/train/round5",
     "k": 9,
     "weights": {
       "shape": 1,
       "duration": 1,
-      "gap": 8,
+      "gap": 4,
       "dynamics": 0
     },
-    "samples": 416
+    "samples": 463
   },
   "results": {
     "tts": {
       "total": 75,
-      "correct": 33,
-      "accuracy": 0.44,
+      "correct": 35,
+      "accuracy": 0.467,
       "ci95": [
-        0.333,
-        0.553
+        0.358,
+        0.578
       ],
       "confident": 6,
-      "confidentCorrect": 4,
+      "confidentCorrect": 3,
       "noF0": 0,
       "tmBaseline": "19–31%"
     },
     "that": {
       "total": 24,
-      "correct": 11,
-      "accuracy": 0.458,
+      "correct": 10,
+      "accuracy": 0.417,
       "ci95": [
-        0.279,
-        0.649
+        0.245,
+        0.612
       ],
       "confident": 6,
       "confidentCorrect": 4,

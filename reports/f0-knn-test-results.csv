@@ -7,94 +7,94 @@ tts,Thanh huyền/là__Nam-ThucDoan__orig.wav,Nam-ThucDoan,là,Thanh huyền,Tha
 tts,Thanh huyền/mà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mà,Thanh huyền,Thanh nặng,false,ngang:1 huyền:3 hỏi:2 nặng:3,0.3333333333333333,false,91,Chưa đủ chắc chắn
 tts,Thanh huyền/mà__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mà,Thanh huyền,Thanh hỏi,false,ngang:1 huyền:2 hỏi:4 nặng:2,0.4444444444444444,false,85,Chưa đủ chắc chắn
 tts,Thanh huyền/mài__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mài,Thanh huyền,Thanh nặng,false,huyền:1 hỏi:4 nặng:4,0.4444444444444444,false,80,Chưa đủ chắc chắn
-tts,Thanh huyền/mài__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mài,Thanh huyền,Thanh huyền,true,ngang:2 huyền:3 hỏi:2 nặng:2,0.3333333333333333,false,89,Chưa đủ chắc chắn
-tts,Thanh huyền/mài__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mài,Thanh huyền,Thanh huyền,true,huyền:7 hỏi:2,0.7777777777777778,true,88,Rất tốt
-tts,Thanh huyền/tà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tà,Thanh huyền,Thanh nặng,false,huyền:1 hỏi:2 nặng:6,0.6666666666666666,false,87,Chưa đủ chắc chắn
-tts,Thanh huyền/tà__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tà,Thanh huyền,Thanh hỏi,false,ngang:1 huyền:2 hỏi:5 nặng:1,0.5555555555555556,false,82,Chưa đủ chắc chắn
+tts,Thanh huyền/mài__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mài,Thanh huyền,Thanh hỏi,false,ngang:1 huyền:3 hỏi:3 nặng:2,0.3333333333333333,false,89,Chưa đủ chắc chắn
+tts,Thanh huyền/mài__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mài,Thanh huyền,Thanh huyền,true,ngang:1 huyền:6 hỏi:2,0.6666666666666666,false,88,Chưa đủ chắc chắn
+tts,Thanh huyền/tà__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tà,Thanh huyền,Thanh nặng,false,huyền:1 hỏi:1 nặng:7,0.7777777777777778,true,87,Chưa đủ chắc chắn
+tts,Thanh huyền/tà__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tà,Thanh huyền,Thanh hỏi,false,huyền:2 hỏi:6 nặng:1,0.6666666666666666,false,82,Chưa đủ chắc chắn
 tts,Thanh huyền/tà__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tà,Thanh huyền,Thanh hỏi,false,huyền:2 hỏi:5 nặng:2,0.5555555555555556,false,81,Chưa đủ chắc chắn
 tts,Thanh hỏi/bả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bả,Thanh hỏi,Thanh hỏi,true,ngang:1 huyền:2 hỏi:3 ngã:1 nặng:2,0.3333333333333333,false,47,Chưa đủ chắc chắn
-tts,Thanh hỏi/bả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bả,Thanh hỏi,Thanh sắc,false,ngang:2 sắc:4 hỏi:1 nặng:2,0.4444444444444444,false,53,Chưa đủ chắc chắn
-tts,Thanh hỏi/lả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lả,Thanh hỏi,Thanh hỏi,true,huyền:2 hỏi:4 ngã:1 nặng:2,0.4444444444444444,false,35,Chưa đủ chắc chắn
+tts,Thanh hỏi/bả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bả,Thanh hỏi,Thanh sắc,false,ngang:2 sắc:3 hỏi:1 ngã:1 nặng:2,0.3333333333333333,false,53,Chưa đủ chắc chắn
+tts,Thanh hỏi/lả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lả,Thanh hỏi,Thanh hỏi,true,huyền:2 hỏi:4 ngã:1 nặng:2,0.4444444444444444,false,36,Chưa đủ chắc chắn
 tts,Thanh hỏi/lả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lả,Thanh hỏi,Thanh huyền,false,ngang:2 sắc:1 huyền:4 ngã:1 nặng:1,0.4444444444444444,false,37,Chưa đủ chắc chắn
 tts,Thanh hỏi/lả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lả,Thanh hỏi,Thanh ngang,false,ngang:6 sắc:2 nặng:1,0.6666666666666666,false,52,Chưa đủ chắc chắn
-tts,Thanh hỏi/mả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mả,Thanh hỏi,Thanh hỏi,true,ngang:1 huyền:2 hỏi:4 nặng:2,0.4444444444444444,false,50,Chưa đủ chắc chắn
+tts,Thanh hỏi/mả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mả,Thanh hỏi,Thanh hỏi,true,ngang:1 huyền:3 hỏi:3 nặng:2,0.3333333333333333,false,48,Chưa đủ chắc chắn
 tts,Thanh hỏi/mả__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mả,Thanh hỏi,Thanh huyền,false,ngang:2 huyền:3 hỏi:2 nặng:2,0.3333333333333333,false,62,Chưa đủ chắc chắn
 tts,Thanh hỏi/mải__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mải,Thanh hỏi,Thanh hỏi,true,huyền:2 hỏi:6 nặng:1,0.6666666666666666,false,41,Chưa đủ chắc chắn
-tts,Thanh hỏi/mải__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mải,Thanh hỏi,Thanh nặng,false,ngang:1 sắc:3 hỏi:1 ngã:1 nặng:3,0.3333333333333333,false,75,Chưa đủ chắc chắn
-tts,Thanh hỏi/tả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tả,Thanh hỏi,Thanh nặng,false,huyền:2 hỏi:1 nặng:6,0.6666666666666666,false,49,Chưa đủ chắc chắn
+tts,Thanh hỏi/mải__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mải,Thanh hỏi,Thanh nặng,false,ngang:1 sắc:2 hỏi:1 ngã:2 nặng:3,0.3333333333333333,false,75,Chưa đủ chắc chắn
+tts,Thanh hỏi/tả__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tả,Thanh hỏi,Thanh nặng,false,huyền:2 hỏi:1 nặng:6,0.6666666666666666,false,50,Chưa đủ chắc chắn
 tts,Thanh hỏi/tả__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tả,Thanh hỏi,Thanh hỏi,true,huyền:2 hỏi:7,0.7777777777777778,true,46,Rất tốt
 tts,Thanh ngang/ba__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ba,Thanh ngang,Thanh ngang,true,ngang:4 sắc:1 huyền:1 hỏi:1 ngã:1 nặng:1,0.4444444444444444,false,83,Chưa đủ chắc chắn
-tts,Thanh ngang/ba__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ba,Thanh ngang,Thanh ngang,true,ngang:6 huyền:2 nặng:1,0.6666666666666666,false,89,Chưa đủ chắc chắn
-tts,Thanh ngang/ba__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ba,Thanh ngang,Thanh ngang,true,ngang:7 huyền:2,0.7777777777777778,true,86,Rất tốt
-tts,Thanh ngang/la__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,la,Thanh ngang,Thanh ngang,true,ngang:7 huyền:1 nặng:1,0.7777777777777778,true,86,Rất tốt
-tts,Thanh ngang/ma__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ma,Thanh ngang,Thanh hỏi,false,huyền:2 hỏi:4 nặng:3,0.4444444444444444,false,40,Chưa đủ chắc chắn
+tts,Thanh ngang/ba__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ba,Thanh ngang,Thanh ngang,true,ngang:5 sắc:1 huyền:2 nặng:1,0.5555555555555556,false,88,Chưa đủ chắc chắn
+tts,Thanh ngang/ba__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ba,Thanh ngang,Thanh ngang,true,ngang:7 sắc:1 huyền:1,0.7777777777777778,true,86,Rất tốt
+tts,Thanh ngang/la__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,la,Thanh ngang,Thanh ngang,true,ngang:8 nặng:1,0.8888888888888888,true,86,Rất tốt
+tts,Thanh ngang/ma__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ma,Thanh ngang,Thanh hỏi,false,huyền:2 hỏi:4 nặng:3,0.4444444444444444,false,41,Chưa đủ chắc chắn
 tts,Thanh ngang/ma__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ma,Thanh ngang,Thanh ngang,true,ngang:6 huyền:2 nặng:1,0.6666666666666666,false,84,Chưa đủ chắc chắn
 tts,Thanh ngang/ma__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ma,Thanh ngang,Thanh ngang,true,ngang:6 huyền:3,0.6666666666666666,false,67,Chưa đủ chắc chắn
 tts,Thanh ngang/mai__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mai,Thanh ngang,Thanh ngang,true,ngang:5 huyền:2 nặng:2,0.5555555555555556,false,72,Chưa đủ chắc chắn
-tts,Thanh ngang/mai__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mai,Thanh ngang,Thanh ngang,true,ngang:5 sắc:1 huyền:1 nặng:2,0.5555555555555556,false,78,Chưa đủ chắc chắn
+tts,Thanh ngang/mai__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mai,Thanh ngang,Thanh ngang,true,ngang:4 sắc:1 huyền:2 nặng:2,0.4444444444444444,false,78,Chưa đủ chắc chắn
 tts,Thanh ngang/mai__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mai,Thanh ngang,Thanh huyền,false,ngang:3 huyền:3 hỏi:2 nặng:1,0.3333333333333333,false,58,Chưa đủ chắc chắn
 tts,Thanh ngang/ta__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,ta,Thanh ngang,Thanh nặng,false,ngang:1 huyền:3 hỏi:2 nặng:3,0.3333333333333333,false,53,Chưa đủ chắc chắn
 tts,Thanh ngang/ta__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,ta,Thanh ngang,Thanh ngang,true,ngang:4 huyền:2 nặng:3,0.4444444444444444,false,61,Chưa đủ chắc chắn
 tts,Thanh ngang/ta__Nam-ThucDoan__orig.wav,Nam-ThucDoan,ta,Thanh ngang,Thanh hỏi,false,ngang:2 sắc:1 huyền:2 hỏi:2 nặng:2,0.2222222222222222,false,47,Chưa đủ chắc chắn
-tts,Thanh ngã/bã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bã,Thanh ngã,Thanh sắc,false,sắc:7 ngã:2,0.7777777777777778,true,79,Chưa đủ chắc chắn
+tts,Thanh ngã/bã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bã,Thanh ngã,Thanh sắc,false,sắc:7 ngã:2,0.7777777777777778,true,80,Chưa đủ chắc chắn
 tts,Thanh ngã/bã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bã,Thanh ngã,Thanh sắc,false,sắc:6 ngã:3,0.6666666666666666,false,84,Chưa đủ chắc chắn
-tts,Thanh ngã/bã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bã,Thanh ngã,Thanh ngã,true,sắc:3 hỏi:1 ngã:5,0.5555555555555556,false,92,Chưa đủ chắc chắn
+tts,Thanh ngã/bã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bã,Thanh ngã,Thanh ngã,true,sắc:2 hỏi:2 ngã:5,0.5555555555555556,false,92,Chưa đủ chắc chắn
 tts,Thanh ngã/lã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lã,Thanh ngã,Thanh sắc,false,sắc:5 hỏi:1 ngã:3,0.5555555555555556,false,89,Chưa đủ chắc chắn
 tts,Thanh ngã/lã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lã,Thanh ngã,Thanh sắc,false,sắc:6 hỏi:1 ngã:2,0.6666666666666666,false,80,Chưa đủ chắc chắn
-tts,Thanh ngã/lã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lã,Thanh ngã,Thanh hỏi,false,sắc:3 hỏi:3 ngã:2 nặng:1,0.3333333333333333,false,74,Chưa đủ chắc chắn
-tts,Thanh ngã/mã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mã,Thanh ngã,Thanh sắc,false,sắc:6 ngã:3,0.6666666666666666,false,83,Chưa đủ chắc chắn
-tts,Thanh ngã/mã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mã,Thanh ngã,Thanh sắc,false,sắc:4 hỏi:1 ngã:4,0.4444444444444444,false,87,Chưa đủ chắc chắn
-tts,Thanh ngã/mã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mã,Thanh ngã,Thanh hỏi,false,sắc:3 hỏi:4 ngã:2,0.4444444444444444,false,78,Chưa đủ chắc chắn
-tts,Thanh ngã/mãi__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mãi,Thanh ngã,Thanh ngã,true,ngang:1 sắc:2 hỏi:1 ngã:4 nặng:1,0.4444444444444444,false,89,Chưa đủ chắc chắn
+tts,Thanh ngã/lã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lã,Thanh ngã,Thanh hỏi,false,sắc:3 hỏi:4 ngã:2,0.4444444444444444,false,74,Chưa đủ chắc chắn
+tts,Thanh ngã/mã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mã,Thanh ngã,Thanh sắc,false,sắc:6 ngã:3,0.6666666666666666,false,84,Chưa đủ chắc chắn
+tts,Thanh ngã/mã__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mã,Thanh ngã,Thanh sắc,false,sắc:5 hỏi:1 ngã:3,0.5555555555555556,false,86,Chưa đủ chắc chắn
+tts,Thanh ngã/mã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mã,Thanh ngã,Thanh hỏi,false,sắc:3 hỏi:4 ngã:2,0.4444444444444444,false,79,Chưa đủ chắc chắn
+tts,Thanh ngã/mãi__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mãi,Thanh ngã,Thanh ngã,true,ngang:1 sắc:3 hỏi:1 ngã:3 nặng:1,0.3333333333333333,false,89,Chưa đủ chắc chắn
 tts,Thanh ngã/mãi__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mãi,Thanh ngã,Thanh sắc,false,sắc:7 ngã:2,0.7777777777777778,true,82,Chưa đủ chắc chắn
-tts,Thanh ngã/mãi__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mãi,Thanh ngã,Thanh nặng,false,hỏi:4 nặng:5,0.5555555555555556,false,78,Chưa đủ chắc chắn
-tts,Thanh ngã/tã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tã,Thanh ngã,Thanh sắc,false,sắc:4 hỏi:1 ngã:3 nặng:1,0.4444444444444444,false,74,Chưa đủ chắc chắn
-tts,Thanh ngã/tã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tã,Thanh ngã,Thanh sắc,false,sắc:4 hỏi:2 ngã:3,0.4444444444444444,false,71,Chưa đủ chắc chắn
-tts,Thanh nặng/bạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bạ,Thanh nặng,Thanh ngang,false,ngang:4 huyền:2 nặng:3,0.4444444444444444,false,58,Chưa đủ chắc chắn
-tts,Thanh nặng/lạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lạ,Thanh nặng,Thanh ngang,false,ngang:4 sắc:1 huyền:2 nặng:2,0.4444444444444444,false,46,Chưa đủ chắc chắn
+tts,Thanh ngã/mãi__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mãi,Thanh ngã,Thanh nặng,false,hỏi:4 nặng:5,0.5555555555555556,false,77,Chưa đủ chắc chắn
+tts,Thanh ngã/tã__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tã,Thanh ngã,Thanh ngã,true,sắc:3 hỏi:1 ngã:4 nặng:1,0.4444444444444444,false,75,Chưa đủ chắc chắn
+tts,Thanh ngã/tã__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tã,Thanh ngã,Thanh sắc,false,sắc:5 hỏi:2 ngã:2,0.5555555555555556,false,72,Chưa đủ chắc chắn
+tts,Thanh nặng/bạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,bạ,Thanh nặng,Thanh nặng,true,ngang:2 sắc:1 huyền:2 hỏi:1 nặng:3,0.3333333333333333,false,57,Chưa đủ chắc chắn
+tts,Thanh nặng/lạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lạ,Thanh nặng,Thanh nặng,true,ngang:3 sắc:1 huyền:2 nặng:3,0.3333333333333333,false,47,Chưa đủ chắc chắn
 tts,Thanh nặng/lạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lạ,Thanh nặng,Thanh ngang,false,ngang:6 huyền:1 nặng:2,0.6666666666666666,false,65,Chưa đủ chắc chắn
-tts,Thanh nặng/lạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lạ,Thanh nặng,Thanh huyền,false,huyền:5 hỏi:3 nặng:1,0.5555555555555556,false,92,Chưa đủ chắc chắn
-tts,Thanh nặng/mạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mạ,Thanh nặng,Thanh hỏi,false,huyền:2 hỏi:5 nặng:2,0.5555555555555556,false,89,Chưa đủ chắc chắn
-tts,Thanh nặng/mạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mạ,Thanh nặng,Thanh hỏi,false,ngang:1 huyền:2 hỏi:3 nặng:3,0.3333333333333333,false,44,Chưa đủ chắc chắn
-tts,Thanh nặng/mạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mạ,Thanh nặng,Thanh huyền,false,ngang:1 huyền:4 hỏi:2 nặng:2,0.4444444444444444,false,46,Chưa đủ chắc chắn
+tts,Thanh nặng/lạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lạ,Thanh nặng,Thanh huyền,false,ngang:1 huyền:4 hỏi:3 nặng:1,0.4444444444444444,false,92,Chưa đủ chắc chắn
+tts,Thanh nặng/mạ__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mạ,Thanh nặng,Thanh hỏi,false,huyền:2 hỏi:5 nặng:2,0.5555555555555556,false,88,Chưa đủ chắc chắn
+tts,Thanh nặng/mạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mạ,Thanh nặng,Thanh huyền,false,ngang:2 huyền:5 hỏi:2,0.5555555555555556,false,42,Chưa đủ chắc chắn
+tts,Thanh nặng/mạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mạ,Thanh nặng,Thanh huyền,false,huyền:4 hỏi:3 nặng:2,0.4444444444444444,false,46,Chưa đủ chắc chắn
 tts,Thanh nặng/mại__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mại,Thanh nặng,Thanh huyền,false,ngang:1 huyền:3 hỏi:2 ngã:1 nặng:2,0.3333333333333333,false,84,Chưa đủ chắc chắn
 tts,Thanh nặng/mại__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mại,Thanh nặng,Thanh nặng,true,huyền:2 hỏi:2 nặng:5,0.5555555555555556,false,84,Chưa đủ chắc chắn
 tts,Thanh nặng/tạ__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,tạ,Thanh nặng,Thanh nặng,true,ngang:2 sắc:1 huyền:1 hỏi:1 nặng:4,0.4444444444444444,false,73,Chưa đủ chắc chắn
 tts,Thanh nặng/tạ__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tạ,Thanh nặng,Thanh nặng,true,huyền:1 hỏi:3 nặng:5,0.5555555555555556,false,97,Chưa đủ chắc chắn
-tts,Thanh sắc/bá__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bá,Thanh sắc,Thanh ngã,false,sắc:3 hỏi:2 ngã:4,0.4444444444444444,false,90,Chưa đủ chắc chắn
+tts,Thanh sắc/bá__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,bá,Thanh sắc,Thanh sắc,true,sắc:4 hỏi:2 ngã:3,0.4444444444444444,false,90,Chưa đủ chắc chắn
 tts,Thanh sắc/bá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,bá,Thanh sắc,Thanh sắc,true,sắc:5 ngã:4,0.5555555555555556,false,76,Chưa đủ chắc chắn
-tts,Thanh sắc/lá__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lá,Thanh sắc,Thanh sắc,true,ngang:1 sắc:4 hỏi:1 ngã:2 nặng:1,0.4444444444444444,false,62,Chưa đủ chắc chắn
+tts,Thanh sắc/lá__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,lá,Thanh sắc,Thanh sắc,true,ngang:1 sắc:4 hỏi:1 ngã:1 nặng:2,0.4444444444444444,false,62,Chưa đủ chắc chắn
 tts,Thanh sắc/lá__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,lá,Thanh sắc,Thanh sắc,true,ngang:2 sắc:4 hỏi:1 ngã:1 nặng:1,0.4444444444444444,false,78,Chưa đủ chắc chắn
 tts,Thanh sắc/lá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,lá,Thanh sắc,Thanh sắc,true,sắc:6 hỏi:1 ngã:2,0.6666666666666666,false,71,Chưa đủ chắc chắn
-tts,Thanh sắc/má__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,má,Thanh sắc,Thanh ngang,false,ngang:4 huyền:1 hỏi:1 ngã:1 nặng:2,0.4444444444444444,false,56,Chưa đủ chắc chắn
-tts,Thanh sắc/má__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,má,Thanh sắc,Thanh sắc,true,sắc:5 ngã:4,0.5555555555555556,false,91,Chưa đủ chắc chắn
+tts,Thanh sắc/má__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,má,Thanh sắc,Thanh nặng,false,ngang:2 huyền:1 hỏi:1 ngã:1 nặng:4,0.4444444444444444,false,56,Chưa đủ chắc chắn
+tts,Thanh sắc/má__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,má,Thanh sắc,Thanh sắc,true,sắc:5 ngã:4,0.5555555555555556,false,89,Chưa đủ chắc chắn
 tts,Thanh sắc/má__Nam-ThucDoan__orig.wav,Nam-ThucDoan,má,Thanh sắc,Thanh hỏi,false,sắc:3 hỏi:4 ngã:2,0.4444444444444444,false,82,Chưa đủ chắc chắn
 tts,Thanh sắc/mái__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,mái,Thanh sắc,Thanh sắc,true,ngang:1 sắc:4 hỏi:1 ngã:1 nặng:2,0.4444444444444444,false,77,Chưa đủ chắc chắn
 tts,Thanh sắc/mái__Bac-QuynhAnh__orig.wav,Bac-QuynhAnh,mái,Thanh sắc,Thanh sắc,true,sắc:4 hỏi:2 ngã:3,0.4444444444444444,false,77,Chưa đủ chắc chắn
-tts,Thanh sắc/mái__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mái,Thanh sắc,Thanh sắc,true,sắc:5 ngã:4,0.5555555555555556,false,92,Chưa đủ chắc chắn
+tts,Thanh sắc/mái__Nam-ThucDoan__orig.wav,Nam-ThucDoan,mái,Thanh sắc,Thanh sắc,true,sắc:6 ngã:3,0.6666666666666666,false,96,Chưa đủ chắc chắn
 tts,Thanh sắc/tá__Bac-NgocHuyen__orig.wav,Bac-NgocHuyen,tá,Thanh sắc,Thanh sắc,true,ngang:3 sắc:3 hỏi:1 ngã:1 nặng:1,0.3333333333333333,false,57,Chưa đủ chắc chắn
-tts,Thanh sắc/tá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tá,Thanh sắc,Thanh sắc,true,sắc:5 ngã:4,0.5555555555555556,false,90,Chưa đủ chắc chắn
-that,Thanh huyền/mà__ThuAm__027.wav,ThuAm,mà,Thanh huyền,Thanh ngang,false,ngang:7 nặng:2,0.7777777777777778,true,37,Chưa đủ chắc chắn
-that,Thanh huyền/mà__ThuAm__087.wav,ThuAm,mà,Thanh huyền,Thanh huyền,true,huyền:8 nặng:1,0.8888888888888888,true,83,Rất tốt
-that,Thanh huyền/mà__ThuAm__088.wav,ThuAm,mà,Thanh huyền,Thanh nặng,false,huyền:4 hỏi:1 nặng:4,0.4444444444444444,false,68,Chưa đủ chắc chắn
+tts,Thanh sắc/tá__Nam-ThucDoan__orig.wav,Nam-ThucDoan,tá,Thanh sắc,Thanh ngã,false,sắc:4 ngã:5,0.5555555555555556,false,90,Chưa đủ chắc chắn
+that,Thanh huyền/mà__ThuAm__027.wav,ThuAm,mà,Thanh huyền,Thanh ngang,false,ngang:6 huyền:2 nặng:1,0.6666666666666666,false,42,Chưa đủ chắc chắn
+that,Thanh huyền/mà__ThuAm__087.wav,ThuAm,mà,Thanh huyền,Thanh huyền,true,huyền:9,1,true,83,Rất tốt
+that,Thanh huyền/mà__ThuAm__088.wav,ThuAm,mà,Thanh huyền,Thanh huyền,true,huyền:6 nặng:3,0.6666666666666666,false,70,Chưa đủ chắc chắn
 that,Thanh hỏi/mả__ThuAm__002.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,false,ngang:1 sắc:1 hỏi:2 ngã:5,0.5555555555555556,false,44,Chưa đủ chắc chắn
-that,Thanh hỏi/mả__ThuAm__043.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,false,sắc:1 hỏi:1 ngã:4 nặng:3,0.4444444444444444,false,64,Chưa đủ chắc chắn
-that,Thanh hỏi/mả__ThuAm__106.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,false,hỏi:4 ngã:5,0.5555555555555556,false,55,Chưa đủ chắc chắn
-that,Thanh ngang/ma__ThuAm__009.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:4 huyền:2 nặng:3,0.4444444444444444,false,60,Chưa đủ chắc chắn
-that,Thanh ngang/ma__ThuAm__020.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:7 nặng:2,0.7777777777777778,true,74,Rất tốt
-that,Thanh ngang/ma__ThuAm__030.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:8 nặng:1,0.8888888888888888,true,85,Rất tốt
-that,Thanh ngang/ma__ThuAm__037.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:4 huyền:1 hỏi:1 nặng:3,0.4444444444444444,false,72,Chưa đủ chắc chắn
+that,Thanh hỏi/mả__ThuAm__043.wav,ThuAm,mả,Thanh hỏi,Thanh hỏi,true,hỏi:5 ngã:3 nặng:1,0.5555555555555556,false,67,Chưa đủ chắc chắn
+that,Thanh hỏi/mả__ThuAm__106.wav,ThuAm,mả,Thanh hỏi,Thanh ngã,false,hỏi:2 ngã:7,0.7777777777777778,true,57,Chưa đủ chắc chắn
+that,Thanh ngang/ma__ThuAm__009.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:5 hỏi:1 nặng:3,0.5555555555555556,false,59,Chưa đủ chắc chắn
+that,Thanh ngang/ma__ThuAm__020.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:7 nặng:2,0.7777777777777778,true,73,Rất tốt
+that,Thanh ngang/ma__ThuAm__030.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:7 huyền:1 nặng:1,0.7777777777777778,true,85,Rất tốt
+that,Thanh ngang/ma__ThuAm__037.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:6 huyền:1 nặng:2,0.6666666666666666,false,73,Chưa đủ chắc chắn
 that,Thanh ngang/ma__ThuAm__066.wav,ThuAm,ma,Thanh ngang,Thanh ngang,true,ngang:8 hỏi:1,0.8888888888888888,true,61,Rất tốt
-that,Thanh ngã/mã__ThuAm__010.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,false,ngang:1 sắc:2 hỏi:2 ngã:2 nặng:2,0.2222222222222222,false,47,Chưa đủ chắc chắn
-that,Thanh ngã/mã__ThuAm__020.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,false,ngang:1 sắc:2 hỏi:2 ngã:2 nặng:2,0.2222222222222222,false,47,Chưa đủ chắc chắn
-that,Thanh ngã/mã__ThuAm__039.wav,ThuAm,mã,Thanh ngã,Thanh ngã,true,sắc:2 hỏi:3 ngã:4,0.4444444444444444,false,60,Chưa đủ chắc chắn
+that,Thanh ngã/mã__ThuAm__010.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,false,ngang:1 sắc:2 huyền:1 hỏi:3 ngã:2,0.3333333333333333,false,48,Chưa đủ chắc chắn
+that,Thanh ngã/mã__ThuAm__020.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,false,ngang:1 sắc:2 huyền:1 hỏi:3 ngã:2,0.3333333333333333,false,48,Chưa đủ chắc chắn
+that,Thanh ngã/mã__ThuAm__039.wav,ThuAm,mã,Thanh ngã,Thanh sắc,false,sắc:5 hỏi:1 ngã:3,0.5555555555555556,false,59,Chưa đủ chắc chắn
 that,Thanh ngã/mã__ThuAm__055.wav,ThuAm,mã,Thanh ngã,Thanh sắc,false,sắc:5 hỏi:2 ngã:2,0.5555555555555556,false,60,Chưa đủ chắc chắn
-that,Thanh ngã/mã__ThuAm__063.wav,ThuAm,mã,Thanh ngã,Thanh sắc,false,ngang:1 sắc:6 hỏi:1 ngã:1,0.6666666666666666,false,54,Chưa đủ chắc chắn
-that,Thanh ngã/mã__ThuAm__098.wav,ThuAm,mã,Thanh ngã,Thanh ngã,true,sắc:1 hỏi:3 ngã:5,0.5555555555555556,false,64,Chưa đủ chắc chắn
-that,Thanh nặng/mạ__ThuAm__012.wav,ThuAm,mạ,Thanh nặng,Thanh sắc,false,sắc:3 huyền:1 hỏi:1 ngã:2 nặng:2,0.3333333333333333,false,38,Chưa đủ chắc chắn
-that,Thanh nặng/mạ__ThuAm__027.wav,ThuAm,mạ,Thanh nặng,Thanh nặng,true,ngang:1 huyền:2 hỏi:2 nặng:4,0.4444444444444444,false,49,Chưa đủ chắc chắn
-that,Thanh nặng/mạ__ThuAm__067.wav,ThuAm,mạ,Thanh nặng,Thanh nặng,true,ngang:1 huyền:2 hỏi:2 nặng:4,0.4444444444444444,false,49,Chưa đủ chắc chắn
+that,Thanh ngã/mã__ThuAm__063.wav,ThuAm,mã,Thanh ngã,Thanh sắc,false,ngang:1 sắc:5 ngã:3,0.5555555555555556,false,56,Chưa đủ chắc chắn
+that,Thanh ngã/mã__ThuAm__098.wav,ThuAm,mã,Thanh ngã,Thanh hỏi,false,sắc:2 hỏi:4 ngã:3,0.4444444444444444,false,61,Chưa đủ chắc chắn
+that,Thanh nặng/mạ__ThuAm__012.wav,ThuAm,mạ,Thanh nặng,Thanh nặng,true,sắc:1 huyền:1 hỏi:2 ngã:2 nặng:3,0.3333333333333333,false,40,Chưa đủ chắc chắn
+that,Thanh nặng/mạ__ThuAm__027.wav,ThuAm,mạ,Thanh nặng,Thanh huyền,false,ngang:2 huyền:4 nặng:3,0.4444444444444444,false,47,Chưa đủ chắc chắn
+that,Thanh nặng/mạ__ThuAm__067.wav,ThuAm,mạ,Thanh nặng,Thanh huyền,false,ngang:2 huyền:4 nặng:3,0.4444444444444444,false,47,Chưa đủ chắc chắn
 that,Thanh nặng/mạ__ThuAm__100.wav,ThuAm,mạ,Thanh nặng,Thanh huyền,false,huyền:7 nặng:2,0.7777777777777778,true,81,Chưa đủ chắc chắn
-that,Thanh sắc/má__ThuAm__016.wav,ThuAm,má,Thanh sắc,Thanh hỏi,false,hỏi:5 ngã:2 nặng:2,0.5555555555555556,false,43,Chưa đủ chắc chắn
-that,Thanh sắc/má__ThuAm__032.wav,ThuAm,má,Thanh sắc,Thanh hỏi,false,sắc:1 hỏi:4 ngã:3 nặng:1,0.4444444444444444,false,71,Chưa đủ chắc chắn
-that,Thanh sắc/má__ThuAm__043.wav,ThuAm,má,Thanh sắc,Thanh sắc,true,ngang:1 sắc:4 hỏi:3 ngã:1,0.4444444444444444,false,82,Chưa đủ chắc chắn
+that,Thanh sắc/má__ThuAm__016.wav,ThuAm,má,Thanh sắc,Thanh hỏi,false,sắc:1 hỏi:4 ngã:2 nặng:2,0.4444444444444444,false,45,Chưa đủ chắc chắn
+that,Thanh sắc/má__ThuAm__032.wav,ThuAm,má,Thanh sắc,Thanh hỏi,false,sắc:2 hỏi:4 ngã:3,0.4444444444444444,false,74,Chưa đủ chắc chắn
+that,Thanh sắc/má__ThuAm__043.wav,ThuAm,má,Thanh sắc,Thanh sắc,true,ngang:1 sắc:5 hỏi:2 ngã:1,0.5555555555555556,false,82,Chưa đủ chắc chắn

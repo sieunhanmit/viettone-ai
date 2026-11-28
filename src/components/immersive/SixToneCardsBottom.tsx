@@ -1,6 +1,6 @@
 import React from 'react';
 import { Volume2, Check } from 'lucide-react';
-import { VIETNAMESE_TONES } from '../../data/tones';
+import { VIETNAMESE_TONES, PRACTICE_SYLLABLES, withSyllable } from '../../data/tones';
 import { ToneItem } from '../../types';
 import { playToneAudio } from '../../utils/audioSynthesizer';
 
@@ -8,12 +8,17 @@ interface SixToneCardsBottomProps {
   selectedTone: ToneItem;
   onSelectTone: (tone: ToneItem) => void;
   disabled?: boolean;
+  /** Chữ đang luyện (ma, na, va, me, bo, hoa) */
+  syllableId?: string;
+  onSelectSyllable?: (id: string) => void;
 }
 
 export const SixToneCardsBottom: React.FC<SixToneCardsBottomProps> = ({
   selectedTone,
   onSelectTone,
   disabled = false,
+  syllableId = 'ma',
+  onSelectSyllable,
 }) => {
   const handlePlaySample = (e: React.MouseEvent, toneId: string) => {
     e.stopPropagation();
@@ -22,9 +27,43 @@ export const SixToneCardsBottom: React.FC<SixToneCardsBottomProps> = ({
 
   return (
     <div className="w-full max-w-4xl mx-auto pt-1 pb-1">
+      {/* Chọn chữ luyện: chữ chưa kiểm chứng có nhãn "Đang kiểm chứng" */}
+      {onSelectSyllable && (
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-2.5" role="radiogroup" aria-label="Chọn chữ luyện">
+          <span className="text-xs font-bold text-white/80 mr-1">Chữ luyện:</span>
+          {PRACTICE_SYLLABLES.map((s) => {
+            const active = s.id === syllableId;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                disabled={disabled}
+                onClick={() => onSelectSyllable(s.id)}
+                title={s.verified ? `Luyện chữ "${s.id}"` : `Chữ "${s.id}" đang kiểm chứng: Bé Lạc chỉ phát mẫu để bạn tự so, chưa chấm`}
+                className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold border backdrop-blur-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                  active
+                    ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-md shadow-amber-500/30'
+                    : 'bg-slate-950/40 text-white border-white/20 hover:border-white/40'
+                }`}
+              >
+                <span>{s.id}</span>
+                {!s.verified && (
+                  <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${active ? 'bg-slate-950/20' : 'bg-white/15 text-white/80'}`}>
+                    Đang kiểm chứng
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Lưới 6 thẻ thanh điệu: 6 cột trên Desktop / Tablet, 3 cột x 2 hàng trên Mobile */}
       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
-        {VIETNAMESE_TONES.map((tone) => {
+        {VIETNAMESE_TONES.map((baseTone) => {
+          const tone = withSyllable(baseTone, syllableId);
           const isSelected = tone.id === selectedTone.id;
 
           return (
@@ -33,11 +72,11 @@ export const SixToneCardsBottom: React.FC<SixToneCardsBottomProps> = ({
               role="button"
               tabIndex={disabled ? -1 : 0}
               onClick={() => {
-                if (!disabled) onSelectTone(tone);
+                if (!disabled) onSelectTone(baseTone);
               }}
               onKeyDown={(e) => {
                 if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
-                  onSelectTone(tone);
+                  onSelectTone(baseTone);
                 }
               }}
               className={`group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl sm:rounded-[22px] transition-all duration-200 cursor-pointer select-none text-center ${

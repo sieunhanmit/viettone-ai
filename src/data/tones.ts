@@ -1,4 +1,4 @@
-import { ToneItem } from '../types';
+import { ToneItem, ToneId } from '../types';
 
 export const VIETNAMESE_TONES: ToneItem[] = [
   {
@@ -116,3 +116,32 @@ export const TONE_NAME_MAP: Record<string, ToneItem> = VIETNAMESE_TONES.reduce((
   acc[item.id] = item;
   return acc;
 }, {} as Record<string, ToneItem>);
+
+// ================= Chữ luyện (âm tiết) =================
+// "verified": đã kiểm chứng bằng số liệu (scripts/evaluate-f0-knn.ts, xem reports/evidence/minh-chung.md).
+// Chữ chưa kiểm chứng vẫn cho luyện nhưng Bé Lạc KHÔNG kết luận: chỉ phát mẫu để người học tự so.
+export interface PracticeSyllable {
+  id: string;
+  verified: boolean;
+  words: Record<ToneId, string>;
+}
+
+export const PRACTICE_SYLLABLES: PracticeSyllable[] = [
+  { id: 'ma', verified: true, words: { ngang: 'ma', sac: 'má', huyen: 'mà', hoi: 'mả', nga: 'mã', nang: 'mạ' } },
+  { id: 'na', verified: true, words: { ngang: 'na', sac: 'ná', huyen: 'nà', hoi: 'nả', nga: 'nã', nang: 'nạ' } },
+  { id: 'va', verified: true, words: { ngang: 'va', sac: 'vá', huyen: 'và', hoi: 'vả', nga: 'vã', nang: 'vạ' } },
+  { id: 'me', verified: true, words: { ngang: 'me', sac: 'mé', huyen: 'mè', hoi: 'mẻ', nga: 'mẽ', nang: 'mẹ' } },
+  // Chữ ngoài tập học: chưa đạt luật mở (có lượt báo sai thanh nặng) → đang kiểm chứng
+  { id: 'bo', verified: false, words: { ngang: 'bo', sac: 'bó', huyen: 'bò', hoi: 'bỏ', nga: 'bõ', nang: 'bọ' } },
+  { id: 'hoa', verified: false, words: { ngang: 'hoa', sac: 'hóa', huyen: 'hòa', hoi: 'hỏa', nga: 'hõa', nang: 'họa' } },
+];
+
+export function getSyllable(id: string): PracticeSyllable {
+  return PRACTICE_SYLLABLES.find((s) => s.id === id) ?? PRACTICE_SYLLABLES[0];
+}
+
+/** Thanh điệu kèm từ của chữ đang luyện (ví dụ thanh ngã + chữ "na" → "nã") */
+export function withSyllable(tone: ToneItem, syllableId: string): ToneItem {
+  const word = getSyllable(syllableId).words[tone.id];
+  return word && word !== tone.word ? { ...tone, word } : tone;
+}

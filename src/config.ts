@@ -19,8 +19,9 @@ export const PRED_CONFIG = {
 
   // Ngưỡng RIÊNG để khẳng định "nghe giống thanh khác" (tức là báo người học đọc sai).
   // Báo sai một phát âm đúng là lỗi gây hại nhất, nên phải chắc hơn khi khen đúng.
-  // Chọn bằng scripts/calibrate-confidence.ts (bỏ-một-giọng trên data train round 4, 416 mẫu đọc đúng):
-  //   ngưỡng 7/9 → báo sai 32/416 lượt (8%); 8/9 → 13 (3%); 9/9 → 1 (0,2%).
+  // Chọn bằng scripts/calibrate-confidence.ts (bỏ-một-giọng, mọi mẫu đều đọc đúng):
+  //   round 4 (416 mẫu): 7/9 → báo sai 32 lượt (8%); 8/9 → 13 (3%); 9/9 → 1 (0,2%).
+  //   round 5 (463 mẫu, thêm giọng thật): 7/9 → 36 (8%); 8/9 → 15 (3%); 9/9 → 4 (1%).
   // Dưới ngưỡng này app trả lời "chưa chắc" và phát giọng mẫu thay vì chỉ cách sửa.
   AI_MISMATCH_TOP1_MIN: 1.0,
 
@@ -31,12 +32,12 @@ export const PRED_CONFIG = {
 
   // ================= Gộp phiếu 2 lần đọc liên tiếp (khi lần trước Bé Lạc chưa chắc) =================
   // Đọc lại cùng thanh trong POOL_WINDOW_MS → cộng phiếu 2 lần (9 + 9 = 18 phiếu) để có thêm căn cứ.
-  // Chọn bằng scripts/calibrate-confidence.ts (565 cặp 2 lượt cùng giọng, cùng thanh, khác chữ):
-  //   ≥ 14/18 phiếu → thanh đoán đúng ~91% (một lượt 7/9 chỉ ~60%);
-  //   ≥ 17/18 phiếu cho thanh khác → 0 lần báo sai một phát âm đúng.
+  // Chọn bằng scripts/calibrate-confidence.ts (cặp 2 lượt cùng giọng, cùng thanh, khác chữ):
+  //   round 5 (611 cặp): ≥ 14/18 phiếu → thanh đoán đúng ~92% (một lượt 7/9 chỉ ~60%);
+  //   cho thanh khác: 17/18 → 1 lần báo sai, 18/18 → 0 lần.
   POOL_WINDOW_MS: 120_000,
   POOL_MATCH_MIN_VOTES: 14,
-  POOL_MISMATCH_MIN_VOTES: 17,
+  POOL_MISMATCH_MIN_VOTES: 18,
 
   // Giới hạn cao độ giọng nói người Việt (80Hz nam trầm đến 600Hz nữ/trẻ em)
   F0_MIN_HZ: 80,

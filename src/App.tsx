@@ -12,7 +12,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { F0_KNN_MODEL_URL, PRED_CONFIG } from './config';
-import { VIETNAMESE_TONES } from './data/tones';
+import { VIETNAMESE_TONES, getSyllable, withSyllable } from './data/tones';
 import {
   ToneItem,
   ToneId,
@@ -46,6 +46,7 @@ import {
   playToneAudio,
   playRecordedVoice,
   playSampleThenMyVoice,
+  setActiveSyllable,
   ENCOURAGE_VOICE_MESSAGES,
   PRAISE_VOICE_MESSAGES,
 } from './utils/audioSynthesizer';
@@ -201,6 +202,14 @@ export default function App() {
   const pendingPoolRef = useRef<{ toneId: string; votes: Record<string, number>; at: number } | null>(null);
   // Kết quả hiện tại dựa trên mấy lần đọc (1 hoặc 2)
   const [pooledCount, setPooledCount] = useState<number>(1);
+  // Chữ đang luyện (ma, na, va, me, bo, hoa) và thanh kèm từ của chữ đó
+  const [syllableId, setSyllableId] = useState<string>('ma');
+  const practiceTone = withSyllable(selectedTone, syllableId);
+  const isVerifiedWord = getSyllable(syllableId).verified;
+  useEffect(() => {
+    // Mẫu chuẩn phát theo chữ đang luyện; ngoài trang luyện thì về "ma"
+    setActiveSyllable(currentRoute === '/app' ? syllableId : 'ma');
+  }, [syllableId, currentRoute]);
   const practiceIntroPlayedRef = useRef<boolean>(false);
 
   // Tự động phát âm thanh chào mừng "Bé Lạc đã sẵn sàng! Nhấn nút micro và đọc to từ" + từ mẫu khi tải trang luyện tập
@@ -360,12 +369,13 @@ export default function App() {
         !!curVotes &&
         contour.isReliable &&
         !!prevPool &&
-        prevPool.toneId === selectedTone.id &&
+        prevPool.toneId === `${syllableId}:${selectedTone.id}` &&
         Date.now() - prevPool.at <= PRED_CONFIG.POOL_WINDOW_MS;
       let usedTopTone = toneRes.topTone;
       let usedProbabilities = toneRes.probabilities;
       let usedExplanation = toneRes.explanation;
       let poolThresholds: { matchMin: number; mismatchMin: number } | undefined;
+      const syllableVerified = getSyllable(syllableId).verified;
       if (canPool && curVotes && prevPool) {
         const pooled: Record<string, number> = {};
         for (const name of Object.keys(curVotes)) pooled[name] = curVotes[name] + (prevPool.votes[name] ?? 0);
@@ -397,7 +407,7 @@ export default function App() {
 
       // E. Phản hồi sư phạm
       const assessment = FeedbackAdvisor.generateAssessment({
-        targetTone: selectedTone,
+        targetTone: practiceTone,
         predictedToneName: usedTopTone,
         probabilities: usedProbabilities,
         userContour: contour,
@@ -405,7 +415,8 @@ export default function App() {
         f0ScoreResult: f0ScoreRes,
         predictionExplanation: usedExplanation,
         snrDb: vadResult?.snrDb,
-        thresholds: poolThresholds,
+        // Chữ chưa kiểm chứng: không bao giờ kết luận (ngưỡng không thể đạt) → luôn "chưa chắc", phát mẫu
+        thresholds: syllableVerified ? poolThresholds : { matchMin: 2, mismatchMin: 2 },
         nearestNeighbors: toneRes.classification?.neighbors.map((n) => ({
           toneName: n.toneName,
           speaker: n.speaker,
@@ -427,7 +438,7 @@ export default function App() {
       // Lần này vẫn chưa chắc → giữ phiếu của lần này để gộp với lần đọc kế tiếp; đã kết luận → xoá
       pendingPoolRef.current =
         !assessment.isAiConfident && curVotes && contour.isReliable
-          ? { toneId: selectedTone.id, votes: curVotes, at: Date.now() }
+          ? { toneId: `${syllableId}:${selectedTone.id}`, votes: curVotes, at: Date.now() }
           : null;
 
       // G. Lưu lượt luyện vào localStorage
@@ -451,7 +462,7 @@ export default function App() {
         dateStr,
         targetToneId: selectedTone.id,
         targetToneName: selectedTone.name,
-        targetWord: selectedTone.word,
+        targetWord: practiceTone.word,
         predictedToneName: usedTopTone,
         confidence: assessment.confidence,
         top2Margin: assessment.top2Margin,
@@ -525,7 +536,7 @@ export default function App() {
     } finally {
       setIsAnalyzing(false);
     }
-  }, [selectedTone, refreshStorageData, knnModel]);
+  }, [selectedTone, practiceTone, syllableId, refreshStorageData, knnModel]);
 
   // Xoá kết quả lượt trước trước khi chấm lượt mới (micro hoặc file tải lên)
   const resetForNewAttempt = () => {
@@ -729,7 +740,7 @@ export default function App() {
           <main className="relative z-10 flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 py-3 sm:py-5 flex flex-col justify-between items-center gap-3">
             {/* A. Bé Lạc trung tâm & Thanh mục tiêu */}
             <BeLacHeroCenter
-              selectedTone={selectedTone}
+              selectedTone={practiceTone}
               isListening={isListening}
               isAnalyzing={isAnalyzing}
               audioVolume={audioVolume}
@@ -741,7 +752,7 @@ export default function App() {
 
             {/* B. Khung hội thoại Bé Lạc (Microphone & KẾT QUẢ AI TRỰC TIẾP) */}
             <BeLacDialogueBox
-              selectedTone={selectedTone}
+              selectedTone={practiceTone}
               isListening={isListening}
               audioVolume={audioVolume}
               permissionError={permissionError}
@@ -756,6 +767,7 @@ export default function App() {
               onPlayMyVoice={handlePlayMyVoice}
               onCompareVoices={handleCompareVoices}
               pooledCount={pooledCount}
+              isVerifiedWord={isVerifiedWord}
               hasMyRecording={hasMyRecording}
               onUploadAudioFile={handleUploadAudioFile}
               uploadError={uploadError}
@@ -766,7 +778,14 @@ export default function App() {
 
             {/* C. Sáu thẻ thanh điệu dưới cùng (ma, má, mà, mả, mã, mạ) */}
             <SixToneCardsBottom
-              selectedTone={selectedTone}
+              selectedTone={practiceTone}
+              syllableId={syllableId}
+              onSelectSyllable={(id) => {
+                if (isListening) return;
+                resetForNewAttempt();
+                pendingPoolRef.current = null;
+                setSyllableId(id);
+              }}
               onSelectTone={(tone) => {
                 if (isListening) return;
                 stopAnyVoiceAudio();
@@ -815,7 +834,7 @@ export default function App() {
       <AnalysisModal
         isOpen={isAnalysisOpen}
         onClose={() => setIsAnalysisOpen(false)}
-        selectedTone={selectedTone}
+        selectedTone={practiceTone}
         currentProbabilities={currentProbabilities}
         topToneName={topToneName}
         topToneScore={topToneScore}

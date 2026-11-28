@@ -34,6 +34,8 @@ interface BeLacDialogueBoxProps {
   onCompareVoices: () => void;
   /** Kết quả dựa trên mấy lần đọc (gộp phiếu 2 lần khi lần trước còn chưa chắc) */
   pooledCount?: number;
+  /** Chữ đang luyện đã được kiểm chứng chưa (chưa: Bé Lạc không kết luận) */
+  isVerifiedWord?: boolean;
   hasMyRecording: boolean;
   /** Chấm một file ghi âm có sẵn (kiểm thử, demo dự phòng) */
   onUploadAudioFile: (file: File) => void;
@@ -59,6 +61,7 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
   onPlayMyVoice,
   onCompareVoices,
   pooledCount = 1,
+  isVerifiedWord = true,
   hasMyRecording,
   onUploadAudioFile,
   uploadError = null,
@@ -177,8 +180,9 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
         return {
           headline: 'Bé Lạc vẫn chưa chắc chắn!',
           subheadline: 'Bé Lạc chưa đủ chắc để nhận xét. Bạn nghe mẫu rồi tự so và đọc lại nhé!',
-          subtext:
-            pooledCount >= 2
+          subtext: !isVerifiedWord
+            ? `Chữ "${selectedTone.word}" đang được kiểm chứng nên Bé Lạc chưa chấm. Bấm "So mẫu và giọng mình" để tự so nhé!`
+            : pooledCount >= 2
               ? 'Bé Lạc đã nghe 2 lần nhưng vẫn chưa chắc. Bấm "So mẫu và giọng mình" để tự nghe sự khác nhau.'
               : 'Bé Lạc đang phát giọng mẫu. Bạn đọc thêm 1 lần nữa để Bé Lạc nghe chắc hơn nhé!',
         };
@@ -205,7 +209,9 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
         return {
           headline: 'Bé Lạc đã sẵn sàng!',
           subheadline: `Nhấn nút micro và đọc to từ "${selectedTone.word}" nhé!`,
-          subtext: 'Mình sẽ lắng nghe để nhận diện đúng thanh điệu của bạn.',
+          subtext: isVerifiedWord
+            ? 'Mình sẽ lắng nghe để nhận diện đúng thanh điệu của bạn.'
+            : `Chữ "${selectedTone.word}" đang được kiểm chứng: Bé Lạc sẽ phát mẫu để bạn tự so, chưa chấm điểm.`,
         };
     }
   };

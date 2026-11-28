@@ -9,7 +9,22 @@
 const toneAudioElements: Record<string, HTMLAudioElement> = {};
 let currentPlayingAudio: HTMLAudioElement | null = null;
 
+// Chữ đang luyện: "ma" dùng file mẫu sẵn có; chữ khác dùng /assets/words/<chữ>/<thanh>.wav
+let activeSyllable = 'ma';
+export function setActiveSyllable(id: string): void {
+  activeSyllable = id || 'ma';
+}
+
 function getToneAudioElement(toneId: string): HTMLAudioElement {
+  if (activeSyllable !== 'ma') {
+    const key = `${activeSyllable}-${toneId}`;
+    if (!toneAudioElements[key]) {
+      const a = new Audio(`/assets/words/${activeSyllable}/${toneId}.wav`);
+      a.preload = 'auto';
+      toneAudioElements[key] = a;
+    }
+    return toneAudioElements[key];
+  }
   if (toneAudioElements[toneId]) {
     return toneAudioElements[toneId];
   }

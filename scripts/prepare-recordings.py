@@ -58,6 +58,9 @@ def parse_name(stem):
     m = NAME_RE_DASH.match(stem)
     if m:
         return Parsed(m.group("word").lower(), ascii_name(m.group("speaker")), f"{int(m.group('take') or 1):02d}")
+    # Chỉ có chữ, không ghi tên người đọc (ví dụ "bõ.m4a"): gán người đọc "KhongTen"
+    if re.fullmatch(r"\S+", stem):
+        return Parsed(stem.lower(), "KhongTen", "01")
     return None
 
 

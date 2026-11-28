@@ -32,7 +32,16 @@ const OUT_DIR = path.resolve(arg('out', 'reports'));
 
 // Baseline Teachable Machine (VietToneAI_Baseline_TM.pptx, 4 mô hình đã chấm)
 const TM_BASELINE: Record<string, string> = { tts: '19–31%', that: '8–21%' };
-const SUBSETS: Record<string, string> = { tts: 'Giọng máy giữ riêng', that: 'Giọng người thật' };
+const SUBSET_LABELS: Record<string, string> = {
+  tts: 'Giọng máy giữ riêng',
+  that: 'Giọng người thật',
+  moi: 'Chữ giữ riêng ngoài tập học (đã làm sạch)',
+  moi_goc: 'Chữ giữ riêng ngoài tập học (giữ nguyên tiếng ồn)',
+};
+// --subsets moi,moi_goc để chấm bộ khác (mặc định: tts, that)
+const SUBSETS: Record<string, string> = Object.fromEntries(
+  arg('subsets', 'tts,that').split(',').map((s) => [s.trim(), SUBSET_LABELS[s.trim()] ?? s.trim()])
+);
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const toneNames = TONE_IDS.map((id) => TONE_ID_TO_NAME[id]);
@@ -124,7 +133,7 @@ for (const sub of Object.keys(SUBSETS)) {
   const noF0 = R.filter((r) => !r.f0Reliable).length;
 
   console.log(`=== ${SUBSETS[sub]} (${sub}): ${n} lượt, ${new Set(R.map((r) => r.speaker)).size} giọng, trùng giọng với train: ${leak.length}, không có F0: ${noF0}`);
-  console.log(`Độ chính xác: ${ok}/${n} = ${pct(ok / n)}  (KTC 95%: ${pct(lo)}–${pct(hi)})  | baseline TM: ${TM_BASELINE[sub]} | đoán bừa: 16.7%`);
+  console.log(`Độ chính xác: ${ok}/${n} = ${pct(ok / n)}  (KTC 95%: ${pct(lo)}–${pct(hi)})  | baseline TM: ${TM_BASELINE[sub] ?? '—'} | đoán bừa: 16.7%`);
   console.log(`Lượt "AI chắc chắn": ${conf.length}/${n} (${pct(conf.length / n)}), trong đó đúng ${confOk}${conf.length ? ` = ${pct(confOk / conf.length)}` : ''}`);
   const notConf = R.filter((r) => !r.confident);
   if (notConf.length) {

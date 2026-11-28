@@ -1,0 +1,66 @@
+Bộ mẫu: public\models\f0-knn.json - 463 mẫu từ data/train/round5, k=9, trọng số {"shape":1,"duration":1,"gap":4,"dynamics":0}
+Data test: D:\Viettone-AI\data\test
+
+=== Giọng máy giữ riêng (tts): 75 lượt, 3 giọng, trùng giọng với train: 0, không có F0: 0
+Độ chính xác: 35/75 = 46.7%  (KTC 95%: 35.8%–57.8%)  | baseline TM: 19–31% | đoán bừa: 16.7%
+Lượt "AI chắc chắn": 6/75 (8.0%), trong đó đúng 3 = 50.0%
+Lượt không chắc chắn: 69, trong đó đúng 32 = 46.4%
+
+Theo thanh:
+  Thanh ngang   9/13 =  69.2%
+  Thanh sắc    10/13 =  76.9%
+  Thanh huyền   3/13 =  23.1%
+  Thanh hỏi     5/11 =  45.5%
+  Thanh ngã     3/14 =  21.4%
+  Thanh nặng    5/11 =  45.5%
+
+Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
+            ngang    sắc  huyền    hỏi    ngã   nặng
+  ngang         9      .      1      2      .      1
+  sắc           .     10      .      1      1      1
+  huyền         2      .      3      4      .      4
+  hỏi           1      1      2      5      .      2
+  ngã           .      8      .      2      3      1
+  nặng          1      .      4      1      .      5
+
+Theo giọng:
+  Bac-NgocHuyen      12/25 = 48.0%
+  Bac-QuynhAnh       13/23 = 56.5%
+  Nam-ThucDoan       10/27 = 37.0%
+
+Kết luận app hiển thị (người học luyện đúng thanh của file):
+  Chưa đủ chắc chắn      72 (96.0%)
+  Rất tốt                3 (4.0%)
+Điểm F0 (so với thanh đúng): trung vị 78, TB khi đoán đúng 73.6, TB khi đoán sai 71.7
+
+=== Giọng người thật (that): 24 lượt, 1 giọng, trùng giọng với train: 0, không có F0: 0
+Độ chính xác: 10/24 = 41.7%  (KTC 95%: 24.5%–61.2%)  | baseline TM: 8–21% | đoán bừa: 16.7%
+Lượt "AI chắc chắn": 6/24 (25.0%), trong đó đúng 4 = 66.7%
+Lượt không chắc chắn: 18, trong đó đúng 6 = 33.3%
+
+Theo thanh:
+  Thanh ngang   5/5  = 100.0%
+  Thanh sắc     1/3  =  33.3%
+  Thanh huyền   2/3  =  66.7%
+  Thanh hỏi     1/3  =  33.3%
+  Thanh ngã     0/6  =   0.0%
+  Thanh nặng    1/4  =  25.0%
+
+Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
+            ngang    sắc  huyền    hỏi    ngã   nặng
+  ngang         5      .      .      .      .      .
+  sắc           .      1      .      2      .      .
+  huyền         1      .      2      .      .      .
+  hỏi           .      .      .      1      2      .
+  ngã           .      3      .      3      .      .
+  nặng          .      .      3      .      .      1
+
+Theo giọng:
+  ThuAm              10/24 = 41.7%
+
+Kết luận app hiển thị (người học luyện đúng thanh của file):
+  Chưa đủ chắc chắn      20 (83.3%)
+  Rất tốt                4 (16.7%)
+Điểm F0 (so với thanh đúng): trung vị 60, TB khi đoán đúng 69.3, TB khi đoán sai 54.9
+
+Đã ghi reports\f0-knn-test-results.csv (99 dòng) và reports\f0-knn-test-summary.json
