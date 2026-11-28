@@ -69,7 +69,7 @@ import { TeacherReferenceModal } from './components/TeacherReferenceModal';
 import { ArchitectureModal } from './components/ArchitectureModal';
 import { ConfettiEffect } from './components/ConfettiEffect';
 import { VietToneHomeEmbedded } from './components/VietToneHomeEmbedded';
-import { decodeAudioFileToMono } from './utils/audioFile';
+import { decodeAudioFileToMono, encodeWav } from './utils/audioFile';
 import { getInitialRoute, navigateTo, getQueryParam, AppRoute } from './utils/router';
 
 import { ShieldCheck, Info } from 'lucide-react';
@@ -590,6 +590,24 @@ export default function App() {
     if (rec) playSampleThenMyVoice(selectedTone.id, rec.buffer, rec.sampleRate);
   };
 
+  // Lưu bản thu nguyên gốc vừa đọc (để gửi kiểm tra khi kết quả lạ). Tên file ghi kèm từ, tần số micro và kết quả.
+  const handleSaveRecording = () => {
+    const raw = speechEngineInstance.getLastRawAudio();
+    if (!raw) return;
+    const result = feedbackAssessment?.predictedToneName
+      ? `${feedbackAssessment.predictedToneName.replace('Thanh ', '')}-${Math.round((feedbackAssessment.confidence ?? 0) * 100)}`
+      : 'chua-nghe-ro';
+    const name = `ban-thu_${practiceTone.word}_${raw.sampleRate}Hz_${result}_${Date.now()}.wav`;
+    const url = URL.createObjectURL(encodeWav(raw.buffer, raw.sampleRate));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
   // Chấm một file ghi âm có sẵn (để kiểm thử và demo dự phòng khi phòng ồn hoặc micro hỏng)
   const handleUploadAudioFile = async (file: File) => {
     if (isListening || isAnalyzing) return;
@@ -770,6 +788,7 @@ export default function App() {
               isVerifiedWord={isVerifiedWord}
               hasMyRecording={hasMyRecording}
               onUploadAudioFile={handleUploadAudioFile}
+              onSaveRecording={handleSaveRecording}
               uploadError={uploadError}
               isAnalyzing={isAnalyzing}
               encourageVoiceText={encourageVoiceText}

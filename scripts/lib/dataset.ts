@@ -5,6 +5,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { VadPreprocessor } from '../../src/services/vadPreprocessor';
+import { toCanonicalRate } from '../../src/services/audioResample';
 import { PitchEstimator } from '../../src/services/pitchEstimator';
 import { extractRawToneFeatures, RawToneFeatures, TONE_IDS, TONE_ID_TO_NAME } from '../../src/services/f0Features';
 import type { F0ContourData, ToneId } from '../../src/types';
@@ -78,7 +79,9 @@ export function loadDir(dir: string): DatasetItem[] {
     for (const f of fs.readdirSync(clsDir).sort()) {
       if (!f.toLowerCase().endsWith('.wav')) continue;
       const full = path.join(clsDir, f);
-      const { samples, sampleRate } = readWav(full);
+      const raw = readWav(full);
+      // Đưa về 48 kHz giống app (audioResample.ts)
+      const { buffer: samples, sampleRate } = toCanonicalRate(raw.samples, raw.sampleRate);
       const vad = VadPreprocessor.processAudio(samples, sampleRate);
       const audio = vad.speechDetected ? vad.trimmedBuffer : samples;
       const contour = PitchEstimator.extractF0Contour(audio, sampleRate);

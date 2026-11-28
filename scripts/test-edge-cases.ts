@@ -16,6 +16,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { readWav, NAME_TO_ID, parseName } from './lib/dataset';
 import { VadPreprocessor } from '../src/services/vadPreprocessor';
+import { toCanonicalRate } from '../src/services/audioResample';
 import { PitchEstimator } from '../src/services/pitchEstimator';
 import { F0KnnModel, KnnModelFile } from '../src/services/f0KnnClassifier';
 import { evaluateToneFromF0 } from '../src/services/f0ToneEngine';
@@ -118,7 +119,8 @@ const variants: Variant[] = [
 
 // ------------------------------------------------------------------ chạy luồng của app
 type State = '1a' | '1b' | '2' | '3';
-function judge(buf: Float32Array, sr: number, tone: ToneId, thresholds: { mismatchMin: number; snrMinDb: number }) {
+function judge(rawBuf: Float32Array, rawSr: number, tone: ToneId, thresholds: { mismatchMin: number; snrMinDb: number }) {
+  const { buffer: buf, sampleRate: sr } = toCanonicalRate(rawBuf, rawSr);
   const vad = VadPreprocessor.processAudio(buf, sr);
   if (!vad.speechDetected) return { state: '3' as State, snr: vad.snrDb };
   const contour = PitchEstimator.extractF0Contour(vad.trimmedBuffer, sr);

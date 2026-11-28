@@ -1,70 +1,70 @@
-Bộ mẫu: public\models\f0-knn.json - 463 mẫu từ data/train/round5, k=9, trọng số {"shape":1,"duration":1,"gap":4,"dynamics":0}
+Bộ mẫu: public\models\f0-knn.json - 464 mẫu từ data/train/round5, k=9, trọng số {"shape":1,"duration":1,"gap":4,"dynamics":0}
 Data test: D:\Viettone-AI\data\test
 
 === Chữ giữ riêng ngoài tập học (đã làm sạch) (moi): 32 lượt, 3 giọng, trùng giọng với train: 32, không có F0: 0
-Độ chính xác: 18/32 = 56.3%  (KTC 95%: 39.3%–71.8%)  | baseline TM: — | đoán bừa: 16.7%
-Lượt "AI chắc chắn": 13/32 (40.6%), trong đó đúng 8 = 61.5%
-Lượt không chắc chắn: 19, trong đó đúng 10 = 52.6%
+Độ chính xác: 17/32 = 53.1%  (KTC 95%: 36.4%–69.1%)  | baseline TM: — | đoán bừa: 16.7%
+Lượt "AI chắc chắn": 12/32 (37.5%), trong đó đúng 9 = 75.0%
+Lượt không chắc chắn: 20, trong đó đúng 8 = 40.0%
 
 Theo thanh:
   Thanh ngang   4/6  =  66.7%
   Thanh sắc     4/6  =  66.7%
   Thanh huyền   3/6  =  50.0%
-  Thanh hỏi     2/2  = 100.0%
+  Thanh hỏi     1/2  =  50.0%
   Thanh ngã     3/6  =  50.0%
   Thanh nặng    2/6  =  33.3%
 
 Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
             ngang    sắc  huyền    hỏi    ngã   nặng
-  ngang         4      1      .      1      .      .
+  ngang         4      1      1      .      .      .
   sắc           1      4      .      .      1      .
-  huyền         1      1      3      .      1      .
-  hỏi           .      .      .      2      .      .
-  ngã           1      2      .      .      3      .
+  huyền         1      1      3      .      .      1
+  hỏi           .      .      .      1      1      .
+  ngã           .      3      .      .      3      .
   nặng          2      .      2      .      .      2
 
 Theo giọng:
-  Ha                 9/12 = 75.0%
+  Ha                 8/12 = 66.7%
   Huy                6/10 = 60.0%
-  KhongTen           3/10 = 30.0%
-
-Kết luận app hiển thị (người học luyện đúng thanh của file):
-  Chưa đủ chắc chắn      22 (68.8%)
-  Rất tốt                8 (25.0%)
-  Gợi ý cải thiện        2 (6.3%)
-Điểm F0 (so với thanh đúng): trung vị 64, TB khi đoán đúng 68.8, TB khi đoán sai 61.8
-
-=== Chữ giữ riêng ngoài tập học (giữ nguyên tiếng ồn) (moi_goc): 32 lượt, 3 giọng, trùng giọng với train: 32, không có F0: 0
-Độ chính xác: 17/32 = 53.1%  (KTC 95%: 36.4%–69.1%)  | baseline TM: — | đoán bừa: 16.7%
-Lượt "AI chắc chắn": 13/32 (40.6%), trong đó đúng 9 = 69.2%
-Lượt không chắc chắn: 19, trong đó đúng 8 = 42.1%
-
-Theo thanh:
-  Thanh ngang   3/6  =  50.0%
-  Thanh sắc     3/6  =  50.0%
-  Thanh huyền   3/6  =  50.0%
-  Thanh hỏi     2/2  = 100.0%
-  Thanh ngã     4/6  =  66.7%
-  Thanh nặng    2/6  =  33.3%
-
-Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
-            ngang    sắc  huyền    hỏi    ngã   nặng
-  ngang         3      1      .      1      .      1
-  sắc           1      3      .      1      1      .
-  huyền         1      1      3      1      .      .
-  hỏi           .      .      .      2      .      .
-  ngã           .      2      .      .      4      .
-  nặng          2      .      1      1      .      2
-
-Theo giọng:
-  Ha                 9/12 = 75.0%
-  Huy                5/10 = 50.0%
   KhongTen           3/10 = 30.0%
 
 Kết luận app hiển thị (người học luyện đúng thanh của file):
   Chưa đủ chắc chắn      21 (65.6%)
   Rất tốt                9 (28.1%)
   Gợi ý cải thiện        2 (6.3%)
-Điểm F0 (so với thanh đúng): trung vị 62, TB khi đoán đúng 69.3, TB khi đoán sai 56.7
+Điểm F0 (so với thanh đúng): trung vị 60, TB khi đoán đúng 70.1, TB khi đoán sai 57.0
+
+=== Chữ giữ riêng ngoài tập học (giữ nguyên tiếng ồn) (moi_goc): 32 lượt, 3 giọng, trùng giọng với train: 32, không có F0: 0
+Độ chính xác: 16/32 = 50.0%  (KTC 95%: 33.6%–66.4%)  | baseline TM: — | đoán bừa: 16.7%
+Lượt "AI chắc chắn": 11/32 (34.4%), trong đó đúng 8 = 72.7%
+Lượt không chắc chắn: 21, trong đó đúng 8 = 38.1%
+
+Theo thanh:
+  Thanh ngang   4/6  =  66.7%
+  Thanh sắc     3/6  =  50.0%
+  Thanh huyền   3/6  =  50.0%
+  Thanh hỏi     2/2  = 100.0%
+  Thanh ngã     2/6  =  33.3%
+  Thanh nặng    2/6  =  33.3%
+
+Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
+            ngang    sắc  huyền    hỏi    ngã   nặng
+  ngang         4      1      .      1      .      .
+  sắc           1      3      .      .      2      .
+  huyền         1      1      3      .      .      1
+  hỏi           .      .      .      2      .      .
+  ngã           .      3      .      .      2      1
+  nặng          2      .      1      1      .      2
+
+Theo giọng:
+  Ha                 8/12 = 66.7%
+  Huy                5/10 = 50.0%
+  KhongTen           3/10 = 30.0%
+
+Kết luận app hiển thị (người học luyện đúng thanh của file):
+  Chưa đủ chắc chắn      21 (65.6%)
+  Rất tốt                8 (25.0%)
+  Gợi ý cải thiện        3 (9.4%)
+Điểm F0 (so với thanh đúng): trung vị 62, TB khi đoán đúng 72.3, TB khi đoán sai 59.5
 
 Đã ghi reports\round5-tren-chu-moi\f0-knn-test-results.csv (64 dòng) và reports\round5-tren-chu-moi\f0-knn-test-summary.json

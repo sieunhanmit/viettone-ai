@@ -8,6 +8,7 @@
 
 import { PRED_CONFIG } from '../config';
 import { VadPreprocessor, VadProcessResult } from './vadPreprocessor';
+import { toCanonicalRate } from './audioResample';
 
 export interface RecognitionCallbackPayload {
   /** Âm lượng hiện tại (0..1) */
@@ -26,6 +27,12 @@ export class VietToneSpeechEngine {
   private recordedChunks: Float32Array[] = [];
   private lastRecordedAudio: { buffer: Float32Array; sampleRate: number } | null = null;
   private lastVadResult: VadProcessResult | null = null;
+  // Bản thu nguyên gốc (chưa cắt, chưa đổi tần số) để người dùng lưu lại khi cần kiểm tra
+  private lastRawAudio: { buffer: Float32Array; sampleRate: number } | null = null;
+
+  public getLastRawAudio(): { buffer: Float32Array; sampleRate: number } | null {
+    return this.lastRawAudio;
+  }
 
   public getLastRecordedAudio(): { buffer: Float32Array; sampleRate: number } | null {
     return this.lastRecordedAudio;
@@ -49,6 +56,7 @@ export class VietToneSpeechEngine {
     if (this.isListeningState) return true;
 
     this.lastRecordedAudio = null;
+    this.lastRawAudio = null;
     this.lastVadResult = null;
 
     try {
@@ -127,7 +135,10 @@ export class VietToneSpeechEngine {
    * Nạp một đoạn âm thanh có sẵn (file người dùng tải lên) và xử lý y như bản thu từ micro:
    * cắt khoảng lặng, chuẩn hoá biên độ. Sau đó dùng getLastRecordedAudio()/getLastVadResult() như bình thường.
    */
-  public loadExternalAudio(buffer: Float32Array, sampleRate: number): void {
+  public loadExternalAudio(rawBuffer: Float32Array, rawSampleRate: number): void {
+    // Đưa về 48 kHz như dữ liệu dựng bộ mẫu (xem audioResample.ts)
+    this.lastRawAudio = { buffer: rawBuffer, sampleRate: rawSampleRate };
+    const { buffer, sampleRate } = toCanonicalRate(rawBuffer, rawSampleRate);
     const vadResult = VadPreprocessor.processAudio(buffer, sampleRate);
     this.lastVadResult = vadResult;
     this.lastRecordedAudio = {
@@ -158,11 +169,14 @@ export class VietToneSpeechEngine {
           offset += chunk.length;
         }
         // Cắt khoảng lặng ở 2 đầu và chuẩn hoá biên độ
-        const vadResult = VadPreprocessor.processAudio(merged, sampleRate);
+        // Micro có thể chạy 44,1 kHz hoặc 48 kHz… → đưa về 48 kHz như dữ liệu dựng bộ mẫu
+        this.lastRawAudio = { buffer: merged, sampleRate };
+        const canon = toCanonicalRate(merged, sampleRate);
+        const vadResult = VadPreprocessor.processAudio(canon.buffer, canon.sampleRate);
         this.lastVadResult = vadResult;
         this.lastRecordedAudio = {
-          buffer: vadResult.speechDetected ? vadResult.trimmedBuffer : merged,
-          sampleRate,
+          buffer: vadResult.speechDetected ? vadResult.trimmedBuffer : canon.buffer,
+          sampleRate: canon.sampleRate,
         };
       }
     }

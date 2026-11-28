@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-11-28T03:42:38.259Z",
+  "evaluatedAt": "2026-11-28T04:11:02.698Z",
   "model": {
     "source": "data/train/round5",
     "k": 9,
@@ -9,16 +9,16 @@
       "gap": 4,
       "dynamics": 0
     },
-    "samples": 463
+    "samples": 464
   },
   "results": {
     "tts": {
       "total": 75,
-      "correct": 35,
-      "accuracy": 0.467,
+      "correct": 34,
+      "accuracy": 0.453,
       "ci95": [
-        0.358,
-        0.578
+        0.346,
+        0.566
       ],
       "confident": 6,
       "confidentCorrect": 3,
@@ -33,7 +33,7 @@
         0.245,
         0.612
       ],
-      "confident": 6,
+      "confident": 7,
       "confidentCorrect": 4,
       "noF0": 0,
       "tmBaseline": "8–21%"

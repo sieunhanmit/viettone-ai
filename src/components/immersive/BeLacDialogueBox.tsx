@@ -39,6 +39,8 @@ interface BeLacDialogueBoxProps {
   hasMyRecording: boolean;
   /** Chấm một file ghi âm có sẵn (kiểm thử, demo dự phòng) */
   onUploadAudioFile: (file: File) => void;
+  /** Lưu bản thu vừa đọc về máy (để gửi kiểm tra) */
+  onSaveRecording?: () => void;
   uploadError?: string | null;
   isAnalyzing?: boolean;
   encourageVoiceText?: string | null;
@@ -64,6 +66,7 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
   isVerifiedWord = true,
   hasMyRecording,
   onUploadAudioFile,
+  onSaveRecording,
   uploadError = null,
   isAnalyzing = false,
   encourageVoiceText = null,
@@ -542,6 +545,15 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
               <Upload className="w-3.5 h-3.5" />
               <span>{isAnalyzing ? 'Đang chấm…' : 'Tải file ghi âm'}</span>
             </button>
+            {onSaveRecording && assessment && hasMyRecording && (
+              <button
+                type="button"
+                onClick={onSaveRecording}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <span>Lưu bản thu</span>
+              </button>
+            )}
             {uploadError && <p className="text-xs text-amber-300">{uploadError}</p>}
           </div>
         )}

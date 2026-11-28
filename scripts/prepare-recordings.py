@@ -1,6 +1,6 @@
 """
 Chuẩn bị file thu âm (m4a/mp3/wav từ điện thoại) trước khi đưa vào data:
-  1. Đổi sang WAV PCM 16-bit, một kênh, 44,1 kHz.
+  1. Đổi sang WAV PCM 16-bit, một kênh, 48 kHz (cùng tần số với dữ liệu học).
   2. Giảm tiếng ồn nền (lọc phổ, lấy mẫu tiếng ồn từ đoạn yên lặng nhất của chính file).
   3. Cắt khoảng trống đầu và cuối (giữ lề 0,1 giây để không mất phụ âm đầu / đuôi thanh).
   4. Chuẩn hoá âm lượng (đỉnh -3 dBFS).
@@ -26,7 +26,7 @@ import av
 import numpy as np
 import noisereduce as nr
 
-SR = 44100
+SR = 48000  # cùng tần số với dữ liệu dựng bộ mẫu (round 1–4 đều 48 kHz)
 TONES = ["Thanh ngang", "Thanh sắc", "Thanh huyền", "Thanh hỏi", "Thanh ngã", "Thanh nặng"]
 AUDIO_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".webm", ".3gp", ".amr", ".flac")
 # Hai kiểu tên được chấp nhận:
@@ -90,7 +90,11 @@ def decode(path):
     return np.concatenate(chunks).astype(np.float32) if chunks else np.zeros(0, np.float32)
 
 
-def frame_rms(x, frame=882, hop=441):  # 20 ms / 10 ms
+FRAME = int(0.02 * SR)  # 20 ms
+HOP = int(0.01 * SR)    # 10 ms
+
+
+def frame_rms(x, frame=FRAME, hop=HOP):
     n = max(0, 1 + (len(x) - frame) // hop)
     if n == 0:
         return np.zeros(0)
@@ -114,8 +118,8 @@ def denoise(x):
         return x
     win = 30  # 30 khung × 10 ms = 0,3 s
     sums = np.convolve(r, np.ones(win), mode="valid")
-    start = int(np.argmin(sums)) * 441
-    noise = x[start:start + win * 441 + 882]
+    start = int(np.argmin(sums)) * HOP
+    noise = x[start:start + win * HOP + FRAME]
     return nr.reduce_noise(y=x, sr=SR, y_noise=noise, stationary=True, prop_decrease=0.85).astype(np.float32)
 
 
@@ -129,8 +133,8 @@ def trim(x, pad_s=0.10):
     active = np.where(r >= thr)[0]
     if len(active) < 5:
         return x, False
-    a = max(0, active[0] * 441 - int(pad_s * SR))
-    b = min(len(x), active[-1] * 441 + 882 + int(pad_s * SR))
+    a = max(0, active[0] * HOP - int(pad_s * SR))
+    b = min(len(x), active[-1] * HOP + FRAME + int(pad_s * SR))
     return x[a:b], True
 
 

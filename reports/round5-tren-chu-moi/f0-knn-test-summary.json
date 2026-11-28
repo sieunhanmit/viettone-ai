@@ -1,5 +1,5 @@
 {
-  "evaluatedAt": "2026-11-28T03:42:45.127Z",
+  "evaluatedAt": "2026-11-28T04:11:22.085Z",
   "model": {
     "source": "data/train/round5",
     "k": 9,
@@ -9,22 +9,10 @@
       "gap": 4,
       "dynamics": 0
     },
-    "samples": 463
+    "samples": 464
   },
   "results": {
     "moi": {
-      "total": 32,
-      "correct": 18,
-      "accuracy": 0.563,
-      "ci95": [
-        0.393,
-        0.718
-      ],
-      "confident": 13,
-      "confidentCorrect": 8,
-      "noF0": 0
-    },
-    "moi_goc": {
       "total": 32,
       "correct": 17,
       "accuracy": 0.531,
@@ -32,8 +20,20 @@
         0.364,
         0.691
       ],
-      "confident": 13,
+      "confident": 12,
       "confidentCorrect": 9,
+      "noF0": 0
+    },
+    "moi_goc": {
+      "total": 32,
+      "correct": 16,
+      "accuracy": 0.5,
+      "ci95": [
+        0.336,
+        0.664
+      ],
+      "confident": 11,
+      "confidentCorrect": 8,
       "noF0": 0
     }
   }

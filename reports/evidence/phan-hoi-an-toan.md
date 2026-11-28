@@ -29,29 +29,29 @@ Chữ chưa kiểm chứng (bo, hoa) luôn ở kiểu 2: `anh/6-chu-dang-kiem-ch
 ## 2. Ngưỡng chọn bằng số liệu, không tự đặt
 
 Script: `scripts/calibrate-confidence.ts` (kết quả đầy đủ: `reports/calibration.txt`).
-Cách đo: kiểm chứng bỏ-một-giọng trên bộ mẫu học round 5 (463 mẫu, 26 giọng). Mọi mẫu đều là **đọc đúng**, nên khi app chắc chắn mà đoán khác thanh, đó là một lần **báo sai một phát âm đúng**.
+Cách đo: kiểm chứng bỏ-một-giọng trên bộ mẫu học round 5 (464 mẫu, 26 giọng). Mọi mẫu đều là **đọc đúng**, nên khi app chắc chắn mà đoán khác thanh, đó là một lần **báo sai một phát âm đúng**.
 
 **Một lần đọc:**
 
 | Ngưỡng để nói "bạn đọc sai" | Báo sai phát âm đúng |
 |---|---|
-| 7/9 (trước) | 36/463 (8%) |
-| 8/9 | 15/463 (3%) |
-| **9/9 (đang dùng)** | **4/463 (1%)** |
+| 7/9 (trước) | 36/464 (8%) |
+| 8/9 | 14/464 (3%) |
+| **9/9 (đang dùng)** | **3/464 (1%)** |
 
-Khi thanh dẫn đầu có 7/9 phiếu, thanh đoán chỉ đúng 60%; 8/9 đúng 73%; 9/9 đúng 86%.
+Khi thanh dẫn đầu có 7/9 phiếu, thanh đoán chỉ đúng 63%; 8/9 đúng 74%; 9/9 đúng 88%.
 Kiểm tra ổn định (k = 7/9/11) không thêm vào, vì khi đã có ≥ 7/9 phiếu thì kết quả luôn ổn định.
 
-**Gộp 2 lần đọc** (611 cặp cùng giọng, cùng thanh, khác chữ):
+**Gộp 2 lần đọc** (613 cặp cùng giọng, cùng thanh, khác chữ):
 
 | Phiếu gộp | Thanh đoán đúng |
 |---|---|
 | 18/18 | 100% |
-| 17/18 | 95% |
-| 14–16/18 | 87–91% |
-| 13/18 | 64% |
+| 17/18 | 100% |
+| 14–16/18 | 86–90% |
+| 13/18 | 65% |
 
-Ngưỡng đang dùng: khen ≥ 14/18 (đúng 92%), báo "thanh khác" 18/18: **0 lần báo sai** trên 611 cặp.
+Ngưỡng đang dùng: khen ≥ 14/18 (đúng 92%), báo "thanh khác" 18/18: **0 lần báo sai** trên 613 cặp.
 
 ---
 
@@ -62,9 +62,9 @@ Từ 99 lượt đọc thật trong bộ kiểm tra, tự tạo 9 loại file kh
 
 | | Trước (ngưỡng cũ) | Sau (ngưỡng mới) |
 |---|---|---|
-| **Báo sai một phát âm đúng** | **45** | **4** |
-| Khen đúng | 55 | 45 |
-| Chưa chắc | 575 | 626 |
+| **Báo sai một phát âm đúng** | **46** | **4** |
+| Khen đúng | 53 | 43 |
+| Chưa chắc | 576 | 628 |
 | Chưa nghe rõ | 216 | 216 |
 
 Loại "người nói chuyện phía sau": báo sai 22 → 3. "Không nói gì" và "rất nhỏ": 100% rơi vào kiểu 3.
@@ -79,7 +79,7 @@ Script: `npm run eval:f0-knn` (`reports/f0-knn-test-results.csv`).
 
 | Chỉ số | Trước (round 4, ngưỡng cũ) | Sau (round 5, ngưỡng mới) |
 |---|---|---|
-| Đoán đúng thanh | 33/75 (44%) | 35/75 (47%) |
+| Đoán đúng thanh | 33/75 (44%) | 34/75 (45%) |
 | Khen | 4 | 3 |
 | **Báo sai phát âm đúng** | **2** | **0** |
 | Chưa chắc | 69 (92%) | 72 (96%) |
@@ -99,11 +99,9 @@ Chia trước khi xem kết quả:
 
 | Chữ | Số lượt | Đoán đúng | Khen | Báo sai | Chưa chắc |
 |---|---|---|---|---|---|
-| na | 16 | 10 (63%) | 4 | 0 | 12 |
-| va | 15 | 7 (47%) | 4 | 0 | 11 |
-| me | 16 | 8 (50%) | 4 | 0 | 12 |
-
-Gộp 2 lần đọc bằng giọng thật (46 cặp, giấu người đọc): khen 9, **báo sai 0**.
+| na | 16 | 10 (63%) | 5 | 0 | 11 |
+| va | 16 | 8 (50%) | 4 | 0 | 12 |
+| me | 16 | 8 (50%) | 6 | 0 | 10 |
 
 ---
 
@@ -115,14 +113,14 @@ Script: `npx tsx scripts/evaluate-f0-knn.ts --subsets moi,moi_goc` (`reports/rou
 | Chữ | Bộ mẫu | Đoán đúng | Khen | Báo sai | Chưa chắc |
 |---|---|---|---|---|---|
 | bo | round 4 | 10/16 (62%) | 4 | 0 | 12 |
-| bo | round 5 | 10/16 (62%) | 5 | **1** | 10 |
+| bo | round 5 | 9/16 (56%) | 5 | **1** | 10 |
 | hoa | round 4 | 7/16 (44%) | 3 | 0 | 13 |
-| hoa | round 5 | 8/16 (50%) | 3 | **1** | 12 |
+| hoa | round 5 | 8/16 (50%) | 4 | **1** | 11 |
 | *ma (đối chiếu)* | *round 5, giọng máy giữ riêng* | *4/16 (25%)* | *0* | *0* | *16* |
 
 Hai lượt báo sai đều là **thanh nặng của cùng một người đọc** ("bọ", "họa"): đường cao độ gần như phẳng, giống thanh ngang. Có thể do cách đọc, hoặc do giới hạn chỉ dùng cao độ (thanh nặng đặc trưng bởi ngắt giọng). Cần cô nghe xác nhận lại 2 file này.
 
-Bản giữ nguyên tiếng ồn (không giảm ồn) cho kết quả tương tự: đúng 17/32, khen 9, báo sai 2.
+Bản giữ nguyên tiếng ồn (không giảm ồn): đúng 16/32, khen 8, báo sai 3 (thêm 1 lượt "hõa" thanh ngã).
 
 ---
 
@@ -133,15 +131,21 @@ Luật (chốt trước khi có số): tỉ lệ báo sai **không cao hơn** ch
 | Chữ | Báo sai | Tỉ lệ đúng | Kết luận trong app |
 |---|---|---|---|
 | ma | 0% | 25% | Đã kiểm chứng |
-| na, va, me | 0% | 47–63% | **Đã kiểm chứng** (giấu từng người) |
-| bo, hoa | 6% (1/16) | 50–62% | **Đang kiểm chứng**: cho luyện, Bé Lạc chỉ phát mẫu, không kết luận |
+| na, va, me | 0% | 50–63% | **Đã kiểm chứng** (giấu từng người) |
+| bo, hoa | 6% (1/16) | 50–56% | **Đang kiểm chứng**: cho luyện, Bé Lạc chỉ phát mẫu, không kết luận |
 
 ---
 
-## 8. Giới hạn
+## 8. Sửa lỗi tần số lấy mẫu
+
+Phát hiện khi thử bằng giọng thật: cùng một lượt đọc thu ở 44,1 kHz và 48 kHz cho kết quả khác nhau (19/32 lượt đổi kết quả), vì bộ trích cao độ dùng khung cố định theo số mẫu. Dữ liệu học đều 48 kHz, nhưng micro của một số máy chạy 44,1 kHz, và giọng thật mới lúc đầu cũng bị chuyển sang 44,1 kHz.
+Đã sửa: app và mọi script đều đưa âm thanh về 48 kHz trước khi chấm (`src/services/audioResample.ts`); giọng thật được xử lý lại ở 48 kHz và dựng lại round 5. Kiểm tra trong trình duyệt: cùng một lượt đọc cho kết quả giống hệt nhau khi micro chạy 44,1 kHz, 48 kHz và khi tải file lên.
+
+## 9. Giới hạn
 
 - "Chưa chắc" vẫn cao (khoảng 75–96% tùy bộ): đây là đánh đổi để báo sai gần bằng 0. Khi chưa chắc, người học vẫn được nghe mẫu, so giọng và mời đọc lại.
 - Chữ giữ riêng dùng cùng người đọc với dữ liệu học; chưa có kiểm tra người thật hoàn toàn mới (sẽ làm sau).
+- Giọng thật (giấu từng người) vẫn chỉ được khen khoảng 1/3 số lượt (15/48); phần lớn là "chưa chắc".
 - Mỗi chữ mới mới có 1 lần đọc mỗi người; thanh hỏi chỉ có 1 người đọc.
 - Giọng mẫu của chữ mới là bản thu của học sinh (bạn Hà), cần cô xác nhận hoặc thay bằng giọng giáo viên.
 - App chỉ chấm thanh điệu, chưa kiểm tra phụ âm và vần.
