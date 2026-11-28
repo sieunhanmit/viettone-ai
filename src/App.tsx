@@ -363,7 +363,7 @@ export default function App() {
 
       // B2. Gộp phiếu với lần đọc trước nếu lần trước Bé Lạc chưa chắc (cùng thanh, trong 2 phút):
       //     thêm căn cứ thay vì đoán. Ngưỡng gộp chọn bằng scripts/calibrate-confidence.ts.
-      const curVotes = toneRes.classification?.votes ?? null;
+      const curVotes = toneRes.classification?.weightedVotes ?? null;
       const prevPool = pendingPoolRef.current;
       const canPool =
         !!curVotes &&
@@ -371,31 +371,7 @@ export default function App() {
         !!prevPool &&
         prevPool.toneId === `${syllableId}:${selectedTone.id}` &&
         Date.now() - prevPool.at <= PRED_CONFIG.POOL_WINDOW_MS;
-      let usedTopTone = toneRes.topTone;
-      let usedProbabilities = toneRes.probabilities;
-      let usedExplanation = toneRes.explanation;
-      let poolThresholds: { matchMin: number; mismatchMin: number } | undefined;
       const syllableVerified = getSyllable(syllableId).verified;
-      if (canPool && curVotes && prevPool) {
-        const pooled: Record<string, number> = {};
-        for (const name of Object.keys(curVotes)) pooled[name] = curVotes[name] + (prevPool.votes[name] ?? 0);
-        const total = Object.values(pooled).reduce((a, b) => a + b, 0) || 1;
-        const ranked = Object.keys(pooled).sort((a, b) => pooled[b] - pooled[a] || curVotes[b] - curVotes[a]);
-        usedTopTone = ranked[0];
-        usedProbabilities = Object.fromEntries(Object.keys(pooled).map((n) => [n, pooled[n] / total]));
-        poolThresholds = {
-          matchMin: PRED_CONFIG.POOL_MATCH_MIN_VOTES / total,
-          mismatchMin: PRED_CONFIG.POOL_MISMATCH_MIN_VOTES / total,
-        };
-        usedExplanation =
-          `Gộp 2 lần đọc: ${pooled[usedTopTone]}/${total} mẫu giống nhất là ${usedTopTone.toLowerCase()}. ` +
-          `Lần này: ${toneRes.explanation}`;
-      }
-      setPooledCount(canPool ? 2 : 1);
-
-      setCurrentProbabilities(usedProbabilities);
-      setTopToneName(usedTopTone);
-      setTopToneScore(usedProbabilities[usedTopTone ?? ''] ?? 0);
 
       // C. Lấy mẫu tham chiếu chuẩn của thanh mục tiêu (để vẽ biểu đồ và chấm hình dáng)
       const currentRef = ReferenceAudioService.getReferenceSample(selectedTone.id);
@@ -406,24 +382,63 @@ export default function App() {
       setF0ScoreResult(f0ScoreRes);
 
       // E. Phản hồi sư phạm
-      const assessment = FeedbackAdvisor.generateAssessment({
-        targetTone: practiceTone,
-        predictedToneName: usedTopTone,
-        probabilities: usedProbabilities,
-        userContour: contour,
-        refSample: currentRef,
-        f0ScoreResult: f0ScoreRes,
-        predictionExplanation: usedExplanation,
-        snrDb: vadResult?.snrDb,
-        // Chữ chưa kiểm chứng: không bao giờ kết luận (ngưỡng không thể đạt) → luôn "chưa chắc", phát mẫu
-        thresholds: syllableVerified ? poolThresholds : { matchMin: 2, mismatchMin: 2 },
-        nearestNeighbors: toneRes.classification?.neighbors.map((n) => ({
-          toneName: n.toneName,
-          speaker: n.speaker,
-          word: n.word,
-          distance: n.distance,
-        })),
-      });
+      const neighborsInfo = toneRes.classification?.neighbors.map((n) => ({
+        toneName: n.toneName,
+        speaker: n.speaker,
+        word: n.word,
+        distance: n.distance,
+      }));
+      const assess = (
+        topTone: string | null,
+        probabilities: Record<string, number>,
+        explanation: string,
+        thresholds?: { matchMin?: number; mismatchMin?: number }
+      ) =>
+        FeedbackAdvisor.generateAssessment({
+          targetTone: practiceTone,
+          predictedToneName: topTone,
+          probabilities,
+          userContour: contour,
+          refSample: currentRef,
+          f0ScoreResult: f0ScoreRes,
+          predictionExplanation: explanation,
+          snrDb: vadResult?.snrDb,
+          // Chữ chưa kiểm chứng: không bao giờ kết luận (ngưỡng không thể đạt) → luôn "chưa chắc", phát mẫu
+          thresholds: syllableVerified ? thresholds : { matchMin: 2, mismatchMin: 2 },
+          nearestNeighbors: neighborsInfo,
+        });
+
+      // Lần đọc này tự đủ chắc thì kết luận luôn; chỉ khi chưa đủ mới gộp với lần trước
+      // (tránh trường hợp gộp với lần trước yếu làm kết quả khó đạt hơn đọc một lần).
+      let usedTopTone = toneRes.topTone;
+      let usedProbabilities = toneRes.probabilities;
+      let assessment = assess(toneRes.topTone, toneRes.probabilities, toneRes.explanation);
+      let usedPool = false;
+      if (!assessment.isAiConfident && syllableVerified && canPool && curVotes && prevPool) {
+        const pooled: Record<string, number> = {};
+        for (const name of Object.keys(curVotes)) pooled[name] = curVotes[name] + (prevPool.votes[name] ?? 0);
+        const total = Object.values(pooled).reduce((a, b) => a + b, 0) || 1;
+        const ranked = Object.keys(pooled).sort((a, b) => pooled[b] - pooled[a] || curVotes[b] - curVotes[a]);
+        usedTopTone = ranked[0];
+        usedProbabilities = Object.fromEntries(Object.keys(pooled).map((n) => [n, pooled[n] / total]));
+        // Ngưỡng gộp tính theo tỉ lệ phiếu (14/18, 18/18), vì giọng thật được tính nhiều phiếu hơn
+        assessment = assess(
+          usedTopTone,
+          usedProbabilities,
+          `Gộp 2 lần đọc: ${Math.round((100 * pooled[usedTopTone]) / total)}% phiếu là ${usedTopTone.toLowerCase()}. ` +
+            `Lần này: ${toneRes.explanation}`,
+          {
+            matchMin: PRED_CONFIG.POOL_MATCH_MIN_VOTES / 18,
+            mismatchMin: PRED_CONFIG.POOL_MISMATCH_MIN_VOTES / 18,
+          }
+        );
+        usedPool = true;
+      }
+      setPooledCount(usedPool ? 2 : 1);
+
+      setCurrentProbabilities(usedProbabilities);
+      setTopToneName(usedTopTone);
+      setTopToneScore(usedProbabilities[usedTopTone ?? ''] ?? 0);
       setFeedbackAssessment(assessment);
 
       // Chưa nghe thấy giọng đọc: chỉ nhắc đọc lại, không tính là một lượt luyện
@@ -786,6 +801,7 @@ export default function App() {
               onCompareVoices={handleCompareVoices}
               pooledCount={pooledCount}
               isVerifiedWord={isVerifiedWord}
+              neededShare={pooledCount >= 2 ? PRED_CONFIG.POOL_MATCH_MIN_VOTES / 18 : PRED_CONFIG.AI_CONFIDENT_TOP1_MIN}
               hasMyRecording={hasMyRecording}
               onUploadAudioFile={handleUploadAudioFile}
               onSaveRecording={handleSaveRecording}

@@ -29,6 +29,7 @@ interface R {
   truth: string;
   pred: string;
   votes: number;
+  share: number;
   margin: number;
   stable: boolean;
 }
@@ -40,6 +41,7 @@ const rows: R[] = model.samples.map((s) => {
     truth: TONE_ID_TO_NAME[s.tone],
     pred: c.toneName,
     votes: c.votes[c.toneName],
+    share: c.voteShare,
     margin: c.voteMargin,
     stable: c7.toneName === c.toneName && c11.toneName === c.toneName,
   };
@@ -62,7 +64,7 @@ for (let v = K; v >= 1; v--) {
 function simulate(matchMin: number, mismatchMin: number, needStable: boolean, marginMin = 0.25) {
   let saidCorrect = 0, saidCorrectRight = 0, falseCorrection = 0, unsure = 0;
   for (const r of rows) {
-    const share = r.votes / K;
+    const share = r.share;
     const base = r.margin >= marginMin && (!needStable || r.stable);
     if (r.pred === r.truth && base && share >= matchMin) {
       saidCorrect++;
@@ -77,7 +79,7 @@ function simulate(matchMin: number, mismatchMin: number, needStable: boolean, ma
 console.log('\n2) Mô phỏng các bộ ngưỡng (người học đọc đúng thanh mục tiêu)');
 console.log('   Ngưỡng "đúng" | Ngưỡng "sai" | Ổn định | Khen đúng | Báo sai phát âm đúng | Chưa chắc');
 const configs: [number, number, boolean][] = [
-  [7 / 9, 7 / 9, false], // hiện tại: 0.7 → 7/9 cho cả hai
+  [7 / 9, 7 / 9, false], // ban đầu: 7/9 cho cả hai
   [7 / 9, 7 / 9, true],
   [7 / 9, 8 / 9, true],
   [7 / 9, 9 / 9, true],
@@ -95,14 +97,16 @@ for (const [m, mm, st] of configs) {
 // Mô phỏng người học đọc lại sau khi Bé Lạc chưa chắc: ghép 2 mẫu cùng giọng, cùng thanh, khác chữ
 // (gần với 2 lần đọc thật), cộng phiếu 2 lần (18 phiếu).
 const cls = model.samples.map((s) => ({ s, c: model.classify(s.features, s.speaker) }));
-const pairs: { truth: string; votes: Record<string, number> }[] = [];
+const pairs: { truth: string; votes: Record<string, number>; wv: Record<string, number> }[] = [];
 for (let i = 0; i < cls.length; i++)
   for (let j = i + 1; j < cls.length; j++) {
     const a = cls[i], b = cls[j];
     if (a.s.speaker !== b.s.speaker || a.s.tone !== b.s.tone || a.s.word === b.s.word) continue;
     const votes: Record<string, number> = {};
     for (const n of Object.keys(a.c.votes)) votes[n] = a.c.votes[n] + b.c.votes[n];
-    pairs.push({ truth: TONE_ID_TO_NAME[a.s.tone], votes });
+    const wv: Record<string, number> = {};
+    for (const n of Object.keys(a.c.weightedVotes)) wv[n] = a.c.weightedVotes[n] + b.c.weightedVotes[n];
+    pairs.push({ truth: TONE_ID_TO_NAME[a.s.tone], votes, wv });
   }
 console.log(`\n3) Gộp 2 lần đọc (${pairs.length} cặp cùng giọng, cùng thanh, khác chữ)`);
 console.log('   Phiếu gộp | Số cặp | Tỉ lệ đúng');
@@ -117,9 +121,11 @@ for (let v = 2 * K; v >= 6; v--) if (byV[v]) console.log(`   ${String(v).padStar
 {
   let praise = 0, praiseRight = 0, wrong = 0;
   for (const p of pairs) {
-    const top = Object.entries(p.votes).sort((x, y) => y[1] - x[1])[0];
-    if (top[0] === p.truth && top[1] >= PRED_CONFIG.POOL_MATCH_MIN_VOTES) { praise++; praiseRight++; }
-    else if (top[0] !== p.truth && top[1] >= PRED_CONFIG.POOL_MISMATCH_MIN_VOTES) wrong++;
+    const tw = Object.values(p.wv).reduce((a, b) => a + b, 0);
+    const top = Object.entries(p.wv).sort((x, y) => y[1] - x[1])[0];
+    const sh = top[1] / tw;
+    if (top[0] === p.truth && sh >= PRED_CONFIG.POOL_MATCH_MIN_VOTES / 18 - 1e-9) { praise++; praiseRight++; }
+    else if (top[0] !== p.truth && sh >= PRED_CONFIG.POOL_MISMATCH_MIN_VOTES / 18 - 1e-9) wrong++;
   }
   const precisionAt = (min: number) => {
     let n = 0, ok = 0;

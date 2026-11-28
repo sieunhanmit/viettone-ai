@@ -18,7 +18,7 @@ Mọi số liệu dưới đây chạy lại được bằng các script trong `
 Chữ chưa kiểm chứng (bo, hoa) luôn ở kiểu 2: `anh/6-chu-dang-kiem-chung.jpg`.
 
 **Khi nào được kết luận** (cả ba điều kiện):
-1. **Đủ phiếu:** khen khi ≥ 7/9 mẫu giống nhất cùng một thanh; nói "nghe giống thanh khác" chỉ khi **9/9**.
+1. **Đủ phiếu:** khen khi ≥ 6/9 phiếu cùng một thanh (mẫu giọng người thật tính 2 phiếu); nói "nghe giống thanh khác" chỉ khi **toàn bộ 9 mẫu** cùng một thanh khác.
 2. **Giọng rõ:** tỉ lệ tín hiệu/nhiễu ≥ 15 dB.
 3. **Đường cao độ tin cậy** (đủ khung có tiếng, độ rõ cao độ đạt ngưỡng).
 
@@ -141,7 +141,31 @@ Luật (chốt trước khi có số): tỉ lệ báo sai **không cao hơn** ch
 Phát hiện khi thử bằng giọng thật: cùng một lượt đọc thu ở 44,1 kHz và 48 kHz cho kết quả khác nhau (19/32 lượt đổi kết quả), vì bộ trích cao độ dùng khung cố định theo số mẫu. Dữ liệu học đều 48 kHz, nhưng micro của một số máy chạy 44,1 kHz, và giọng thật mới lúc đầu cũng bị chuyển sang 44,1 kHz.
 Đã sửa: app và mọi script đều đưa âm thanh về 48 kHz trước khi chấm (`src/services/audioResample.ts`); giọng thật được xử lý lại ở 48 kHz và dựng lại round 5. Kiểm tra trong trình duyệt: cùng một lượt đọc cho kết quả giống hệt nhau khi micro chạy 44,1 kHz, 48 kHz và khi tải file lên.
 
-## 9. Giới hạn
+## 9. Hạ ngưỡng khen và tăng trọng số giọng thật
+
+Khi thử bằng giọng thật, Bé Lạc hay dừng ở 45–67% và hiếm khi khen. Đã đo trước khi đổi (bỏ-một-giọng, round 5):
+
+| Cách | Khi đọc ĐÚNG được khen | Khi đọc SAI bị khen nhầm | Báo sai phát âm đúng |
+|---|---|---|---|
+| Khen khi ≥ 7/9 (cũ) | 19% (giọng thật 31%) | 1,6% (giọng thật 0%) | 3/464 |
+| **Khen khi ≥ 6/9 (mới)** | **26%** (giọng thật **40%**) | 3,0% (giọng thật 0,8%) | 3/464 |
+| Khen khi ≥ 5/9 (không chọn) | 34% | 5,2% | 3/464 |
+
+Giọng người thật tính 2 phiếu (giọng máy 1 phiếu): đoán đúng tăng (chữ giữ riêng 53% → 59%, giọng máy giữ riêng 44% → 47%), không làm tăng báo sai hay khen nhầm.
+
+Kết quả sau khi đổi:
+
+| Bộ kiểm tra | Khen trước → sau | Báo sai trước → sau | Chưa chắc trước → sau |
+|---|---|---|---|
+| 75 lượt giọng máy giữ riêng | 3 → 9 | 0 → 0 | 96% → 88% |
+| Chữ giữ riêng bo, hoa (giọng thật) | 9 → 13 | 2 → 2 | 66% → 53% |
+| Bộ file khó (891 lượt) | 43 → 91 | 4 → 4 | 628 → 580 |
+
+Thêm:
+- **Câu tiến độ:** khi chưa chắc nhưng thanh dẫn đầu trùng thanh đang luyện, Bé Lạc nói "nghe gần giống thanh … rồi (56%, cần 60%). Đọc thêm 1 lần nữa nhé!". Thanh dẫn đầu khác thì không nói gì thêm (không gợi ý sai).
+- **Gộp 2 lần chỉ dùng khi cần:** lần đọc tự đủ chắc thì kết luận ngay; chỉ khi chưa đủ mới gộp với lần trước.
+
+## 10. Giới hạn
 
 - "Chưa chắc" vẫn cao (khoảng 75–96% tùy bộ): đây là đánh đổi để báo sai gần bằng 0. Khi chưa chắc, người học vẫn được nghe mẫu, so giọng và mời đọc lại.
 - Chữ giữ riêng dùng cùng người đọc với dữ liệu học; chưa có kiểm tra người thật hoàn toàn mới (sẽ làm sau).

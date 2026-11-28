@@ -11,7 +11,7 @@
 import { F0ContourData } from '../types';
 import { PRED_CONFIG } from '../config';
 import { extractRawToneFeatures, RawToneFeatures, TONE_IDS, TONE_ID_TO_NAME } from './f0Features';
-import { F0KnnModel, KnnClassification } from './f0KnnClassifier';
+import { F0KnnModel, KnnClassification, isRealVoiceSpeaker } from './f0KnnClassifier';
 
 export interface F0ToneDecision {
   /** Thanh đoán được, null nếu không trích được F0 tin cậy */
@@ -70,6 +70,7 @@ export function evaluateToneFromF0(model: F0KnnModel | null, contour: F0ContourD
     classification: c,
     explanation:
       `${winnerVotes}/${c.k} mẫu giống nhất trong dữ liệu luyện là ${c.toneName.toLowerCase()}` +
-      (others ? ` (còn lại: ${others}).` : '.'),
+      (others ? ` (còn lại: ${others}).` : '.') +
+      (c.neighbors.some((n) => isRealVoiceSpeaker(n.speaker)) ? ' Mẫu giọng người thật được tính 2 phiếu.' : ''),
   };
 }

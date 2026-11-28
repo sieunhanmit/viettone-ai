@@ -36,6 +36,8 @@ interface BeLacDialogueBoxProps {
   pooledCount?: number;
   /** Chữ đang luyện đã được kiểm chứng chưa (chưa: Bé Lạc không kết luận) */
   isVerifiedWord?: boolean;
+  /** Tỉ lệ phiếu cần đạt để Bé Lạc khen (6/9 cho 1 lần đọc, 14/18 khi gộp 2 lần) */
+  neededShare?: number;
   hasMyRecording: boolean;
   /** Chấm một file ghi âm có sẵn (kiểm thử, demo dự phòng) */
   onUploadAudioFile: (file: File) => void;
@@ -64,6 +66,7 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
   onCompareVoices,
   pooledCount = 1,
   isVerifiedWord = true,
+  neededShare = 0.6,
   hasMyRecording,
   onUploadAudioFile,
   onSaveRecording,
@@ -154,6 +157,23 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
     ? predictedToneItem.word.toUpperCase()
     : assessment?.predictedToneName?.toUpperCase() || '—';
 
+  // Chưa chắc nhưng thanh dẫn đầu ĐÚNG là thanh đang luyện và chỉ thiếu phiếu:
+  // cho biết tiến độ (động viên, không phải chỉ cách sửa). Thanh dẫn đầu khác → không nói gì thêm.
+  const leadMatchesTarget =
+    !!assessment?.predictedToneName &&
+    assessment.predictedToneName.trim().toLowerCase() === selectedTone.name.trim().toLowerCase();
+  const showProgress =
+    dialogueState === 'uncertain' &&
+    isVerifiedWord &&
+    leadMatchesTarget &&
+    !!assessment &&
+    assessment.confidence < neededShare - 1e-9;
+  const progressText = showProgress && assessment
+    ? `Bé Lạc nghe gần giống thanh ${selectedTone.name.replace('Thanh ', '').toLowerCase()} rồi (${Math.round(
+        assessment.confidence * 100
+      )}%, cần ${Math.round(neededShare * 100)}%). Đọc thêm 1 lần nữa nhé!`
+    : null;
+
   // Lời nhắn theo trạng thái
   const getContent = () => {
     switch (dialogueState) {
@@ -185,6 +205,8 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
           subheadline: 'Bé Lạc chưa đủ chắc để nhận xét. Bạn nghe mẫu rồi tự so và đọc lại nhé!',
           subtext: !isVerifiedWord
             ? `Chữ "${selectedTone.word}" đang được kiểm chứng nên Bé Lạc chưa chấm. Bấm "So mẫu và giọng mình" để tự so nhé!`
+            : progressText
+            ? progressText
             : pooledCount >= 2
               ? 'Bé Lạc đã nghe 2 lần nhưng vẫn chưa chắc. Bấm "So mẫu và giọng mình" để tự nghe sự khác nhau.'
               : 'Bé Lạc đang phát giọng mẫu. Bạn đọc thêm 1 lần nữa để Bé Lạc nghe chắc hơn nhé!',
@@ -406,7 +428,9 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
                 ) : (
                   <>
                     <span className="text-sm font-bold text-white/90 block my-1">Chưa kết luận</span>
-                    <span className="text-xs text-white/70 block truncate">Nghe mẫu để tự so</span>
+                    <span className="text-xs text-white/70 block truncate">
+                      {showProgress ? `Gần giống ${selectedTone.word}` : 'Nghe mẫu để tự so'}
+                    </span>
                   </>
                 )}
               </div>

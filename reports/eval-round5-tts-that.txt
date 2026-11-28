@@ -2,41 +2,41 @@ Bộ mẫu: public\models\f0-knn.json - 464 mẫu từ data/train/round5, k=9, t
 Data test: D:\Viettone-AI\data\test
 
 === Giọng máy giữ riêng (tts): 75 lượt, 3 giọng, trùng giọng với train: 0, không có F0: 0
-Độ chính xác: 34/75 = 45.3%  (KTC 95%: 34.6%–56.6%)  | baseline TM: 19–31% | đoán bừa: 16.7%
-Lượt "AI chắc chắn": 6/75 (8.0%), trong đó đúng 3 = 50.0%
-Lượt không chắc chắn: 69, trong đó đúng 31 = 44.9%
+Độ chính xác: 35/75 = 46.7%  (KTC 95%: 35.8%–57.8%)  | baseline TM: 19–31% | đoán bừa: 16.7%
+Lượt "AI chắc chắn": 21/75 (28.0%), trong đó đúng 9 = 42.9%
+Lượt không chắc chắn: 54, trong đó đúng 26 = 48.1%
 
 Theo thanh:
-  Thanh ngang   9/13 =  69.2%
+  Thanh ngang   8/13 =  61.5%
   Thanh sắc     9/13 =  69.2%
   Thanh huyền   3/13 =  23.1%
   Thanh hỏi     5/11 =  45.5%
-  Thanh ngã     3/14 =  21.4%
-  Thanh nặng    5/11 =  45.5%
+  Thanh ngã     4/14 =  28.6%
+  Thanh nặng    6/11 =  54.5%
 
 Ma trận nhầm lẫn (hàng: thanh thật, cột: thanh app đoán):
             ngang    sắc  huyền    hỏi    ngã   nặng
-  ngang         9      .      1      2      .      1
+  ngang         8      .      2      2      .      1
   sắc           .      9      .      1      2      1
   huyền         2      .      3      4      .      4
   hỏi           1      1      2      5      .      2
-  ngã           .      8      .      2      3      1
-  nặng          1      .      4      1      .      5
+  ngã           .      7      .      2      4      1
+  nặng          1      .      3      1      .      6
 
 Theo giọng:
   Bac-NgocHuyen      12/25 = 48.0%
   Bac-QuynhAnh       12/23 = 52.2%
-  Nam-ThucDoan       10/27 = 37.0%
+  Nam-ThucDoan       11/27 = 40.7%
 
 Kết luận app hiển thị (người học luyện đúng thanh của file):
-  Chưa đủ chắc chắn      72 (96.0%)
-  Rất tốt                3 (4.0%)
-Điểm F0 (so với thanh đúng): trung vị 78, TB khi đoán đúng 73.1, TB khi đoán sai 72.1
+  Chưa đủ chắc chắn      66 (88.0%)
+  Rất tốt                9 (12.0%)
+Điểm F0 (so với thanh đúng): trung vị 78, TB khi đoán đúng 72.6, TB khi đoán sai 72.6
 
 === Giọng người thật (that): 24 lượt, 1 giọng, trùng giọng với train: 0, không có F0: 0
 Độ chính xác: 10/24 = 41.7%  (KTC 95%: 24.5%–61.2%)  | baseline TM: 8–21% | đoán bừa: 16.7%
-Lượt "AI chắc chắn": 7/24 (29.2%), trong đó đúng 4 = 57.1%
-Lượt không chắc chắn: 17, trong đó đúng 6 = 35.3%
+Lượt "AI chắc chắn": 12/24 (50.0%), trong đó đúng 8 = 66.7%
+Lượt không chắc chắn: 12, trong đó đúng 2 = 16.7%
 
 Theo thanh:
   Thanh ngang   5/5  = 100.0%
@@ -59,8 +59,8 @@ Theo giọng:
   ThuAm              10/24 = 41.7%
 
 Kết luận app hiển thị (người học luyện đúng thanh của file):
-  Chưa đủ chắc chắn      20 (83.3%)
-  Rất tốt                4 (16.7%)
+  Chưa đủ chắc chắn      16 (66.7%)
+  Rất tốt                8 (33.3%)
 Điểm F0 (so với thanh đúng): trung vị 60, TB khi đoán đúng 69.6, TB khi đoán sai 54.9
 
 Đã ghi reports\f0-knn-test-results.csv (99 dòng) và reports\f0-knn-test-summary.json

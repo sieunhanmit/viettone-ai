@@ -21,6 +21,12 @@ import {
   toWeightedVector,
   euclidean,
 } from './f0Features';
+import { PRED_CONFIG } from '../config';
+
+/** Giọng máy (VieNeu-TTS) đặt tên theo vùng: "Bac-…", "Trung-…", "Nam-…"; còn lại là giọng người thật */
+export function isRealVoiceSpeaker(speaker: string): boolean {
+  return !/^(Bac|Trung|Nam)-/.test(speaker);
+}
 
 export interface KnnTrainSample {
   tone: ToneId;
@@ -54,8 +60,10 @@ export interface KnnNeighbor {
 export interface KnnClassification {
   toneId: ToneId;
   toneName: string;
-  /** Số phiếu của từng thanh trong k mẫu gần nhất (theo tên thanh, ví dụ 'Thanh sắc') */
+  /** Số mẫu của từng thanh trong k mẫu gần nhất (theo tên thanh, ví dụ 'Thanh sắc') */
   votes: Record<string, number>;
+  /** Phiếu có trọng số (giọng người thật tính REAL_VOICE_VOTE_WEIGHT phiếu) - dùng để quyết định */
+  weightedVotes: Record<string, number>;
   /** Tỉ lệ phiếu của từng thanh (tổng = 1) */
   probabilities: Record<string, number>;
   /** Tỉ lệ phiếu của thanh thắng */
@@ -110,31 +118,41 @@ export class F0KnnModel {
     const nearest = scored.slice(0, k);
 
     const votes: Record<string, number> = {};
+    const weightedVotes: Record<string, number> = {};
     const distSum: Record<string, number> = {};
     for (const id of TONE_IDS) {
       votes[TONE_ID_TO_NAME[id]] = 0;
+      weightedVotes[TONE_ID_TO_NAME[id]] = 0;
       distSum[TONE_ID_TO_NAME[id]] = 0;
     }
+    const realW = PRED_CONFIG.REAL_VOICE_VOTE_WEIGHT ?? 1;
+    let totalWeight = 0;
     for (const n of nearest) {
       const name = TONE_ID_TO_NAME[this.samples[n.idx].tone];
+      const w = isRealVoiceSpeaker(this.samples[n.idx].speaker) ? realW : 1;
       votes[name]++;
+      weightedVotes[name] += w;
+      totalWeight += w;
       distSum[name] += n.d;
     }
 
-    const ranked = Object.keys(votes).sort((a, b) => votes[b] - votes[a] || distSum[a] - distSum[b]);
+    const ranked = Object.keys(votes).sort(
+      (a, b) => weightedVotes[b] - weightedVotes[a] || distSum[a] - distSum[b]
+    );
     const winnerName = ranked[0];
     const winnerId = TONE_IDS.find((id) => TONE_ID_TO_NAME[id] === winnerName) as ToneId;
-    const total = nearest.length || 1;
+    const total = totalWeight || 1;
     const probabilities: Record<string, number> = {};
-    for (const name of Object.keys(votes)) probabilities[name] = votes[name] / total;
+    for (const name of Object.keys(votes)) probabilities[name] = weightedVotes[name] / total;
 
     return {
       toneId: winnerId,
       toneName: winnerName,
       votes,
+      weightedVotes,
       probabilities,
-      voteShare: votes[winnerName] / total,
-      voteMargin: (votes[winnerName] - votes[ranked[1]]) / total,
+      voteShare: weightedVotes[winnerName] / total,
+      voteMargin: (weightedVotes[winnerName] - weightedVotes[ranked[1]]) / total,
       k: nearest.length,
       neighbors: nearest.map((n) => ({
         tone: this.samples[n.idx].tone,

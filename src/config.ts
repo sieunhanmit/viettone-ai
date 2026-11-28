@@ -14,8 +14,17 @@ export const PRED_CONFIG = {
   // và hơn thanh đứng thứ hai >= 0.25 (với k = 7: hơn ít nhất 2 phiếu).
   // Chọn từ kiểm chứng bỏ-một-giọng trên data train round4: >= 5/7 phiếu đúng ~66% (151/416 lượt),
   // 4/7 phiếu chỉ đúng ~53%.
-  AI_CONFIDENT_TOP1_MIN: 0.7,
+  // Cập nhật: hạ ngưỡng KHEN xuống 0.6 (với k = 9: ít nhất 6/9 phiếu). Đo bằng bỏ-một-giọng (round 5):
+  //   7/9 → khi đọc đúng được khen 19% (giọng thật 31%), khi đọc sai bị khen nhầm 1,6%;
+  //   6/9 → được khen 26% (giọng thật 40%), bị khen nhầm 3,0%;  5/9 → 34%, khen nhầm 5,2% (không chọn).
+  // Ngưỡng báo "nghe giống thanh khác" (AI_MISMATCH_TOP1_MIN) giữ nguyên, nên báo sai không đổi.
+  AI_CONFIDENT_TOP1_MIN: 0.6,
   AI_CONFIDENT_MARGIN_MIN: 0.25,
+
+  // Mỗi mẫu giọng người thật trong bộ mẫu được tính bằng chừng này phiếu (giọng máy: 1 phiếu).
+  // Giọng thật ít hơn nhiều so với giọng máy; tính 2 phiếu giúp đoán đúng hơn (chữ giữ riêng 53% → 59%,
+  // giọng máy giữ riêng 44% → 47%) mà không làm tăng báo sai hay khen nhầm.
+  REAL_VOICE_VOTE_WEIGHT: 2,
 
   // Ngưỡng RIÊNG để khẳng định "nghe giống thanh khác" (tức là báo người học đọc sai).
   // Báo sai một phát âm đúng là lỗi gây hại nhất, nên phải chắc hơn khi khen đúng.
