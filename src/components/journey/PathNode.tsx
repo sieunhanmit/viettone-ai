@@ -3,7 +3,7 @@
  * kèm hàng 3 sao và thẻ nổi (popover) khi bấm.
  */
 import React, { useEffect, useRef } from 'react';
-import { Check, Gift, Headphones, Lock, Trophy, Volume2 } from 'lucide-react';
+import { Check, Gift, Headphones, KeyRound, Lock, LockOpen, Trophy, Volume2 } from 'lucide-react';
 import type { JourneyLesson } from '../../data/journey';
 
 export type NodeState = 'current' | 'done' | 'locked' | 'open';
@@ -16,7 +16,8 @@ interface PathNodeProps {
   isPopoverOpen: boolean;
   popAnim?: boolean;
   starAnim?: boolean;
-  lockedToast?: boolean;
+  /** Vừa được mở khoá: chạy hiệu ứng chìa khoá mở ổ khoá */
+  keyAnim?: boolean;
   onToggle: () => void;
   onStart: () => void;
   onListen: () => void;
@@ -45,7 +46,7 @@ export const PathNode: React.FC<PathNodeProps> = ({
   isPopoverOpen,
   popAnim,
   starAnim,
-  lockedToast,
+  keyAnim,
   onToggle,
   onStart,
   onListen,
@@ -76,7 +77,9 @@ export const PathNode: React.FC<PathNodeProps> = ({
 
   const kindLabel =
     lesson.kind === 'chest' ? 'Rương thưởng' : lesson.kind === 'review' ? 'Ôn tập' : lesson.kind === 'challenge' ? 'Thử thách' : 'Bài';
-  const aria = `${kindLabel}: ${lesson.title}. ${isLocked ? 'Chưa mở' : isDone ? `Đã xong, ${stars} sao` : isCurrent ? 'Đang học' : 'Đã mở'}`;
+  const aria = `${kindLabel}: ${lesson.title}. ${
+    isLocked ? 'Chưa mở, bấm để học trước' : isDone ? `Đã xong, ${stars} sao` : stars > 0 ? `${stars} sao, cần 2 sao để qua bài` : isCurrent ? 'Đang học' : 'Đã mở'
+  }`;
 
   return (
     <div
@@ -85,13 +88,13 @@ export const PathNode: React.FC<PathNodeProps> = ({
       data-popover-root
       id={`vt-node-${lesson.id}`}
     >
-      {isCurrent && !isPopoverOpen && <span className="vt-bubble-start" aria-hidden="true">BẮT ĐẦU</span>}
+      {isCurrent && !isPopoverOpen && !keyAnim && <span className="vt-bubble-start" aria-hidden="true">BẮT ĐẦU</span>}
 
       <button
         type="button"
         className={cls}
         aria-label={aria}
-        aria-expanded={isPopoverOpen}
+        aria-expanded={isLocked ? undefined : isPopoverOpen}
         aria-haspopup="dialog"
         onClick={onToggle}
       >
@@ -105,6 +108,17 @@ export const PathNode: React.FC<PathNodeProps> = ({
         <span className={lesson.kind === 'chest' && canClaimChest ? 'vt-chest-shake inline-flex' : 'inline-flex'}>
           <NodeIcon lesson={lesson} state={state} />
         </span>
+        {/* Hiệu ứng chìa khoá: ô khoá xám, chìa xoay, ổ khoá bật mở rồi tan để lộ bài */}
+        {keyAnim && (
+          <>
+            <span className="vt-unlock" aria-hidden="true">
+              <Lock className="vt-unlock-lock w-7 h-7" />
+              <LockOpen className="vt-unlock-lock-open w-7 h-7" />
+              <KeyRound className="vt-unlock-key w-7 h-7" />
+            </span>
+            <span className="vt-unlock-spark" aria-hidden="true" />
+          </>
+        )}
         {isDone && (
           <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center shadow">
             <Check className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
@@ -131,12 +145,6 @@ export const PathNode: React.FC<PathNodeProps> = ({
           </svg>
         ))}
       </div>
-
-      {lockedToast && (
-        <div className="vt-toast vt-card px-3 py-2 text-xs font-bold text-amber-100" role="status">
-          Hoàn thành bài trước để mở khóa
-        </div>
-      )}
 
       {isPopoverOpen && (
         <div

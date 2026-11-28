@@ -72,7 +72,7 @@ import { VietToneHomeEmbedded } from './components/VietToneHomeEmbedded';
 import { decodeAudioFileToMono, encodeWav } from './utils/audioFile';
 import { JourneyPage } from './components/journey/JourneyPage';
 import { findLesson, findStation, JourneyLesson } from './data/journey';
-import { JourneyProgress, starsFromResult } from './services/journeyProgress';
+import { JourneyProgress, PASS_STARS, starsFromF0Score } from './services/journeyProgress';
 import { getInitialRoute, navigateTo, getQueryParam, AppRoute } from './utils/router';
 
 import { ShieldCheck, Info } from 'lucide-react';
@@ -140,10 +140,17 @@ export default function App() {
     }
     window.scrollTo({ top: 0 });
   };
-  const handleOpenJourney = () => {
-    stopAnyVoiceAudio();
+  const handleOpenJourney = (keepAudio = false) => {
+    if (!keepAudio) stopAnyVoiceAudio();
+    if (autoSampleTimerRef.current) {
+      clearTimeout(autoSampleTimerRef.current);
+      autoSampleTimerRef.current = null;
+    }
     setActiveLessonId(null);
     setLessonResult(null);
+    setUserContour(null);
+    setF0ScoreResult(null);
+    setFeedbackAssessment(null);
     navigateTo('/hanh-trinh');
     setCurrentRoute('/hanh-trinh');
     window.scrollTo({ top: 0 });
@@ -239,7 +246,24 @@ export default function App() {
   const [syllableId, setSyllableId] = useState<string>(() => getQueryParam('chu') || 'ma');
   // Bài của Hành trình xuyên Việt đang luyện (nếu mở từ đường học)
   const [activeLessonId, setActiveLessonId] = useState<string | null>(() => getQueryParam('bai'));
-  const [lessonResult, setLessonResult] = useState<{ stars: number; stationCompleted: boolean } | null>(null);
+  // Kết quả lượt đọc gần nhất của bài hành trình: số sao lượt này, sao cao nhất, đã qua bài chưa
+  const [lessonResult, setLessonResult] = useState<{
+    stars: number;
+    bestStars: number;
+    completed: boolean;
+    score: number | null;
+    note?: string;
+    /** Lượt này vừa đưa bài lên 2 sao trở lên lần đầu → báo hoàn thành rồi tự về đường học */
+    justCompleted?: boolean;
+  } | null>(null);
+
+  // Vừa qua bài: hiện thẻ "Hoàn thành bài" ~3,5 giây (để kịp nghe lời khen) rồi tự về đường học
+  useEffect(() => {
+    if (!lessonResult?.justCompleted) return;
+    const t = window.setTimeout(() => handleOpenJourney(true), 3500);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lessonResult]);
   const practiceTone = withSyllable(selectedTone, syllableId);
   const isVerifiedWord = getSyllable(syllableId).verified;
   useEffect(() => {
@@ -539,17 +563,35 @@ export default function App() {
       // Chỉ khen "đọc đúng" khi app thật sự kết luận đúng (trùng thanh VÀ đủ chắc chắn),
       // giống điều kiện hiển thị "Bé Lạc nghe được thanh …!". Khi "chưa chắc" thì chỉ động viên thử lại.
       const isConfirmedMatch = isMatch && assessment.isAiConfident;
-      // Hành trình: chỉ ghi nhận khi Bé Lạc đã khen (kết luận của F0 + kNN) đúng chữ và thanh của bài
+      // Hành trình: chấm sao theo điểm F0 (0–30: 1 sao, 31–70: 2 sao, trên 70: 3 sao) cho đúng chữ và thanh của bài.
+      // Điểm F0 và kNN vẫn tính như cũ; ở đây chỉ đổi điểm thành sao.
+      // Riêng khi Bé Lạc đã chắc chắn nghe ra thanh khác thì không tính sao (tránh vừa báo sai vừa cho qua bài).
       const journeyLesson = findLesson(activeLessonId);
-      if (
-        isConfirmedMatch &&
-        journeyLesson &&
-        journeyLesson.tone === selectedTone.id &&
-        journeyLesson.syllableId === syllableId
-      ) {
-        const stars = starsFromResult(f0ScoreRes.score);
-        const res = JourneyProgress.complete(journeyLesson.id, stars);
-        setLessonResult({ stars: Math.max(stars, JourneyProgress.load().lessons[journeyLesson.id]?.stars ?? stars), stationCompleted: res.stationCompleted });
+      let lessonJustCompleted = false;
+      if (journeyLesson && journeyLesson.tone === selectedTone.id && journeyLesson.syllableId === syllableId) {
+        const prevBest = JourneyProgress.load().lessons[journeyLesson.id]?.stars ?? 0;
+        if (!contour.isReliable || typeof f0ScoreRes.score !== 'number') {
+          setLessonResult({ stars: 0, bestStars: prevBest, completed: prevBest >= PASS_STARS, score: null, note: 'Chưa đo được cao độ, đọc lại rõ hơn nhé.' });
+        } else if (assessment.isAiConfident && !isMatch) {
+          setLessonResult({
+            stars: 0,
+            bestStars: prevBest,
+            completed: prevBest >= PASS_STARS,
+            score: f0ScoreRes.score,
+            note: `Bé Lạc nghe giống ${usedTopTone?.toLowerCase() ?? 'thanh khác'}, lượt này chưa tính sao.`,
+          });
+        } else {
+          const stars = starsFromF0Score(f0ScoreRes.score);
+          const res = JourneyProgress.recordStars(journeyLesson.id, stars);
+          lessonJustCompleted = res.completedNow;
+          setLessonResult({
+            stars,
+            bestStars: res.bestStars,
+            completed: res.bestStars >= PASS_STARS,
+            score: f0ScoreRes.score,
+            justCompleted: res.completedNow,
+          });
+        }
       }
       if (isConfirmedMatch) {
         setEncourageVoiceText(null);
@@ -571,6 +613,12 @@ export default function App() {
             setPraiseVoiceText(PRAISE_VOICE_MESSAGES[chosenPraiseIdx - 1]);
           }
         }, 320);
+      } else if (lessonJustCompleted) {
+        // Vừa qua bài hành trình (đủ 2 sao theo điểm F0) nhưng Bé Lạc chưa đủ chắc để khen thanh:
+        // báo hoàn thành bài bằng chuông, không phát mẫu (màn hình sẽ tự về đường học)
+        setPraiseVoiceText(null);
+        setEncourageVoiceText(null);
+        playCelebrationChime('success');
       } else if (!assessment.isAiConfident) {
         // CHƯA CHẮC: không đưa chỉ dẫn sửa (kể cả lời động viên bằng giọng có ý "tìm điểm khác biệt").
         // Tự phát giọng mẫu để người học tự so, rồi đọc lại.
@@ -794,6 +842,7 @@ export default function App() {
           onGoHome={() => handleNavigate('/')}
           onGoPractice={() => {
             setActiveLessonId(null);
+            setSyllableId('ma');
             handleNavigate('/app');
           }}
           onStartLesson={handleStartJourneyLesson}
@@ -815,7 +864,7 @@ export default function App() {
           {/* 1. Header Tối Giản */}
           <MinimalHeader
             onGoHome={() => handleNavigate('/')}
-            onOpenJourney={handleOpenJourney}
+            onOpenJourney={() => handleOpenJourney()}
             onOpenAnalysis={() => setIsAnalysisOpen(true)}
             onOpenRoadmap={() => setIsRoadmapOpen(true)}
             onOpenProgress={() => setIsProgressOpen(true)}
@@ -858,8 +907,15 @@ export default function App() {
                     </p>
                     {lessonResult ? (
                       <p className="font-bold text-white">
-                        Hoàn thành bài! {'★'.repeat(lessonResult.stars)}
-                        <span className="text-white/40">{'★'.repeat(3 - lessonResult.stars)}</span> +{lesson.xp} XP
+                        <span className="text-yellow-300" aria-label={`${lessonResult.stars} sao`}>
+                          {'★'.repeat(lessonResult.stars)}
+                          <span className="text-white/35">{'★'.repeat(3 - lessonResult.stars)}</span>
+                        </span>{' '}
+                        {lessonResult.note
+                          ? lessonResult.note
+                          : lessonResult.completed
+                            ? `Điểm F0 ${Math.round(lessonResult.score ?? 0)} · qua bài!`
+                            : `Điểm F0 ${Math.round(lessonResult.score ?? 0)} · cần từ 31 điểm (2 sao) để qua bài`}
                       </p>
                     ) : (
                       <p className="font-bold text-white truncate">
@@ -870,11 +926,42 @@ export default function App() {
                   </div>
                   <button
                     type="button"
-                    onClick={handleOpenJourney}
+                    onClick={() => handleOpenJourney()}
                     className="shrink-0 min-h-[44px] px-4 rounded-xl font-bold text-white bg-gradient-to-r from-[#EF233C] to-[#FF9100] shadow-[0_3px_0_#8f1424] cursor-pointer"
                   >
-                    {lessonResult ? 'Về hành trình' : 'Hành trình'}
+                    Về hành trình
                   </button>
+                </div>
+              );
+            })()}
+
+            {/* Thẻ hoàn thành bài hành trình (tự về đường học sau vài giây) */}
+            {lessonResult?.justCompleted && (() => {
+              const lesson = findLesson(activeLessonId);
+              if (!lesson) return null;
+              return (
+                <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55" role="alertdialog" aria-modal="true" aria-labelledby="vt-lesson-done">
+                  <div className="vt-card vt-dialog-in w-full max-w-sm p-6 text-center text-white">
+                    <div className="flex justify-center gap-1 text-5xl" aria-label={`${lessonResult.bestStars} sao`}>
+                      {[0, 1, 2].map((i) => (
+                        <span
+                          key={i}
+                          className={i < lessonResult.bestStars ? 'text-yellow-300 vt-star-in' : 'text-white/25'}
+                          style={{ animationDelay: `${0.15 + i * 0.25}s` }}
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </div>
+                    <h2 id="vt-lesson-done" className="vt-font-display text-2xl mt-3">Hoàn thành bài!</h2>
+                    <p className="text-sm text-white/80 mt-1">
+                      {lesson.word ? `Chữ "${lesson.word}"` : lesson.title} · điểm F0 {Math.round(lessonResult.score ?? 0)} · +{lesson.xp} XP
+                    </p>
+                    <p className="text-xs text-amber-200/90 mt-3">Đã ghi vào hộ chiếu. Đang về đường học…</p>
+                    <button type="button" className="vt-btn-primary w-full mt-4" onClick={() => handleOpenJourney(true)} autoFocus>
+                      VỀ ĐƯỜNG HỌC NGAY
+                    </button>
+                  </div>
                 </div>
               );
             })()}
@@ -911,12 +998,6 @@ export default function App() {
             <SixToneCardsBottom
               selectedTone={practiceTone}
               syllableId={syllableId}
-              onSelectSyllable={(id) => {
-                if (isListening) return;
-                resetForNewAttempt();
-                pendingPoolRef.current = null;
-                setSyllableId(id);
-              }}
               onSelectTone={(tone) => {
                 if (isListening) return;
                 stopAnyVoiceAudio();

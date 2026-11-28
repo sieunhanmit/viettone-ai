@@ -2,7 +2,7 @@
  * Một trạm của hành trình: các nút bài đi zigzag, địa danh nổi hai bên đường kèm thẻ tên,
  * Bé Lạc cạnh nút đang học, đồi nhấp nhô phía dưới. Chỉ render đầy đủ khi trạm ở gần màn hình.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Flower2, Sailboat, TreePine } from 'lucide-react';
 import type { JourneyLesson, JourneyStation, RegionId } from '../../data/journey';
 import { PathNode, NodeState } from './PathNode';
@@ -28,6 +28,59 @@ function LandmarkImage({ name, alt, className }: { name: string; alt: string; cl
       draggable={false}
       onError={() => setI((v) => (v < exts.length - 1 ? v + 1 : v))}
     />
+  );
+}
+
+/**
+ * Vị trí Bé Lạc ngay trước khi chuyển sang ô mới (toạ độ màn hình).
+ * Đường học gọi `prepareBeLacMove()` trước khi đổi ô; Bé Lạc ở ô mới đọc lại để trượt từ chỗ cũ sang.
+ */
+let beLacFrom: { x: number; y: number } | null = null;
+export function prepareBeLacMove() {
+  const el = document.querySelector<HTMLElement>('[data-belac]');
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  beLacFrom = { x: r.left, y: r.top };
+}
+
+/** Bé Lạc: khi vừa đổi ô thì trượt (FLIP) từ vị trí cũ tới vị trí mới */
+function BeLac({ isMobile, greetingText }: { isMobile: boolean; greetingText: string | null }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const from = beLacFrom;
+    beLacFrom = null;
+    if (!el || !from) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    const dx = from.x - r.left;
+    const dy = from.y - r.top;
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+    el.style.transition = 'none';
+    el.style.transform = `translate(${dx}px, ${dy}px)`;
+    void el.offsetWidth;
+    el.style.transition = 'transform 900ms cubic-bezier(0.45, 0, 0.25, 1)';
+    el.style.transform = 'translate(0, 0)';
+    const done = () => {
+      el.style.transition = '';
+      el.style.transform = '';
+    };
+    el.addEventListener('transitionend', done, { once: true });
+    const t = window.setTimeout(done, 1100);
+    return () => window.clearTimeout(t);
+  }, []);
+  return (
+    <div ref={ref} data-belac className="vt-belac-move">
+      <div className="relative vt-landmark-float">
+        {greetingText && <span className="vt-speech">{greetingText}</span>}
+        <img
+          src="/assets/be-lac.png"
+          alt="Bé Lạc"
+          className={`${isMobile ? 'w-14' : 'w-[72px]'} max-w-none h-auto drop-shadow-[0_8px_10px_rgba(0,0,0,0.45)]`}
+          draggable={false}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -70,13 +123,17 @@ interface StationBlockProps {
   isMobile: boolean;
   openLessonId: string | null;
   popLessonId: string | null;
-  lockedToastId: string | null;
+  keyAnimLessonId: string | null;
+  /** Ô Bé Lạc đang đứng */
+  beLacLessonId: string | null;
   greetingText: string | null;
   onToggle: (l: JourneyLesson, state: NodeState) => void;
   onStart: (l: JourneyLesson) => void;
   onListen: (l: JourneyLesson) => void;
   onClose: () => void;
   blockRef: (el: HTMLElement | null) => void;
+  /** Vẽ ngay từ đầu (trạm đang học / trạm có bài vừa xong) để cuộn tới và chạy hiệu ứng được */
+  eager?: boolean;
 }
 
 export const StationBlock: React.FC<StationBlockProps> = ({
@@ -89,16 +146,18 @@ export const StationBlock: React.FC<StationBlockProps> = ({
   isMobile,
   openLessonId,
   popLessonId,
-  lockedToastId,
+  keyAnimLessonId,
+  beLacLessonId,
   greetingText,
   onToggle,
   onStart,
   onListen,
   onClose,
   blockRef,
+  eager = false,
 }) => {
   const outerRef = useRef<HTMLElement | null>(null);
-  const [near, setNear] = useState(false);
+  const [near, setNear] = useState(eager);
   const landmarkLeft = station.index % 2 === 1;
   const landRef = useParallax(1, near);
   const decorRef = useParallax(0.6, near && !isMobile);
@@ -106,7 +165,7 @@ export const StationBlock: React.FC<StationBlockProps> = ({
   // Chỉ render đầy đủ khi trạm ở gần màn hình (giữ chiều cao tạm trước đó)
   useEffect(() => {
     const el = outerRef.current;
-    if (!el) return;
+    if (!el || near) return;
     if (typeof IntersectionObserver === 'undefined') {
       setNear(true);
       return;
@@ -125,7 +184,6 @@ export const StationBlock: React.FC<StationBlockProps> = ({
   }, []);
 
   const offsetOf = (i: number) => Math.round(Math.sin((startIndex + i) * 0.85) * maxOffset);
-  const currentIdx = lessons.findIndex((l) => getState(l) === 'current');
   const placeholderHeight = lessons.length * 136 + 240;
   const [far, mid, nearC] = HILL_COLORS[station.region];
   const Decor = DECOR[station.region];
@@ -186,25 +244,17 @@ export const StationBlock: React.FC<StationBlockProps> = ({
           <ol className="relative z-[2] flex flex-col items-center gap-[56px] list-none m-0 p-0">
             {lessons.map((l, i) => {
               const state = getState(l);
-              const isCurrentNode = i === currentIdx;
+              const isBeLacNode = l.id === beLacLessonId;
               const off = offsetOf(i);
               return (
                 <li key={l.id} className="relative">
                   {/* Bé Lạc đứng cạnh nút đang học, phía đối diện hướng lệch của nút */}
-                  {isCurrentNode && (
+                  {isBeLacNode && (
                     <div
-                      className={`absolute top-1/2 -translate-y-1/2 z-[3] pointer-events-none ${isMobile ? "w-14" : "w-[72px]"}`}
+                      className={`absolute top-1/2 -translate-y-1/2 z-[3] pointer-events-none ${isMobile ? 'w-14' : 'w-[72px]'}`}
                       style={off >= 0 ? { right: `calc(50% - ${off}px + 70px)` } : { left: `calc(50% + ${off}px + 70px)` }}
                     >
-                      <div className="relative vt-landmark-float">
-                        {greetingText && <span className="vt-speech">{greetingText}</span>}
-                        <img
-                          src="/assets/be-lac.png"
-                          alt="Bé Lạc"
-                          className={`${isMobile ? "w-14" : "w-[72px]"} max-w-none h-auto drop-shadow-[0_8px_10px_rgba(0,0,0,0.45)]`}
-                          draggable={false}
-                        />
-                      </div>
+                      <BeLac isMobile={isMobile} greetingText={greetingText} />
                     </div>
                   )}
                   <PathNode
@@ -215,7 +265,7 @@ export const StationBlock: React.FC<StationBlockProps> = ({
                     isPopoverOpen={openLessonId === l.id}
                     popAnim={popLessonId === l.id}
                     starAnim={popLessonId === l.id}
-                    lockedToast={lockedToastId === l.id}
+                    keyAnim={keyAnimLessonId === l.id}
                     onToggle={() => onToggle(l, state)}
                     onStart={() => onStart(l)}
                     onListen={() => onListen(l)}

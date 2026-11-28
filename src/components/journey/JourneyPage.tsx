@@ -3,10 +3,10 @@
  * Chỉ là giao diện: mỗi bài mở màn luyện đọc hiện có; chấm điểm vẫn do F0 + kNN đảm nhiệm.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ChevronDown, ChevronUp, Home, Map, Mic, Stamp, Volume2, VolumeX, X, Zap, Mountain, Landmark, Waves } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronUp, Home, Lock, Map, Mic, Stamp, Volume2, VolumeX, X, Zap, Mountain, Landmark, Waves } from 'lucide-react';
 import { JOURNEY_LESSONS, JOURNEY_STATIONS, REGIONS, lessonsOfStation, JourneyLesson, RegionId } from '../../data/journey';
-import { JourneyProgress, JourneyProgressData } from '../../services/journeyProgress';
-import { StationBlock } from './StationBlock';
+import { JourneyProgress, JourneyProgressData, JustCompleted } from '../../services/journeyProgress';
+import { StationBlock, prepareBeLacMove } from './StationBlock';
 import type { NodeState } from './PathNode';
 import { ConfettiEffect } from '../ConfettiEffect';
 import { playToneAudio, setActiveSyllable } from '../../utils/audioSynthesizer';
@@ -56,7 +56,10 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   const isMobile = useIsMobile();
   const [progress, setProgress] = useState<JourneyProgressData>(() => JourneyProgress.load());
   const [openLessonId, setOpenLessonId] = useState<string | null>(null);
-  const [lockedToastId, setLockedToastId] = useState<string | null>(null);
+  const [unlockAsk, setUnlockAsk] = useState<JourneyLesson | null>(null);
+  const [keyAnimId, setKeyAnimId] = useState<string | null>(null);
+  // Ô Bé Lạc đang đứng khi đang chạy hiệu ứng (null = ô đang học)
+  const [beLacOverride, setBeLacOverride] = useState<string | null>(null);
   const [popLessonId, setPopLessonId] = useState<string | null>(null);
   const [confetti, setConfetti] = useState(false);
   const [stationDoneCard, setStationDoneCard] = useState<string | null>(null);
@@ -68,15 +71,25 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   const [greeting, setGreeting] = useState<string | null>(null);
 
   const stationEls = useRef<Record<string, HTMLElement | null>>({});
+  // Trạm vẽ ngay khi mở trang: trạm đang học và trạm có bài vừa hoàn thành
+  const [eagerStations] = useState<string[]>(() => {
+    const ids: string[] = [];
+    const cur = JOURNEY_LESSONS.find((l) => l.id === JourneyProgress.currentLessonId(JourneyProgress.load()));
+    if (cur) ids.push(cur.stationId);
+    const just = JourneyProgress.peekJustCompleted();
+    const jl = just && JOURNEY_LESSONS.find((l) => l.id === just.lessonId);
+    if (jl) ids.push(jl.stationId);
+    return ids;
+  });
   const currentLessonId = JourneyProgress.currentLessonId(progress);
   const currentLesson = JOURNEY_LESSONS.find((l) => l.id === currentLessonId);
   const currentStationId = currentLesson?.stationId ?? JOURNEY_STATIONS[JOURNEY_STATIONS.length - 1].id;
-  const doneCount = Object.keys(progress.lessons).length;
+  const doneCount = JOURNEY_LESSONS.filter((l) => JourneyProgress.isDone(progress, l.id)).length;
   const stamps = JOURNEY_STATIONS.filter((s) => JourneyProgress.isStationDone(progress, s.id));
 
   const getState = useCallback(
     (l: JourneyLesson): NodeState => {
-      if (progress.lessons[l.id]) return 'done';
+      if (JourneyProgress.isDone(progress, l.id)) return 'done';
       if (l.id === currentLessonId) return 'current';
       return JourneyProgress.isUnlocked(progress, l.id) ? 'open' : 'locked';
     },
@@ -84,19 +97,38 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   );
   const getStars = useCallback((l: JourneyLesson) => progress.lessons[l.id]?.stars ?? 0, [progress]);
 
-  // Vừa hoàn thành bài ở màn luyện đọc: nảy nút, sao hiện lần lượt, confetti; xong trạm thì chúc mừng
+  const smooth = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+
+  /**
+   * Hoàn thành bài (≥ 2 sao): nút nảy + sao hiện lần lượt + confetti → ô kế tiếp mở bằng chìa khoá
+   * → Bé Lạc đi sang ô mới → (xong trạm) thẻ nhận tem.
+   */
+  const celebrate = (just: JustCompleted) => {
+    setBeLacOverride(just.lessonId);
+    setPopLessonId(just.lessonId);
+    setConfetti(true);
+    window.setTimeout(() => setPopLessonId(null), 1600);
+    if (just.unlockedLessonId) {
+      setKeyAnimId(just.unlockedLessonId);
+      window.setTimeout(() => setKeyAnimId(null), 3600);
+    }
+    window.setTimeout(() => {
+      const next = JourneyProgress.currentLessonId(JourneyProgress.load());
+      prepareBeLacMove();
+      setBeLacOverride(null);
+      if (next) document.getElementById(`vt-node-${next}`)?.scrollIntoView({ block: 'center', behavior: smooth() });
+    }, just.unlockedLessonId ? 3100 : 1400);
+    if (just.stationCompleted) {
+      const st = JOURNEY_LESSONS.find((l) => l.id === just.lessonId)?.stationId ?? null;
+      window.setTimeout(() => setStationDoneCard(st), 4300);
+    }
+  };
+
+  // Vừa hoàn thành bài ở màn luyện đọc: chạy chuỗi hiệu ứng một lần
   useEffect(() => {
     const just = JourneyProgress.takeJustCompleted();
-    if (just) {
-      setPopLessonId(just.lessonId);
-      setConfetti(true);
-      if (just.stationCompleted) {
-        const st = JOURNEY_LESSONS.find((l) => l.id === just.lessonId)?.stationId ?? null;
-        window.setTimeout(() => setStationDoneCard(st), 1200);
-      }
-      window.setTimeout(() => setPopLessonId(null), 1600);
-    }
-    // Cuộn tới bài đang học khi mở trang
+    if (just) celebrate(just);
+    // Cuộn tới bài vừa xong (hoặc bài đang học) khi mở trang
     const target = document.getElementById(`vt-node-${just?.lessonId ?? currentLessonId}`);
     window.setTimeout(() => target?.scrollIntoView({ block: 'center', behavior: 'auto' }), 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -187,8 +219,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   const handleToggle = (l: JourneyLesson, state: NodeState) => {
     if (state === 'locked') {
       setOpenLessonId(null);
-      setLockedToastId(l.id);
-      window.setTimeout(() => setLockedToastId((v) => (v === l.id ? null : v)), 1800);
+      setUnlockAsk(l);
       return;
     }
     setOpenLessonId((v) => (v === l.id ? null : l.id));
@@ -197,18 +228,37 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   const handleStart = (l: JourneyLesson) => {
     setOpenLessonId(null);
     if (l.kind === 'chest') {
-      if (progress.lessons[l.id]) return;
-      const res = JourneyProgress.complete(l.id, 3);
-      JourneyProgress.takeJustCompleted();
+      if (JourneyProgress.isDone(progress, l.id)) return;
+      JourneyProgress.recordStars(l.id, 3);
+      const just = JourneyProgress.takeJustCompleted();
       setProgress(JourneyProgress.load());
-      setPopLessonId(l.id);
-      setConfetti(true);
-      window.setTimeout(() => setPopLessonId(null), 1600);
-      if (res.stationCompleted) window.setTimeout(() => setStationDoneCard(l.stationId), 1200);
+      if (just) celebrate(just);
       return;
     }
     onStartLesson(l);
   };
+
+  // Bảng hỏi "học trước": Có → mở khoá ô đó bằng hiệu ứng chìa khoá rồi mở thẻ bài
+  const confirmUnlock = () => {
+    const l = unlockAsk;
+    setUnlockAsk(null);
+    if (!l) return;
+    JourneyProgress.unlock(l.id);
+    setProgress(JourneyProgress.load());
+    setKeyAnimId(l.id);
+    window.setTimeout(() => setKeyAnimId((v) => (v === l.id ? null : v)), 2500);
+    window.setTimeout(() => setOpenLessonId(l.id), 2400);
+  };
+
+  // Esc đóng bảng hỏi
+  useEffect(() => {
+    if (!unlockAsk) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setUnlockAsk(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [unlockAsk]);
 
   const handleListen = (l: JourneyLesson) => {
     if (!l.syllableId || !l.tone) return;
@@ -217,10 +267,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
   };
 
   const scrollToCurrent = () => {
-    document.getElementById(`vt-node-${currentLessonId}`)?.scrollIntoView({
-      block: 'center',
-      behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-    });
+    document.getElementById(`vt-node-${currentLessonId}`)?.scrollIntoView({ block: 'center', behavior: smooth() });
   };
 
   const bannerStation = JOURNEY_STATIONS.find((s) => s.id === bannerStationId) ?? JOURNEY_STATIONS[0];
@@ -371,12 +418,14 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
                   isMobile={isMobile}
                   openLessonId={openLessonId}
                   popLessonId={popLessonId}
-                  lockedToastId={lockedToastId}
+                  keyAnimLessonId={keyAnimId}
+                  beLacLessonId={beLacOverride ?? currentLessonId}
                   greetingText={st.id === currentStationId ? greeting : null}
                   onToggle={handleToggle}
                   onStart={handleStart}
                   onListen={handleListen}
                   onClose={() => setOpenLessonId(null)}
+                  eager={eagerStations.includes(st.id)}
                   blockRef={(el) => {
                     stationEls.current[st.id] = el;
                   }}
@@ -386,7 +435,7 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
           })}
 
           <p className="relative z-[2] text-center text-sm text-amber-100/80 pb-6">
-            Mỗi bài mở màn luyện đọc: Bé Lạc chấm bằng đường cao độ F0, chỉ khen khi đủ chắc chắn.
+            Mỗi bài chấm sao theo điểm cao độ F0: 0–30 điểm 1 sao, 31–70 điểm 2 sao, trên 70 điểm 3 sao. Từ 2 sao là qua bài.
           </p>
         </div>
       </main>
@@ -431,6 +480,44 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
         </button>
       </nav>
 
+      {/* Bảng hỏi khi bấm ô đang khoá */}
+      {unlockAsk && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="vt-unlock-title"
+          onPointerDown={(e) => e.target === e.currentTarget && setUnlockAsk(null)}
+        >
+          <div className="vt-card vt-dialog-in w-full max-w-sm p-6 text-center">
+            <div className="mx-auto w-14 h-14 rounded-full bg-slate-600/70 border-2 border-white/20 flex items-center justify-center">
+              <Lock className="w-7 h-7 text-white/85" aria-hidden="true" />
+            </div>
+            <p className="text-[11px] font-bold tracking-widest uppercase text-amber-300 mt-3">
+              Trạm {JOURNEY_STATIONS.find((s) => s.id === unlockAsk.stationId)?.index} ·{' '}
+              {unlockAsk.kind === 'chest' ? 'Rương thưởng' : unlockAsk.kind === 'review' ? 'Ôn tập' : unlockAsk.kind === 'challenge' ? 'Thử thách' : 'Bài'}
+            </p>
+            {unlockAsk.word ? (
+              <p className="vt-font-display text-5xl mt-2 text-white drop-shadow">{unlockAsk.word}</p>
+            ) : (
+              <p className="vt-font-display text-2xl mt-2 text-white">{unlockAsk.title}</p>
+            )}
+            <p className="text-sm text-white/75 mt-1">{unlockAsk.description}</p>
+            <h2 id="vt-unlock-title" className="vt-font-display text-lg mt-4">
+              Bạn có muốn học âm điệu này trước không?
+            </h2>
+            <div className="flex gap-2.5 mt-5">
+              <button type="button" className="vt-btn-ghost flex-1" onClick={() => setUnlockAsk(null)}>
+                Không
+              </button>
+              <button type="button" className="vt-btn-primary flex-1" onClick={confirmUnlock} autoFocus>
+                Có
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Chúc mừng hoàn thành trạm */}
       {cardStation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" role="dialog" aria-modal="true" aria-label="Hoàn thành trạm">
@@ -472,6 +559,44 @@ export const JourneyPage: React.FC<JourneyPageProps> = ({
                 );
               })}
             </div>
+
+            {/* Các âm điệu đã hoàn thành (từ 2 sao) theo trạm */}
+            <h3 className="vt-font-display text-base mt-6">Âm điệu đã hoàn thành</h3>
+            {doneCount === 0 ? (
+              <p className="text-sm text-white/70 mt-1">Chưa có bài nào. Đạt từ 2 sao ở một bài để ghi vào hộ chiếu.</p>
+            ) : (
+              <div className="flex flex-col gap-3 mt-2">
+                {JOURNEY_STATIONS.map((s) => {
+                  const done = lessonsOfStation(s.id).filter((l) => l.word && JourneyProgress.isDone(progress, l.id));
+                  if (!done.length) return null;
+                  return (
+                    <div key={s.id}>
+                      <p className="text-[11px] font-bold tracking-widest uppercase text-amber-300">
+                        Trạm {s.index} · {s.name}
+                      </p>
+                      <div className="flex flex-wrap gap-2 mt-1.5">
+                        {done.map((l) => {
+                          const st = JourneyProgress.stars(progress, l.id);
+                          return (
+                            <span
+                              key={l.id}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/10 border border-amber-300/40 text-sm font-bold"
+                              title={`${l.description} · ${st} sao`}
+                            >
+                              {l.word}
+                              <span className="text-yellow-300 text-xs" aria-label={`${st} sao`}>
+                                {'★'.repeat(st)}
+                                <span className="text-white/30">{'★'.repeat(3 - st)}</span>
+                              </span>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}
