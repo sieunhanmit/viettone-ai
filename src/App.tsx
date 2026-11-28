@@ -368,6 +368,7 @@ export default function App() {
         refSample: currentRef,
         f0ScoreResult: f0ScoreRes,
         predictionExplanation: toneRes.explanation,
+        snrDb: vadResult?.snrDb,
         nearestNeighbors: toneRes.classification?.neighbors.map((n) => ({
           toneName: n.toneName,
           speaker: n.speaker,

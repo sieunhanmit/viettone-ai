@@ -22,6 +22,16 @@ export interface VadProcessResult {
   activeSpeechMs: number;
   /** Mức nền ước lượng (RMS của 15% khung nhỏ nhất) */
   noiseFloorRms: number;
+  /** Tỉ lệ tín hiệu/nhiễu (dB): năng lượng trung bình của các khung có tiếng nói so với mức nền */
+  snrDb: number;
+}
+
+/** SNR tối đa ghi nhận (bản thu sạch, nền gần như im lặng tuyệt đối) */
+const SNR_CAP_DB = 60;
+function computeSnrDb(speechRms: number, noiseFloor: number): number {
+  if (speechRms <= 0) return 0;
+  const floor = Math.max(noiseFloor, 1e-5);
+  return Math.max(0, Math.min(SNR_CAP_DB, 20 * Math.log10(speechRms / floor)));
 }
 
 /** Tiếng nói thật phải có ít nhất chừng này ms vượt hẳn mức nền; ngắn hơn là tiếng động (gõ, cạch) */
@@ -51,6 +61,7 @@ export class VadPreprocessor {
         appliedGain: 1,
         activeSpeechMs: 0,
         noiseFloorRms: 0,
+        snrDb: 0,
       };
     }
 
@@ -89,6 +100,7 @@ export class VadPreprocessor {
         appliedGain: 1,
         activeSpeechMs: 0,
         noiseFloorRms: 0,
+        snrDb: 0,
       };
     }
 
@@ -129,6 +141,11 @@ export class VadPreprocessor {
     const activeSpeechMs = Math.round(
       frameEnergies.filter((f) => f.rms >= speechThreshold).length * hopMs
     );
+    const activeFrames = frameEnergies.filter((f) => f.rms >= speechThreshold);
+    const speechRms = activeFrames.length
+      ? activeFrames.reduce((acc, f) => acc + f.rms, 0) / activeFrames.length
+      : 0;
+    const snrDb = computeSnrDb(speechRms, noiseFloor);
 
     // Nếu không tìm thấy tiếng nói rõ ràng (chỉ có tiếng nền)
     if (
@@ -149,6 +166,7 @@ export class VadPreprocessor {
         appliedGain: 1,
         activeSpeechMs,
         noiseFloorRms: noiseFloor,
+        snrDb,
       };
     }
 
@@ -198,6 +216,7 @@ export class VadPreprocessor {
       appliedGain,
       activeSpeechMs,
       noiseFloorRms: noiseFloor,
+      snrDb,
     };
   }
 }

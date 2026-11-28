@@ -397,7 +397,7 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
                   {Math.round(assessment.confidence * 100)}%
                 </span>
                 <span className="text-xs text-white/80 font-semibold block truncate">
-                  {assessment.isAiConfident ? 'Tự tin cao' : 'Cần thử lại'}
+                  {assessment.isAiConfident ? 'Tự tin cao' : 'Chưa đủ để kết luận'}
                 </span>
               </div>
 

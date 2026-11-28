@@ -17,6 +17,18 @@ export const PRED_CONFIG = {
   AI_CONFIDENT_TOP1_MIN: 0.7,
   AI_CONFIDENT_MARGIN_MIN: 0.25,
 
+  // Ngưỡng RIÊNG để khẳng định "nghe giống thanh khác" (tức là báo người học đọc sai).
+  // Báo sai một phát âm đúng là lỗi gây hại nhất, nên phải chắc hơn khi khen đúng.
+  // Chọn bằng scripts/calibrate-confidence.ts (bỏ-một-giọng trên data train round 4, 416 mẫu đọc đúng):
+  //   ngưỡng 7/9 → báo sai 32/416 lượt (8%); 8/9 → 13 (3%); 9/9 → 1 (0,2%).
+  // Dưới ngưỡng này app trả lời "chưa chắc" và phát giọng mẫu thay vì chỉ cách sửa.
+  AI_MISMATCH_TOP1_MIN: 1.0,
+
+  // Tỉ lệ tín hiệu/nhiễu tối thiểu (dB) để được kết luận: giọng đọc phải to hơn hẳn tiếng nền.
+  // Thấp hơn → "chưa chắc" (không kết luận, nhắc đọc ở nơi yên tĩnh hơn).
+  // Chọn bằng scripts/test-edge-cases.ts (thêm tiếng ồn vào lượt đọc thật ở nhiều mức).
+  SNR_MIN_DB: 15,
+
   // Giới hạn cao độ giọng nói người Việt (80Hz nam trầm đến 600Hz nữ/trẻ em)
   F0_MIN_HZ: 80,
   F0_MAX_HZ: 600,

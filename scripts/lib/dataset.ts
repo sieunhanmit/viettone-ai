@@ -63,6 +63,8 @@ export interface DatasetItem {
   speaker: string;
   contour: F0ContourData;
   features: RawToneFeatures | null;
+  /** Tỉ lệ tín hiệu/nhiễu của bản thu (dB), giống app dùng để quyết định có kết luận hay không */
+  snrDb: number;
   reason?: string;
 }
 
@@ -87,6 +89,7 @@ export function loadDir(dir: string): DatasetItem[] {
         ...parseName(f),
         contour,
         features,
+        snrDb: vad.snrDb,
         reason: features ? undefined : contour.unreliableReason || 'Không trích được đặc trưng F0',
       });
     }

@@ -94,6 +94,7 @@ for (const sub of Object.keys(SUBSETS)) {
       refSample: ref,
       f0ScoreResult: score,
       predictionExplanation: res.explanation,
+      snrDb: x.snrDb,
     });
     rows.push({
       subset: sub,

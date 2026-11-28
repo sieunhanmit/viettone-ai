@@ -71,6 +71,10 @@ export class FeedbackAdvisor {
     f0ScoreResult: F0ScoreResult;
     predictionExplanation?: string;
     nearestNeighbors?: FeedbackAssessment['nearestNeighbors'];
+    /** Tỉ lệ tín hiệu/nhiễu của bản thu (dB), từ VadPreprocessor. Không có thì bỏ qua điều kiện này. */
+    snrDb?: number;
+    /** Ghi đè ngưỡng (chỉ dùng trong script đo trước/sau) */
+    thresholds?: { mismatchMin?: number; snrMinDb?: number };
   }): FeedbackAssessment {
     const {
       targetTone,
@@ -81,7 +85,11 @@ export class FeedbackAdvisor {
       f0ScoreResult,
       predictionExplanation,
       nearestNeighbors,
+      snrDb,
+      thresholds,
     } = params;
+    const mismatchMin = thresholds?.mismatchMin ?? PRED_CONFIG.AI_MISMATCH_TOP1_MIN;
+    const snrMinDb = thresholds?.snrMinDb ?? PRED_CONFIG.SNR_MIN_DB;
 
     const { isConfident, topToneScore, top2Margin } = this.evaluateAiConfidence(
       probabilities,
@@ -92,11 +100,20 @@ export class FeedbackAdvisor {
     const isToneMatched =
       predictedToneName?.trim().toLowerCase() === targetTone.name.trim().toLowerCase();
 
+    // Điều kiện "đủ chắc" (cả ba phải đạt):
+    //  - đủ phiếu (isConfident), và nếu định nói "nghe giống thanh khác" thì phải đạt ngưỡng chặt hơn;
+    //  - đường F0 tin cậy;
+    //  - giọng to hơn hẳn tiếng nền (SNR).
+    const isNoisy = typeof snrDb === 'number' && snrDb < snrMinDb;
+    const isMismatchTooWeak = !isToneMatched && topToneScore < mismatchMin - 1e-9;
+
     // 1. Trường hợp AI chưa đủ chắc chắn hoặc F0 không tin cậy
-    if (!isConfident || !isF0Reliable) {
+    if (!isConfident || !isF0Reliable || isNoisy || isMismatchTooWeak) {
       let adviceText = 'AI chưa nhận diện chắc chắn. Hãy nghe mẫu chuẩn và thử đọc lại.';
       if (!isF0Reliable && userContour?.unreliableReason) {
         adviceText = `${userContour.unreliableReason} Hãy thử lại gần mic và phát âm rõ tiếng hơn.`;
+      } else if (isNoisy) {
+        adviceText = 'Xung quanh có nhiều tiếng ồn nên Bé Lạc chưa nghe rõ. Hãy nghe mẫu rồi đọc lại ở nơi yên tĩnh hơn.';
       }
 
       return {
