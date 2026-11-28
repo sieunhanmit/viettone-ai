@@ -70,6 +70,9 @@ import { ArchitectureModal } from './components/ArchitectureModal';
 import { ConfettiEffect } from './components/ConfettiEffect';
 import { VietToneHomeEmbedded } from './components/VietToneHomeEmbedded';
 import { decodeAudioFileToMono, encodeWav } from './utils/audioFile';
+import { JourneyPage } from './components/journey/JourneyPage';
+import { findLesson, findStation, JourneyLesson } from './data/journey';
+import { JourneyProgress, starsFromResult } from './services/journeyProgress';
 import { getInitialRoute, navigateTo, getQueryParam, AppRoute } from './utils/router';
 
 import { ShieldCheck, Info } from 'lucide-react';
@@ -114,6 +117,36 @@ export default function App() {
       }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Hành trình: mở bài → màn luyện đọc với đúng chữ và thanh
+  const handleStartJourneyLesson = (lesson: JourneyLesson) => {
+    if (!lesson.syllableId || !lesson.tone) return;
+    stopAnyVoiceAudio();
+    setEncourageVoiceText(null);
+    setPraiseVoiceText(null);
+    setSyllableId(lesson.syllableId);
+    setActiveLessonId(lesson.id);
+    setLessonResult(null);
+    pendingPoolRef.current = null;
+    navigateTo('/app', { tone: lesson.tone, chu: lesson.syllableId, bai: lesson.id });
+    setCurrentRoute('/app');
+    const found = VIETNAMESE_TONES.find((t) => t.id === lesson.tone);
+    if (found) {
+      setSelectedTone(found);
+      setUserContour(null);
+      setF0ScoreResult(null);
+      setFeedbackAssessment(null);
+    }
+    window.scrollTo({ top: 0 });
+  };
+  const handleOpenJourney = () => {
+    stopAnyVoiceAudio();
+    setActiveLessonId(null);
+    setLessonResult(null);
+    navigateTo('/hanh-trinh');
+    setCurrentRoute('/hanh-trinh');
+    window.scrollTo({ top: 0 });
   };
 
   // State 5 Popup chính của Immersive Redesign
@@ -203,7 +236,10 @@ export default function App() {
   // Kết quả hiện tại dựa trên mấy lần đọc (1 hoặc 2)
   const [pooledCount, setPooledCount] = useState<number>(1);
   // Chữ đang luyện (ma, na, va, me, bo, hoa) và thanh kèm từ của chữ đó
-  const [syllableId, setSyllableId] = useState<string>('ma');
+  const [syllableId, setSyllableId] = useState<string>(() => getQueryParam('chu') || 'ma');
+  // Bài của Hành trình xuyên Việt đang luyện (nếu mở từ đường học)
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(() => getQueryParam('bai'));
+  const [lessonResult, setLessonResult] = useState<{ stars: number; stationCompleted: boolean } | null>(null);
   const practiceTone = withSyllable(selectedTone, syllableId);
   const isVerifiedWord = getSyllable(syllableId).verified;
   useEffect(() => {
@@ -503,6 +539,18 @@ export default function App() {
       // Chỉ khen "đọc đúng" khi app thật sự kết luận đúng (trùng thanh VÀ đủ chắc chắn),
       // giống điều kiện hiển thị "Bé Lạc nghe được thanh …!". Khi "chưa chắc" thì chỉ động viên thử lại.
       const isConfirmedMatch = isMatch && assessment.isAiConfident;
+      // Hành trình: chỉ ghi nhận khi Bé Lạc đã khen (kết luận của F0 + kNN) đúng chữ và thanh của bài
+      const journeyLesson = findLesson(activeLessonId);
+      if (
+        isConfirmedMatch &&
+        journeyLesson &&
+        journeyLesson.tone === selectedTone.id &&
+        journeyLesson.syllableId === syllableId
+      ) {
+        const stars = starsFromResult(f0ScoreRes.score);
+        const res = JourneyProgress.complete(journeyLesson.id, stars);
+        setLessonResult({ stars: Math.max(stars, JourneyProgress.load().lessons[journeyLesson.id]?.stars ?? stars), stationCompleted: res.stationCompleted });
+      }
       if (isConfirmedMatch) {
         setEncourageVoiceText(null);
         if (motMessage.celebrate) {
@@ -551,7 +599,7 @@ export default function App() {
     } finally {
       setIsAnalyzing(false);
     }
-  }, [selectedTone, practiceTone, syllableId, refreshStorageData, knnModel]);
+  }, [selectedTone, practiceTone, syllableId, activeLessonId, refreshStorageData, knnModel]);
 
   // Xoá kết quả lượt trước trước khi chấm lượt mới (micro hoặc file tải lên)
   const resetForNewAttempt = () => {
@@ -741,6 +789,18 @@ export default function App() {
           onOpenLearning={(toneId) => handleNavigate('/app', toneId)}
           onOpenArchitecture={() => setIsArchitectureOpen(true)}
         />
+      ) : currentRoute === '/hanh-trinh' ? (
+        <JourneyPage
+          onGoHome={() => handleNavigate('/')}
+          onGoPractice={() => {
+            setActiveLessonId(null);
+            handleNavigate('/app');
+          }}
+          onStartLesson={handleStartJourneyLesson}
+          onOpenGuide={() => setIsGuideOpen(true)}
+          soundFxEnabled={soundFxEnabled}
+          onToggleSoundFx={handleToggleSoundFx}
+        />
       ) : (
         <div className="min-h-screen bg-[url('/assets/practice-bg.jpg')] bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col font-['Be_Vietnam_Pro',sans-serif] text-white selection:bg-red-500 selection:text-white">
           {/* Lớp phủ gradient nhẹ giúp tăng chiều sâu và độ tương phản */}
@@ -755,6 +815,7 @@ export default function App() {
           {/* 1. Header Tối Giản */}
           <MinimalHeader
             onGoHome={() => handleNavigate('/')}
+            onOpenJourney={handleOpenJourney}
             onOpenAnalysis={() => setIsAnalysisOpen(true)}
             onOpenRoadmap={() => setIsRoadmapOpen(true)}
             onOpenProgress={() => setIsProgressOpen(true)}
@@ -782,6 +843,41 @@ export default function App() {
               isIntroActive={isIntroActive}
               onIntroComplete={() => setIsIntroActive(false)}
             />
+
+            {/* Bài của Hành trình xuyên Việt (nếu mở từ đường học) */}
+            {(() => {
+              const lesson = findLesson(activeLessonId);
+              if (!lesson) return null;
+              const station = findStation(lesson.stationId);
+              const matches = lesson.tone === selectedTone.id && lesson.syllableId === syllableId;
+              return (
+                <div className="w-full max-w-2xl mx-auto mb-3 px-4 py-2.5 rounded-2xl bg-slate-950/55 border border-amber-300/30 backdrop-blur-md flex items-center gap-3 text-sm">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] font-bold tracking-widest uppercase text-amber-300 truncate">
+                      Hành trình · Trạm {station?.index} · {station?.name}
+                    </p>
+                    {lessonResult ? (
+                      <p className="font-bold text-white">
+                        Hoàn thành bài! {'★'.repeat(lessonResult.stars)}
+                        <span className="text-white/40">{'★'.repeat(3 - lessonResult.stars)}</span> +{lesson.xp} XP
+                      </p>
+                    ) : (
+                      <p className="font-bold text-white truncate">
+                        {lesson.title}
+                        {!matches && <span className="font-normal text-amber-200/90"> · đang luyện chữ khác, quay lại "{lesson.word}" để tính bài</span>}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleOpenJourney}
+                    className="shrink-0 min-h-[44px] px-4 rounded-xl font-bold text-white bg-gradient-to-r from-[#EF233C] to-[#FF9100] shadow-[0_3px_0_#8f1424] cursor-pointer"
+                  >
+                    {lessonResult ? 'Về hành trình' : 'Hành trình'}
+                  </button>
+                </div>
+              );
+            })()}
 
             {/* B. Khung hội thoại Bé Lạc (Microphone & KẾT QUẢ AI TRỰC TIẾP) */}
             <BeLacDialogueBox

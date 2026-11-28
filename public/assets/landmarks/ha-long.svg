@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" role="img" aria-label="Vịnh Hạ Long">
+<title>Vịnh Hạ Long</title>
+<rect x="10" y="110" width="180" height="50" rx="10" fill="#F59E0B" opacity=".55"/><path d="M24 120 h22 M70 126 h28 M128 119 h24" stroke="#FFF1D6" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M30 112 C34 70 46 40 58 44 C70 48 74 80 78 112z" fill="#E85D04"/><path d="M70 112 C76 56 92 22 106 28 C120 34 124 80 128 112z" fill="#FF9100"/><path d="M120 112 C126 76 138 58 150 62 C162 66 166 92 170 112z" fill="#E85D04"/><path d="M84 124 l30 0 l-6 8 h-18z" fill="#9A3412"/><path d="M98 124 v-26 l14 22z" fill="#FFF1D6"/>
+</svg>
