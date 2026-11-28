@@ -12,6 +12,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { F0KnnModel, KnnModelFile } from '../src/services/f0KnnClassifier';
 import { TONE_ID_TO_NAME } from '../src/services/f0Features';
+import { PRED_CONFIG } from '../src/config';
 
 const argv = process.argv.slice(2);
 const arg = (name: string, def: string) => {
@@ -88,4 +89,47 @@ for (const [m, mm, st] of configs) {
   console.log(
     `   ≥ ${Math.round(m * K)}/${K}          | ≥ ${Math.round(mm * K)}/${K}        | ${st ? 'có  ' : 'không'}   | ${String(s.saidCorrect).padStart(4)} (${pct(s.saidCorrect, N)}) | ${String(s.falseCorrection).padStart(5)} (${pct(s.falseCorrection, N)})        | ${String(s.unsure).padStart(4)} (${pct(s.unsure, N)})`
   );
+}
+
+// ------------------------------------------------------------------ gộp 2 lần đọc
+// Mô phỏng người học đọc lại sau khi Bé Lạc chưa chắc: ghép 2 mẫu cùng giọng, cùng thanh, khác chữ
+// (gần với 2 lần đọc thật), cộng phiếu 2 lần (18 phiếu).
+const cls = model.samples.map((s) => ({ s, c: model.classify(s.features, s.speaker) }));
+const pairs: { truth: string; votes: Record<string, number> }[] = [];
+for (let i = 0; i < cls.length; i++)
+  for (let j = i + 1; j < cls.length; j++) {
+    const a = cls[i], b = cls[j];
+    if (a.s.speaker !== b.s.speaker || a.s.tone !== b.s.tone || a.s.word === b.s.word) continue;
+    const votes: Record<string, number> = {};
+    for (const n of Object.keys(a.c.votes)) votes[n] = a.c.votes[n] + b.c.votes[n];
+    pairs.push({ truth: TONE_ID_TO_NAME[a.s.tone], votes });
+  }
+console.log(`\n3) Gộp 2 lần đọc (${pairs.length} cặp cùng giọng, cùng thanh, khác chữ)`);
+console.log('   Phiếu gộp | Số cặp | Tỉ lệ đúng');
+const byV: Record<number, [number, number]> = {};
+for (const p of pairs) {
+  const top = Object.entries(p.votes).sort((x, y) => y[1] - x[1])[0];
+  byV[top[1]] ??= [0, 0];
+  byV[top[1]][0]++;
+  if (top[0] === p.truth) byV[top[1]][1]++;
+}
+for (let v = 2 * K; v >= 6; v--) if (byV[v]) console.log(`   ${String(v).padStart(2)}/${2 * K}     | ${String(byV[v][0]).padStart(6)} | ${pct(byV[v][1], byV[v][0]).padStart(5)}`);
+{
+  let praise = 0, praiseRight = 0, wrong = 0;
+  for (const p of pairs) {
+    const top = Object.entries(p.votes).sort((x, y) => y[1] - x[1])[0];
+    if (top[0] === p.truth && top[1] >= PRED_CONFIG.POOL_MATCH_MIN_VOTES) { praise++; praiseRight++; }
+    else if (top[0] !== p.truth && top[1] >= PRED_CONFIG.POOL_MISMATCH_MIN_VOTES) wrong++;
+  }
+  const precisionAt = (min: number) => {
+    let n = 0, ok = 0;
+    for (const p of pairs) {
+      const top = Object.entries(p.votes).sort((x, y) => y[1] - x[1])[0];
+      if (top[1] >= min) { n++; if (top[0] === p.truth) ok++; }
+    }
+    return pct(ok, n);
+  };
+  console.log(`   Ngưỡng đang dùng: khen ≥ ${PRED_CONFIG.POOL_MATCH_MIN_VOTES}/18 (khi đạt ngưỡng, thanh đoán đúng ${precisionAt(PRED_CONFIG.POOL_MATCH_MIN_VOTES)}),`);
+  console.log(`   báo "nghe giống thanh khác" ≥ ${PRED_CONFIG.POOL_MISMATCH_MIN_VOTES}/18 (thanh đoán đúng ${precisionAt(PRED_CONFIG.POOL_MISMATCH_MIN_VOTES)}).`);
+  console.log(`   Kết quả: khen ${praise} (${pct(praise, pairs.length)}), báo sai phát âm đúng ${wrong} (${pct(wrong, pairs.length)}), chưa chắc ${pairs.length - praise - wrong} (${pct(pairs.length - praise - wrong, pairs.length)}).`);
 }

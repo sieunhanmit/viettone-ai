@@ -11,7 +11,7 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { F0_KNN_MODEL_URL } from './config';
+import { F0_KNN_MODEL_URL, PRED_CONFIG } from './config';
 import { VIETNAMESE_TONES } from './data/tones';
 import {
   ToneItem,
@@ -45,6 +45,7 @@ import {
   stopAnyVoiceAudio,
   playToneAudio,
   playRecordedVoice,
+  playSampleThenMyVoice,
   ENCOURAGE_VOICE_MESSAGES,
   PRAISE_VOICE_MESSAGES,
 } from './utils/audioSynthesizer';
@@ -196,6 +197,10 @@ export default function App() {
   // Hẹn giờ tự phát giọng mẫu khi Bé Lạc chưa chắc (huỷ nếu người học bấm đọc lại)
   const autoSampleTimerRef = useRef<number | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  // Phiếu của lần đọc trước khi Bé Lạc còn chưa chắc: lần đọc kế tiếp cùng thanh sẽ được gộp phiếu
+  const pendingPoolRef = useRef<{ toneId: string; votes: Record<string, number>; at: number } | null>(null);
+  // Kết quả hiện tại dựa trên mấy lần đọc (1 hoặc 2)
+  const [pooledCount, setPooledCount] = useState<number>(1);
   const practiceIntroPlayedRef = useRef<boolean>(false);
 
   // Tự động phát âm thanh chào mừng "Bé Lạc đã sẵn sàng! Nhấn nút micro và đọc to từ" + từ mẫu khi tải trang luyện tập
@@ -347,9 +352,40 @@ export default function App() {
       //    lấy k mẫu giống nhất, thanh xuất hiện nhiều nhất là kết quả
       const toneRes = evaluateToneFromF0(knnModel, contour);
 
-      setCurrentProbabilities(toneRes.probabilities);
-      setTopToneName(toneRes.topTone);
-      setTopToneScore(toneRes.topScore);
+      // B2. Gộp phiếu với lần đọc trước nếu lần trước Bé Lạc chưa chắc (cùng thanh, trong 2 phút):
+      //     thêm căn cứ thay vì đoán. Ngưỡng gộp chọn bằng scripts/calibrate-confidence.ts.
+      const curVotes = toneRes.classification?.votes ?? null;
+      const prevPool = pendingPoolRef.current;
+      const canPool =
+        !!curVotes &&
+        contour.isReliable &&
+        !!prevPool &&
+        prevPool.toneId === selectedTone.id &&
+        Date.now() - prevPool.at <= PRED_CONFIG.POOL_WINDOW_MS;
+      let usedTopTone = toneRes.topTone;
+      let usedProbabilities = toneRes.probabilities;
+      let usedExplanation = toneRes.explanation;
+      let poolThresholds: { matchMin: number; mismatchMin: number } | undefined;
+      if (canPool && curVotes && prevPool) {
+        const pooled: Record<string, number> = {};
+        for (const name of Object.keys(curVotes)) pooled[name] = curVotes[name] + (prevPool.votes[name] ?? 0);
+        const total = Object.values(pooled).reduce((a, b) => a + b, 0) || 1;
+        const ranked = Object.keys(pooled).sort((a, b) => pooled[b] - pooled[a] || curVotes[b] - curVotes[a]);
+        usedTopTone = ranked[0];
+        usedProbabilities = Object.fromEntries(Object.keys(pooled).map((n) => [n, pooled[n] / total]));
+        poolThresholds = {
+          matchMin: PRED_CONFIG.POOL_MATCH_MIN_VOTES / total,
+          mismatchMin: PRED_CONFIG.POOL_MISMATCH_MIN_VOTES / total,
+        };
+        usedExplanation =
+          `Gộp 2 lần đọc: ${pooled[usedTopTone]}/${total} mẫu giống nhất là ${usedTopTone.toLowerCase()}. ` +
+          `Lần này: ${toneRes.explanation}`;
+      }
+      setPooledCount(canPool ? 2 : 1);
+
+      setCurrentProbabilities(usedProbabilities);
+      setTopToneName(usedTopTone);
+      setTopToneScore(usedProbabilities[usedTopTone ?? ''] ?? 0);
 
       // C. Lấy mẫu tham chiếu chuẩn của thanh mục tiêu (để vẽ biểu đồ và chấm hình dáng)
       const currentRef = ReferenceAudioService.getReferenceSample(selectedTone.id);
@@ -362,13 +398,14 @@ export default function App() {
       // E. Phản hồi sư phạm
       const assessment = FeedbackAdvisor.generateAssessment({
         targetTone: selectedTone,
-        predictedToneName: toneRes.topTone,
-        probabilities: toneRes.probabilities,
+        predictedToneName: usedTopTone,
+        probabilities: usedProbabilities,
         userContour: contour,
         refSample: currentRef,
         f0ScoreResult: f0ScoreRes,
-        predictionExplanation: toneRes.explanation,
+        predictionExplanation: usedExplanation,
         snrDb: vadResult?.snrDb,
+        thresholds: poolThresholds,
         nearestNeighbors: toneRes.classification?.neighbors.map((n) => ({
           toneName: n.toneName,
           speaker: n.speaker,
@@ -379,12 +416,19 @@ export default function App() {
       setFeedbackAssessment(assessment);
 
       // Chưa nghe thấy giọng đọc: chỉ nhắc đọc lại, không tính là một lượt luyện
+      // (giữ nguyên phiếu đang chờ gộp, vì lượt này không có giọng đọc)
       if (isBackgroundOnly) {
         setPraiseVoiceText(null);
         setEncourageVoiceText(null);
         playCelebrationChime('encourage');
         return;
       }
+
+      // Lần này vẫn chưa chắc → giữ phiếu của lần này để gộp với lần đọc kế tiếp; đã kết luận → xoá
+      pendingPoolRef.current =
+        !assessment.isAiConfident && curVotes && contour.isReliable
+          ? { toneId: selectedTone.id, votes: curVotes, at: Date.now() }
+          : null;
 
       // G. Lưu lượt luyện vào localStorage
       const now = new Date();
@@ -394,7 +438,7 @@ export default function App() {
       const dateStr = `${year}-${month}-${day}`;
 
       const isMatch =
-        toneRes.topTone?.trim().toLowerCase() === selectedTone.name.trim().toLowerCase();
+        usedTopTone?.trim().toLowerCase() === selectedTone.name.trim().toLowerCase();
 
       let audioQuality: PracticeAttempt['audioQuality'] = 'good';
       if (!contour.isReliable) {
@@ -408,8 +452,8 @@ export default function App() {
         targetToneId: selectedTone.id,
         targetToneName: selectedTone.name,
         targetWord: selectedTone.word,
-        predictedToneName: toneRes.topTone,
-        confidence: toneRes.topScore,
+        predictedToneName: usedTopTone,
+        confidence: assessment.confidence,
         top2Margin: assessment.top2Margin,
         isAiConfident: assessment.isAiConfident,
         isMatch,
@@ -523,6 +567,16 @@ export default function App() {
     }
     const rec = speechEngineInstance.getLastRecordedAudio();
     if (rec) playRecordedVoice(rec.buffer, rec.sampleRate);
+  };
+
+  // So liền nhau: giọng mẫu rồi giọng mình
+  const handleCompareVoices = () => {
+    if (autoSampleTimerRef.current) {
+      clearTimeout(autoSampleTimerRef.current);
+      autoSampleTimerRef.current = null;
+    }
+    const rec = speechEngineInstance.getLastRecordedAudio();
+    if (rec) playSampleThenMyVoice(selectedTone.id, rec.buffer, rec.sampleRate);
   };
 
   // Chấm một file ghi âm có sẵn (để kiểm thử và demo dự phòng khi phòng ồn hoặc micro hỏng)
@@ -700,6 +754,8 @@ export default function App() {
               onOpenAnalysis={() => setIsAnalysisOpen(true)}
               onPlayReference={handlePlayReference}
               onPlayMyVoice={handlePlayMyVoice}
+              onCompareVoices={handleCompareVoices}
+              pooledCount={pooledCount}
               hasMyRecording={hasMyRecording}
               onUploadAudioFile={handleUploadAudioFile}
               uploadError={uploadError}

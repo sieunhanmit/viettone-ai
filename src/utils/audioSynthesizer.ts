@@ -195,9 +195,47 @@ function stopMyVoicePlayback() {
   }
 }
 
-/** Phát lại đoạn âm thanh người học vừa đọc (đã cắt khoảng lặng) */
-export function playRecordedVoice(buffer: Float32Array, sampleRate: number): void {
+let compareToken = 0;
+
+/**
+ * So sánh liền nhau: phát giọng mẫu của thanh, nghỉ ngắn, rồi phát giọng người học vừa đọc.
+ * Bị huỷ khi có âm thanh khác được phát (stopAnyVoiceAudio).
+ */
+export function playSampleThenMyVoice(toneId: string, buffer: Float32Array, sampleRate: number): void {
   stopAnyVoiceAudio();
+  const token = ++compareToken;
+  const thenMine = () => {
+    window.setTimeout(() => {
+      if (token === compareToken) playRecordedVoice(buffer, sampleRate, true);
+    }, 450);
+  };
+  try {
+    const audio = getToneAudioElement(toneId);
+    currentPlayingAudio = audio;
+    audio.currentTime = 0;
+    const onEnded = () => {
+      audio.removeEventListener('ended', onEnded);
+      thenMine();
+    };
+    audio.addEventListener('ended', onEnded);
+    const p = audio.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        audio.removeEventListener('ended', onEnded);
+        fallbackSynthesizer(toneId);
+        window.setTimeout(thenMine, 900);
+      });
+    }
+  } catch {
+    fallbackSynthesizer(toneId);
+    window.setTimeout(thenMine, 900);
+  }
+}
+
+/** Phát lại đoạn âm thanh người học vừa đọc (đã cắt khoảng lặng) */
+export function playRecordedVoice(buffer: Float32Array, sampleRate: number, keepCompare = false): void {
+  if (!keepCompare) stopAnyVoiceAudio();
+  else stopMyVoicePlayback();
   if (!buffer || buffer.length === 0) return;
   try {
     const AudioCtx =
@@ -220,6 +258,7 @@ export function playRecordedVoice(buffer: Float32Array, sampleRate: number): voi
 }
 
 export function stopAnyVoiceAudio() {
+  compareToken++;
   stopMyVoicePlayback();
   if (currentPlayingAudio) {
     try {

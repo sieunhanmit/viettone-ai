@@ -107,7 +107,10 @@ export class VadPreprocessor {
     // 2. Tính ngưỡng nhiễu nền (Noise Floor) tự động
     const sortedRms = [...frameEnergies].map((f) => f.rms).sort((a, b) => a - b);
     const noiseFloorIdx = Math.floor(sortedRms.length * 0.15);
-    const noiseFloor = sortedRms[noiseFloorIdx] || 0.005;
+    // Mức nền thật đo được (dùng cho SNR); ngưỡng phát hiện giọng vẫn dùng mức sàn 0.005
+    // để phòng im lặng tuyệt đối không làm ngưỡng tụt về 0.
+    const measuredFloor = sortedRms[noiseFloorIdx] ?? 0;
+    const noiseFloor = measuredFloor || 0.005;
 
     // Ngưỡng phát hiện tiếng nói thích nghi
     const speechThreshold = Math.max(0.018, noiseFloor * 3.0);
@@ -145,7 +148,7 @@ export class VadPreprocessor {
     const speechRms = activeFrames.length
       ? activeFrames.reduce((acc, f) => acc + f.rms, 0) / activeFrames.length
       : 0;
-    const snrDb = computeSnrDb(speechRms, noiseFloor);
+    const snrDb = computeSnrDb(speechRms, measuredFloor);
 
     // Nếu không tìm thấy tiếng nói rõ ràng (chỉ có tiếng nền)
     if (

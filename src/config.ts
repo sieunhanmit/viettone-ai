@@ -29,6 +29,15 @@ export const PRED_CONFIG = {
   // Chọn bằng scripts/test-edge-cases.ts (thêm tiếng ồn vào lượt đọc thật ở nhiều mức).
   SNR_MIN_DB: 15,
 
+  // ================= Gộp phiếu 2 lần đọc liên tiếp (khi lần trước Bé Lạc chưa chắc) =================
+  // Đọc lại cùng thanh trong POOL_WINDOW_MS → cộng phiếu 2 lần (9 + 9 = 18 phiếu) để có thêm căn cứ.
+  // Chọn bằng scripts/calibrate-confidence.ts (565 cặp 2 lượt cùng giọng, cùng thanh, khác chữ):
+  //   ≥ 14/18 phiếu → thanh đoán đúng ~91% (một lượt 7/9 chỉ ~60%);
+  //   ≥ 17/18 phiếu cho thanh khác → 0 lần báo sai một phát âm đúng.
+  POOL_WINDOW_MS: 120_000,
+  POOL_MATCH_MIN_VOTES: 14,
+  POOL_MISMATCH_MIN_VOTES: 17,
+
   // Giới hạn cao độ giọng nói người Việt (80Hz nam trầm đến 600Hz nữ/trẻ em)
   F0_MIN_HZ: 80,
   F0_MAX_HZ: 600,

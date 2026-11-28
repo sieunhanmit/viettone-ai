@@ -74,7 +74,7 @@ export class FeedbackAdvisor {
     /** Tỉ lệ tín hiệu/nhiễu của bản thu (dB), từ VadPreprocessor. Không có thì bỏ qua điều kiện này. */
     snrDb?: number;
     /** Ghi đè ngưỡng (chỉ dùng trong script đo trước/sau) */
-    thresholds?: { mismatchMin?: number; snrMinDb?: number };
+    thresholds?: { matchMin?: number; mismatchMin?: number; snrMinDb?: number };
   }): FeedbackAssessment {
     const {
       targetTone,
@@ -106,9 +106,11 @@ export class FeedbackAdvisor {
     //  - giọng to hơn hẳn tiếng nền (SNR).
     const isNoisy = typeof snrDb === 'number' && snrDb < snrMinDb;
     const isMismatchTooWeak = !isToneMatched && topToneScore < mismatchMin - 1e-9;
+    const isMatchTooWeak =
+      isToneMatched && thresholds?.matchMin !== undefined && topToneScore < thresholds.matchMin - 1e-9;
 
     // 1. Trường hợp AI chưa đủ chắc chắn hoặc F0 không tin cậy
-    if (!isConfident || !isF0Reliable || isNoisy || isMismatchTooWeak) {
+    if (!isConfident || !isF0Reliable || isNoisy || isMismatchTooWeak || isMatchTooWeak) {
       let adviceText = 'AI chưa nhận diện chắc chắn. Hãy nghe mẫu chuẩn và thử đọc lại.';
       if (!isF0Reliable && userContour?.unreliableReason) {
         adviceText = `${userContour.unreliableReason} Hãy thử lại gần mic và phát âm rõ tiếng hơn.`;

@@ -30,6 +30,10 @@ interface BeLacDialogueBoxProps {
   onPlayReference: () => void;
   /** Nghe lại giọng mình vừa đọc */
   onPlayMyVoice: () => void;
+  /** Phát liền nhau: giọng mẫu rồi giọng mình */
+  onCompareVoices: () => void;
+  /** Kết quả dựa trên mấy lần đọc (gộp phiếu 2 lần khi lần trước còn chưa chắc) */
+  pooledCount?: number;
   hasMyRecording: boolean;
   /** Chấm một file ghi âm có sẵn (kiểm thử, demo dự phòng) */
   onUploadAudioFile: (file: File) => void;
@@ -53,6 +57,8 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
   onOpenAnalysis,
   onPlayReference,
   onPlayMyVoice,
+  onCompareVoices,
+  pooledCount = 1,
   hasMyRecording,
   onUploadAudioFile,
   uploadError = null,
@@ -171,7 +177,10 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
         return {
           headline: 'Bé Lạc vẫn chưa chắc chắn!',
           subheadline: 'Bé Lạc chưa đủ chắc để nhận xét. Bạn nghe mẫu rồi tự so và đọc lại nhé!',
-          subtext: 'Bé Lạc đang phát giọng mẫu. Bấm "Nghe giọng mình" để so với mẫu.',
+          subtext:
+            pooledCount >= 2
+              ? 'Bé Lạc đã nghe 2 lần nhưng vẫn chưa chắc. Bấm "So mẫu và giọng mình" để tự nghe sự khác nhau.'
+              : 'Bé Lạc đang phát giọng mẫu. Bạn đọc thêm 1 lần nữa để Bé Lạc nghe chắc hơn nhé!',
         };
       case 'low_audio_quality':
         return {
@@ -314,6 +323,11 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
             {content.subtext}
           </p>
 
+          {/* Kết luận dựa trên 2 lần đọc (gộp phiếu) */}
+          {assessment && !isListening && assessment.isAiConfident && pooledCount >= 2 && (
+            <p className="text-xs text-emerald-200/90 font-semibold">Bé Lạc kết luận sau khi nghe bạn đọc 2 lần.</p>
+          )}
+
           {/* Lời thoại cổ vũ hoặc khích lệ bằng giọng nói của Bé Lạc */}
           {(praiseVoiceText || encourageVoiceText) && !isListening && (
             <div className="pt-2 flex items-center justify-center animate-in fade-in zoom-in-95 duration-200">
@@ -445,15 +459,25 @@ export const BeLacDialogueBox: React.FC<BeLacDialogueBoxProps> = ({
               <button
                 type="button"
                 onClick={onPlayReference}
-                className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl font-bold text-sm border backdrop-blur-md active:scale-95 transition-all cursor-pointer ${
-                  !assessment.isAiConfident
-                    ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-lg shadow-amber-500/30 hover:bg-amber-300'
-                    : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
-                }`}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur-md active:scale-95 transition-all cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
                 <span>Nghe mẫu</span>
               </button>
+              {hasMyRecording && (
+                <button
+                  type="button"
+                  onClick={onCompareVoices}
+                  className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl font-bold text-sm border backdrop-blur-md active:scale-95 transition-all cursor-pointer ${
+                    !assessment.isAiConfident
+                      ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-lg shadow-amber-500/30 hover:bg-amber-300'
+                      : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+                  }`}
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>So mẫu và giọng mình</span>
+                </button>
+              )}
               {hasMyRecording && (
                 <button
                   type="button"
